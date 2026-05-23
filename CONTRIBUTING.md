@@ -1,0 +1,68 @@
+# Contributing
+
+## Adding a skill
+
+```sh
+./scripts/new-skill.sh my-skill-name
+$EDITOR skills/my-skill-name/SKILL.md
+./scripts/lint.sh
+```
+
+## Writing a good `SKILL.md`
+
+### Frontmatter
+
+```yaml
+---
+name: my-skill-name           # must match the directory name; ^[a-z0-9]+(-[a-z0-9]+)*$
+description: Use when ...     # 1–1024 chars; start with a trigger phrase
+license: MIT                  # optional
+compatibility: opencode       # optional, free-form string
+metadata:                     # optional string-to-string map
+  audience: maintainers
+---
+```
+
+The `description` is the only thing the model sees when deciding whether to load the skill. Make it a precise trigger:
+
+- Bad: `Helps with git.`
+- Good: `Use when preparing a tagged release: drafts changelog from merged PRs, proposes a version bump, and emits a gh release create command.`
+
+### Body
+
+Keep it under ~150 lines. Structure as:
+
+1. **When to use** — concrete triggers and anti-triggers.
+2. **Workflow** — numbered, deterministic steps. Reference `scripts/` and `references/` by relative path.
+3. **Resources** — short index of bundled files.
+
+Push long reference material into `skills/<name>/references/` and instruct the agent to read it on demand. Ship deterministic logic as scripts under `skills/<name>/scripts/` rather than asking the model to re-derive it.
+
+### Things to avoid in the body
+
+- Mentioning harness-specific tool names (e.g. `Read`, `Bash`, `Grep`). Stay generic — say "read the file" or "run the script".
+- Hardcoded absolute paths. Use paths relative to the skill directory.
+- Re-implementing primitives the agent already has (file editing, web search). Skills encode *workflows*.
+
+## Testing
+
+Each skill ships `tests/<skill-name>.md` with:
+
+- At least one prompt that **should** trigger the skill.
+- At least one prompt that **should not** trigger it (anti-trigger).
+
+Manual eval for now: install the repo into your harness and run the prompts.
+
+## Linting
+
+`./scripts/lint.sh` checks:
+
+- Frontmatter present and valid.
+- `name` matches directory name and regex.
+- `description` length in bounds.
+- `SKILL.md` line count under cap.
+- All referenced files in `scripts/`, `references/`, `assets/` exist.
+- Scripts have a shebang and are executable.
+- `tests/<skill-name>.md` exists.
+
+CI runs lint on every PR. Lint must be green before merge.
