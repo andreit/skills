@@ -11,7 +11,7 @@ You convert proprietary document formats and web resources into Markdown using M
 ## When to use
 
 - Concrete triggers:
-  - User mentions MarkItDown, `markitdown`, `markitdown-mcp`, `pip install markitdown`, `microsoft/markitdown`, `MarkItDown()`, `convert_to_markdown`.
+  - User mentions MarkItDown, `markitdown`, `markitdown-mcp`, installing the MarkItDown package, `microsoft/markitdown`, `MarkItDown()`, `convert_to_markdown`.
   - User wants to convert: **PDF**, **DOCX / DOC**, **XLSX / XLS**, **PPTX**, **HTML**, **CSV**, **JSON / XML**, **EPUB**, **Outlook `.msg`**, **Jupyter `.ipynb`**, **`.zip`**, **images** (`.jpg`, `.jpeg`, `.png`), **audio** (`.wav`, `.mp3`, `.mp4`, `.flac`, `.aiff`), **YouTube URLs**, **Wikipedia pages**, **RSS / Atom feeds**, **Bing SERPs**, **`data:` URIs**, **`file:` URIs**, or any HTTP(S) page to Markdown for LLM consumption / RAG / context-window economy.
   - User asks to build an ingestion pipeline that normalizes mixed sources into a single Markdown stream.
   - User wants OCR for scanned PDFs via **Azure Document Intelligence** or multimodal extraction (incl. video) via **Azure Content Understanding**.
@@ -27,7 +27,7 @@ You convert proprietary document formats and web resources into Markdown using M
 ## Operating principles
 
 1. **MCP > CLI > Python API.** Reach for the surface in this order: (a) if a `markitdown` MCP server is registered with the harness, call its `convert_to_markdown(uri)` tool; (b) otherwise shell out to the `markitdown` CLI; (c) drop to Python only when you need Azure backends, LLM image captions, custom converters, or fine-grained streaming. See `references/mcp-server.md`, `references/cli.md`, `references/python-api.md`.
-2. **Install only the extras you need.** Default to `pip install 'markitdown[all]'` for general use, but if the user has a tight dependency budget, pick targeted extras (`[pdf]`, `[docx]`, `[pptx]`, `[xlsx]`, `[xls]`, `[outlook]`, `[audio-transcription]`, `[youtube-transcription]`, `[az-doc-intel]`, `[az-content-understanding]`). See `references/install.md`.
+2. **Install only the extras you need.** Default to `pip install 'markitdown[all]==0.1.6'` for general use, but if the user has a tight dependency budget, pick targeted extras (`[pdf]`, `[docx]`, `[pptx]`, `[xlsx]`, `[xls]`, `[outlook]`, `[audio-transcription]`, `[youtube-transcription]`, `[az-doc-intel]`, `[az-content-understanding]`). See `references/install.md`.
 3. **Markdown is for machines, not humans.** MarkItDown preserves headings, lists, tables, and links — not exact visual layout, fonts, or page breaks. If the user wants a publication-quality conversion, route them to a different tool and say so.
 4. **Scanned PDFs need OCR; built-in PDF does not.** The default PDF converter (pdfplumber + pdfminer.six) extracts only **embedded text**. For scans/images-only PDFs, recommend Azure Document Intelligence (`--use-docintel`/`-d -e <endpoint>`), Azure Content Understanding (`--use-cu`), or the [`markitdown-ocr`](https://github.com/microsoft/markitdown/tree/main/packages/markitdown-ocr) plugin (which uses an LLM vision model on embedded images). See `references/formats.md` and `references/azure-backends.md`.
 5. **Treat `convert()` as permissive — never feed it untrusted input.** The generic `convert()` will silently fetch HTTP URLs, read `file:` URIs, and decode `data:` URIs. In security-sensitive code, use the narrower `convert_local()`, `convert_stream()`, or `convert_response()`. See `references/python-api.md` and `references/security.md`.
@@ -53,21 +53,21 @@ You convert proprietary document formats and web resources into Markdown using M
 ## Common task playbooks
 
 - **"Convert this PDF to markdown."** → `markitdown report.pdf -o report.md`. If the result is empty or whitespace-only, the PDF is scanned; rerun with `markitdown report.pdf -d -e "<docintel-endpoint>"` or hand it to the `markitdown-ocr` plugin.
-- **"Ingest a YouTube transcript."** → Ensure `pip install 'markitdown[youtube-transcription]'`, then `markitdown 'https://www.youtube.com/watch?v=…' -o talk.md`. The MCP server's `convert_to_markdown` tool also handles YouTube URLs directly.
+- **"Ingest a YouTube transcript."** → Ensure `pip install 'markitdown[youtube-transcription]==0.1.6'`, then `markitdown 'https://www.youtube.com/watch?v=…' -o talk.md`. The MCP server's `convert_to_markdown` tool also handles YouTube URLs directly.
 - **"Scrape this Wikipedia / news page."** → Pass the URL to the CLI (`markitdown https://en.wikipedia.org/wiki/...`) or MCP. MarkItDown has dedicated `WikipediaConverter` and `RssConverter` paths; for arbitrary pages it falls back to HTML → Markdown via `markdownify`.
 - **"Convert a folder of PDFs to .md files."** → `scripts/batch-convert.sh ./pdfs ./out '*.pdf'`. Or POSIX loop: `for f in *.pdf; do markitdown "$f" -o "${f%.pdf}.md"; done`.
 - **"Pipe stdin into markitdown."** → `curl https://example.com/file.pdf | markitdown -x pdf > out.md`. Always pass `-x` (and/or `-m`) when the source has no filename hint — Magika can guess wrong on heavily-stripped binaries.
-- **"Wire up `markitdown-mcp` to OpenCode."** → `pip install markitdown-mcp`, then add an entry to `opencode.json` / `~/.config/opencode/opencode.json` (snippet in `references/mcp-server.md`). Restart the harness. Verify in OpenCode by inspecting the `mcp` tool list for `convert_to_markdown`.
-- **"OCR a scanned PDF."** → Set up Azure Document Intelligence (`pip install 'markitdown[az-doc-intel]'`, provision an Azure resource), then `markitdown scan.pdf -d -e "https://<resource>.cognitiveservices.azure.com/"`. See `references/azure-backends.md`.
+- **"Wire up `markitdown-mcp` to OpenCode."** → `pip install 'markitdown-mcp==0.0.1a4'`, then add an entry to `opencode.json` / `~/.config/opencode/opencode.json` (snippet in `references/mcp-server.md`). Restart the harness. Verify in OpenCode by inspecting the `mcp` tool list for `convert_to_markdown`.
+- **"OCR a scanned PDF."** → Set up Azure Document Intelligence (`pip install 'markitdown[az-doc-intel]==0.1.6'`, provision an Azure resource), then `markitdown scan.pdf -d -e "https://<resource>.cognitiveservices.azure.com/"`. See `references/azure-backends.md`.
 - **"Caption all images in a slide deck."** → Python only: `MarkItDown(llm_client=OpenAI(), llm_model="gpt-4o").convert("deck.pptx")`. Without `llm_client`, PPTX text is extracted but slide images are not captioned.
-- **"Process an Outlook `.msg` export."** → `pip install 'markitdown[outlook]'`, then `markitdown email.msg`. Headers, body, and attachment names are preserved.
+- **"Process an Outlook `.msg` export."** → `pip install 'markitdown[outlook]==0.1.6'`, then `markitdown email.msg`. Headers, body, and attachment names are preserved.
 - **"Process a `.zip` of mixed assets."** → MarkItDown recurses into the archive and concatenates per-file Markdown sections. Guard against zip bombs in untrusted input. See `references/formats.md`.
 
 ## Resources
 
 - `scripts/detect.sh` — print MarkItDown CLI / MCP presence, installed extras, `exiftool` discovery, and MCP config hints in common locations. Never prints secrets.
 - `scripts/batch-convert.sh` — glob-to-directory batch converter using one persistent CLI invocation per file.
-- `references/install.md` — `pip install 'markitdown[all]'` and per-extra breakdown; external tools (`exiftool`); source/dev install; Python version requirements.
+- `references/install.md` — `pip install 'markitdown[all]==0.1.6'` and per-extra breakdown; external tools (`exiftool`); source/dev install; Python version requirements.
 - `references/cli.md` — every CLI flag with examples, stdin/stdout, hints, Azure flags, `--keep-data-uris`, plugin gating, shell-loop batching, common pitfalls.
 - `references/python-api.md` — `MarkItDown(...)` constructor options, `convert*` method variants, `StreamInfo` hints, custom converters / plugins, exceptions, instance reuse.
 - `references/mcp-server.md` — `markitdown-mcp` install, STDIO vs HTTP/SSE, OpenCode / Claude Desktop config, Docker, plugin gating with `MARKITDOWN_ENABLE_PLUGINS`, MCP Inspector debugging, CLI ↔ MCP feature gap.

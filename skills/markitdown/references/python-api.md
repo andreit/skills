@@ -179,7 +179,7 @@ print(md.convert("diagram.png").markdown)
 
 Active for **images** (`.jpg`, `.jpeg`, `.png`) and **PowerPoint** (slide-embedded images). Other formats ignore `llm_client`. The converter base64-encodes the image, sends a vision request, and appends a `# Description:` block after the EXIF/metadata section.
 
-For images inside PDFs / DOCX / XLSX, install the [`markitdown-ocr` plugin](https://github.com/microsoft/markitdown/tree/main/packages/markitdown-ocr): `pip install markitdown-ocr` and pass `enable_plugins=True` to `MarkItDown(...)`.
+For images inside PDFs / DOCX / XLSX, install the [`markitdown-ocr` plugin](https://github.com/microsoft/markitdown/tree/main/packages/markitdown-ocr): `pip install 'markitdown-ocr==0.1.0'` and pass `enable_plugins=True` to `MarkItDown(...)`.
 
 ## Custom converters
 
@@ -217,7 +217,7 @@ md = MarkItDown()
 try:
     result = md.convert("scan.pdf")
 except MissingDependencyException as e:
-    print("install with: pip install 'markitdown[pdf]'", e)
+    print("install with: pip install 'markitdown[pdf]==0.1.6'", e)
 except UnsupportedFormatException:
     print("unsupported file type")
 ```

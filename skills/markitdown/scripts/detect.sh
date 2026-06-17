@@ -17,14 +17,14 @@ if command -v markitdown >/dev/null 2>&1; then
   VER=$(markitdown --version 2>/dev/null | head -n1 || echo "unknown")
   echo "markitdown cli: $VER"
 else
-  echo "markitdown cli: not installed (install: pip install 'markitdown[all]')"
+  echo "markitdown cli: not installed (install: pip install 'markitdown[all]==0.1.6')"
 fi
 
 # MCP server presence
 if command -v markitdown-mcp >/dev/null 2>&1; then
   echo "markitdown-mcp: present"
 else
-  echo "markitdown-mcp: not installed (install: pip install markitdown-mcp)"
+  echo "markitdown-mcp: not installed (install: pip install 'markitdown-mcp==0.0.1a4')"
 fi
 
 # Python version
@@ -77,7 +77,7 @@ else
 fi
 
 # Azure env var NAMES (never values)
-AZ_ENV=$(env | grep -E '^(AZURE_|DOCINTEL_|CU_|MARKITDOWN_)' | cut -d= -f1 | sort -u | tr '\n' ' ' || true)
+AZ_ENV=$(compgen -A variable | grep -E '^(AZURE_|DOCINTEL_|CU_|MARKITDOWN_)' | sort -u | tr '\n' ' ' || true)
 [ -n "$AZ_ENV" ] && echo "azure / markitdown env vars (names only): $AZ_ENV"
 
 # MCP config — check common locations for a markitdown server entry

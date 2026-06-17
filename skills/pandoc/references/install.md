@@ -12,8 +12,7 @@ brew install pandoc
 
 # With a small TeX distribution (recommended for PDF output)
 brew install --cask basictex          # ~100 MB; install more packages with `tlmgr install …`
-# OR a tiny TeX (Yihui Xie's installer, ~250 MB):
-curl -sL "https://yihui.org/tinytex/install-bin-unix.sh" | sh
+# OR a tiny TeX (~250 MB): follow TinyTeX's manual install instructions from the official site instead of piping a remote shell script.
 
 # Helpers
 brew install librsvg                  # rsvg-convert for SVG → PDF
@@ -25,18 +24,18 @@ Also available: MacPorts (`port install pandoc`), [Conda Forge](#conda-forge), t
 
 ```sh
 # Debian/Ubuntu
-sudo apt-get install pandoc texlive librsvg2-bin
+apt-get install pandoc texlive librsvg2-bin
 
 # Fedora
-sudo dnf install pandoc texlive librsvg2-tools
+dnf install pandoc texlive librsvg2-tools
 
 # Arch
-sudo pacman -S pandoc texlive-most librsvg
+pacman -S pandoc texlive-most librsvg
 
 # Distro packages may lag; for latest, install the .deb from GitHub Releases:
 DEB=pandoc-3.x-amd64.deb
 wget https://github.com/jgm/pandoc/releases/latest/download/$DEB
-sudo dpkg -i $DEB
+dpkg -i $DEB
 ```
 
 ### Windows
@@ -89,9 +88,9 @@ Pandoc has no PDF rendering of its own; it shells out to one of:
 |---|---|---|
 | `pdflatex` / `xelatex` / `lualatex` | TeX Live, MiKTeX, MacTeX, BasicTeX, TinyTeX | Default. `xelatex` for Unicode/system fonts, `lualatex` for tagged PDF (PDF/UA). |
 | `tectonic` | `cargo install tectonic` or [download](https://tectonic-typesetting.github.io/) | Self-contained; auto-fetches TeX packages on first run. Great for CI. |
-| `weasyprint` | `pip install weasyprint` or `brew install weasyprint` | HTML/CSS pipeline, no TeX. |
+| `weasyprint` | `pip install 'weasyprint==69.0'` or `brew install weasyprint` | HTML/CSS pipeline, no TeX. |
 | `prince` | <https://www.princexml.com> (non-free, free for non-commercial) | Best-in-class HTML→PDF, tagged PDF support. |
-| `pagedjs-cli` | `npm install -g pagedjs-cli` | HTML paged-media spec. |
+| `pagedjs-cli` | `npm install -g pagedjs-cli@0.4.3` | HTML paged-media spec. |
 | `wkhtmltopdf` | `brew install wkhtmltopdf`; package managers | Legacy WebKit; old, but widely available. |
 | `typst` | `brew install typst`, `cargo install typst-cli`, [releases](https://github.com/typst/typst/releases) | Fast modern engine; small download. |
 | `context` | Part of ConTeXt distribution; `brew install context` | Tagged PDFs out of the box, PDF/A via `-V pdfa`. |
@@ -136,7 +135,7 @@ pandoc --version | grep Features
 
 ```sh
 eval "$(pandoc --bash-completion)"
-# Persist by appending the above line to ~/.bashrc or ~/.zshrc (zsh works too with bashcompinit).
+# To make it available in future shells, add the above line to your preferred shell startup file.
 ```
 
 ## Build from source (advanced)

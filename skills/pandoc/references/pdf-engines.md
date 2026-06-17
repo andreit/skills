@@ -106,7 +106,7 @@ pandoc --pdf-engine=tectonic in.md -o out.pdf
 ### `pagedjs-cli`
 
 - Node.js implementation of CSS Paged Media spec.
-- `npm install -g pagedjs-cli`.
+- `npm install -g pagedjs-cli@0.4.3`.
 
 ### `wkhtmltopdf`
 

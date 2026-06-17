@@ -14,7 +14,7 @@ You can register both on the same `MarkItDown` instance, but use `cu_file_types=
 ### Install
 
 ```sh
-pip install 'markitdown[az-doc-intel]'
+pip install 'markitdown[az-doc-intel]==0.1.6'
 ```
 
 ### Provision (one-time)
@@ -61,7 +61,7 @@ Doc Intelligence is billed per page. To avoid paying for every conversion in a m
 ### Install
 
 ```sh
-pip install 'markitdown[az-content-understanding]'
+pip install 'markitdown[az-content-understanding]==0.1.6'
 ```
 
 ### Provision (one-time)

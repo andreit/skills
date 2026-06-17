@@ -109,10 +109,10 @@ Deploy with `supabase functions deploy stripe-webhook --no-verify-jwt` (Stripe a
 
 ```py
 from flask import Flask, request
-import stripe, os
+import stripe
 
-stripe.api_key = os.environ['STRIPE_SECRET_KEY']
-secret = os.environ['STRIPE_WEBHOOK_SECRET']
+stripe.api_key = load_secret('stripe_secret_key')
+secret = load_secret('stripe_webhook_secret')
 app = Flask(__name__)
 
 @app.post('/webhook')
