@@ -309,7 +309,7 @@ chmod +x caps.py
 pandoc -F ./caps.py in.md -o out.html
 ```
 
-Install the helper: `pip install pandocfilters` (or `panflute` for a more Pythonic API).
+Install the helper: `pip install 'pandocfilters==1.5.1'` (or `pip install 'panflute==2.3.1'` for a more Pythonic API).
 
 ### Supported interpreters by extension
 

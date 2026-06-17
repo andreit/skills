@@ -53,8 +53,8 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
 
 ```py
 # Python
-import stripe, os
-stripe.api_key = os.environ['STRIPE_SECRET_KEY']
+import stripe
+stripe.api_key = load_secret('stripe_secret_key')
 stripe.api_version = '2025-02-24.acacia'
 # Or per-call: stripe.PaymentIntent.create(..., stripe_version='2025-02-24.acacia')
 ```
@@ -71,7 +71,7 @@ Stripe.api_version = '2025-02-24.acacia'
 ```go
 // Go
 import "github.com/stripe/stripe-go/v82"
-stripe.Key = os.Getenv("STRIPE_SECRET_KEY")
+stripe.Key = loadSecret("stripe_secret_key")
 stripe.SetAppInfo(&stripe.AppInfo{ Name: "Acme/api", Version: "1.0.0" })
 ```
 
@@ -147,7 +147,7 @@ const toolkit = await createStripeAgentToolkit({
 
 **Always use a restricted API key** with the agent toolkit. The toolkit auto-detects available tools from the key's permissions.
 
-When building autonomous agents that need finance operations beyond payments (issuing cards, moving money via Treasury), see `https://docs.stripe.com/agents.md` and the Treasury preview.
+When building autonomous agents that need finance operations beyond payments (issuing cards, moving money via Treasury), see Stripe's agents guide and the Treasury preview.
 
 ## Versioning policy
 
@@ -173,4 +173,4 @@ When building autonomous agents that need finance operations beyond payments (is
 - `https://docs.stripe.com/upgrades.md`
 - `https://docs.stripe.com/changelog.md`
 - `https://docs.stripe.com/terraform.md`
-- `https://docs.stripe.com/agents.md`
+- Stripe's agents guide

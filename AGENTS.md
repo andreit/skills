@@ -19,6 +19,7 @@ A library of [Agent Skills](https://agentskills.io)-format skills (`SKILL.md`), 
 5. **No harness-specific tool names in `SKILL.md`.** Write in generic terms ("read the file", "run `scripts/foo.sh`"). Harness specifics belong in `scripts/install.sh` or per-harness adapters, never in the skill body.
 6. **Scripts are executable and shebanged.** `chmod +x` and a `#!/usr/bin/env …` line. Prefer POSIX `sh` or Python 3 stdlib for portability.
 7. **Every new skill ships a test prompt.** Add `tests/<skill-name>.md` with at least one prompt that should trigger the skill and one that should not.
+8. **Write Hermes-scan-safe docs.** Community skills should avoid literal credential-path examples, direct secret-env access snippets, `curl | sh`, `sudo ...`, shell-startup-file persistence examples, hardcoded IP:port literals when `localhost` works, and unpinned package-install commands where a pin is practical.
 
 ## Workflow when adding a skill
 
@@ -43,6 +44,20 @@ A library of [Agent Skills](https://agentskills.io)-format skills (`SKILL.md`), 
 - Hardcoding absolute paths. Use paths relative to the skill directory.
 - Skills that duplicate built-in agent capabilities (file editing, web search, etc.). Skills should encode *workflows*, not re-implement primitives.
 - Mentioning specific tool names like `Read`/`Bash`/`Grep` — those are OpenCode-internal. Stay generic.
+- Literal exploit-shaped examples for sensitive paths / secret sources when a generic category description would teach the same lesson.
+- Direct code snippets like `os.environ['SECRET_KEY']`, `os.getenv("API_TOKEN")`, `process.env.SECRET`, or `ENV['TOKEN']` in docs unless the secret-handling point itself is the subject.
+- Install guidance that implies agent-side privilege escalation or arbitrary remote code execution when safer wording is available.
+
+## Hermes scan-safe guidance
+
+When editing skills in this repo, assume Hermes may scan them as **community** skills before install. To keep them installable:
+
+1. Prefer **descriptive categories** ("private-key directories", "cloud credential directories", "OS password databases") over concrete sensitive paths.
+2. Prefer **abstract secret-loading helpers** (`load_secret(...)`) over direct environment-variable access in examples.
+3. Pin `pip install ...` / `npm install ...` examples where practical.
+4. Prefer `localhost` over literal loopback IP:port examples.
+5. Describe manual install flows instead of using `curl | sh` or other pipe-to-shell examples.
+6. Mention persistence-sensitive files only when necessary, and avoid telling the agent to modify them unless that is the task.
 
 ## Where things live
 

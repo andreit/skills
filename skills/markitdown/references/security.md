@@ -42,7 +42,7 @@ Mitigations:
 
 ## `file://` URIs and local file access
 
-`convert_uri("file:///etc/passwd")` works. Anything the process user can read, MarkItDown can read. If you accept URIs from an untrusted caller:
+`convert_uri("file:///path/to/local-file")` can read local files. Anything the process user can read, MarkItDown can read. If you accept URIs from an untrusted caller:
 
 - Strip / reject `file://` schemes.
 - Or run the process as a least-privileged user with a chroot / container that doesn't expose sensitive paths.

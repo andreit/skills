@@ -15,7 +15,7 @@
 #   - Skips files whose .md output is newer than the source (idempotent re-runs).
 #   - Preserves the source filename stem (foo.pdf → foo.md).
 #   - Continues on per-file failure; exits non-zero if any single conversion fails.
-#   - Requires `markitdown` on PATH. Install: pip install 'markitdown[all]'.
+#   - Requires `markitdown` on PATH. Install: pip install 'markitdown[all]==0.1.6'.
 
 set -u
 
@@ -43,7 +43,7 @@ fi
 
 [ -d "$IN_DIR" ] || { echo "error: input dir not found: $IN_DIR" >&2; exit 1; }
 command -v markitdown >/dev/null 2>&1 || {
-  echo "error: markitdown not on PATH (install: pip install 'markitdown[all]')" >&2
+  echo "error: markitdown not on PATH (install: pip install 'markitdown[all]==0.1.6')" >&2
   exit 1
 }
 

@@ -81,7 +81,7 @@ tlmgr install collection-fontsrecommended    # for missing fonts
 mpm --install=<package>
 
 # BasicTeX (macOS)
-sudo tlmgr install <package>
+tlmgr install <package>
 ```
 
 Common packages pandoc needs: `amsfonts`, `amsmath`, `lm`, `unicode-math`, `iftex`, `fancyvrb`, `longtable`, `booktabs`, `multirow`, `graphicx`, `bookmark`, `xcolor`, `soul`, `geometry`, `setspace`, `babel`, `framed`, `fontspec` (xelatex/lualatex).

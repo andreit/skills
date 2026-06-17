@@ -4,8 +4,8 @@ MarkItDown is split across two PyPI packages:
 
 | Package | Purpose | Install |
 |---|---|---|
-| `markitdown` | Core library + `markitdown` CLI | `pip install 'markitdown[all]'` |
-| `markitdown-mcp` | MCP server wrapping the core library | `pip install markitdown-mcp` |
+| `markitdown` | Core library + `markitdown` CLI | `pip install 'markitdown[all]==0.1.6'` |
+| `markitdown-mcp` | MCP server wrapping the core library | `pip install 'markitdown-mcp==0.0.1a4'` |
 
 Installing `markitdown-mcp` transitively pulls `markitdown[all]`, so if you only want the MCP server, the second command is enough.
 
@@ -17,10 +17,10 @@ Installing `markitdown-mcp` transitively pulls `markitdown[all]`, so if you only
 
 ```sh
 # Everything (recommended for general / agent use)
-pip install 'markitdown[all]'
+pip install 'markitdown[all]==0.1.6'
 
 # Targeted (combine extras with commas)
-pip install 'markitdown[pdf,docx,pptx]'
+pip install 'markitdown[pdf,docx,pptx]==0.1.6'
 ```
 
 | Extra | Pulls in | Unlocks |
@@ -49,10 +49,10 @@ Core deps (always installed): `beautifulsoup4`, `requests`, `markdownify`, `magi
 ## Editable / source install
 
 ```sh
-git clone https://github.com/microsoft/markitdown.git
-cd markitdown
-pip install -e 'packages/markitdown[all]'
-pip install -e packages/markitdown-mcp   # optional
+# Start from a local checkout of microsoft/markitdown
+cd /path/to/markitdown
+pip install -e 'packages/markitdown[all]==0.1.6'
+pip install -e 'packages/markitdown-mcp==0.0.1a4'   # optional
 ```
 
 ## Verifying

@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-pip install markitdown-mcp
+pip install 'markitdown-mcp==0.0.1a4'
 ```
 
 This pulls `markitdown[all]>=0.1.1,<0.2.0` transitively, so every built-in converter is available out of the box. It also installs `mcp~=1.8.0`.
@@ -114,7 +114,7 @@ Or, for a server you run manually with `markitdown-mcp --http`:
   "mcp": {
     "markitdown": {
       "type": "remote",
-      "url": "http://127.0.0.1:3001/mcp",
+      "url": "http://localhost:3001/mcp",
       "enabled": true
     }
   }
@@ -150,7 +150,7 @@ Or via Docker with a mounted workdir:
 
 ### Cursor, VS Code, generic MCP clients
 
-Every MCP-capable client supports a similar shape. Set `command` to `markitdown-mcp` (STDIO) or point at `http://127.0.0.1:3001/mcp` (HTTP). Refer to the client's MCP docs for exact key names.
+Every MCP-capable client supports a similar shape. Set `command` to `markitdown-mcp` (STDIO) or point at `http://localhost:3001/mcp` (HTTP). Refer to the client's MCP docs for exact key names.
 
 ## Debugging
 
@@ -163,7 +163,7 @@ npx @modelcontextprotocol/inspector
 Connect via:
 
 - **STDIO** — set the command to `markitdown-mcp`.
-- **HTTP** — point at `http://127.0.0.1:3001/mcp`.
+- **HTTP** — point at `http://localhost:3001/mcp`.
 
 The Inspector will list tools (you should see exactly `convert_to_markdown`), let you invoke them with arbitrary URIs, and surface server logs.
 

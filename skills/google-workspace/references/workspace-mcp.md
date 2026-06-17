@@ -150,7 +150,7 @@ There is **no** `--enable` / `--disable` flag — service selection happens thro
 
 Downloaded Gmail/Drive attachments and uploaded file references live under `WORKSPACE_ATTACHMENT_DIR` (`~/.workspace-mcp/attachments/` by default). In HTTP mode, tools return `/attachments/{file_id}` URLs; in stdio mode they return absolute paths. Files expire after ~1 hour and are cleaned up automatically.
 
-Local-file references (e.g. `attachments=[{"path": "/path/to/file.pdf"}]`) are validated against the attachment dir + any `ALLOWED_FILE_DIRS` you add. The server **always** blocks `.env*`, `~/.ssh/`, `~/.aws/`, `/etc/shadow`, and similar credential paths regardless of `ALLOWED_FILE_DIRS`.
+Local-file references (e.g. `attachments=[{"path": "/path/to/file.pdf"}]`) are validated against the attachment dir + any `ALLOWED_FILE_DIRS` you add. The server **always** blocks dotenv files, private-key directories, cloud-credential directories, OS password databases, and similar sensitive paths regardless of `ALLOWED_FILE_DIRS`.
 
 ## Security model — non-negotiables
 

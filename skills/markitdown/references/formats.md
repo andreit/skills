@@ -75,7 +75,7 @@ MarkItDown handles a wide format surface but the output quality varies. This pag
 - Always available, but **output is empty without one of two integrations:**
   1. `exiftool` on the system — extracts EXIF, GPS, title, caption.
   2. `llm_client=` in Python — appends an LLM-generated caption.
-- For images embedded in PDFs / DOCX / XLSX, see the `markitdown-ocr` plugin (`pip install markitdown-ocr`) — it adds vision-OCR over those embedded images when `enable_plugins=True`.
+- For images embedded in PDFs / DOCX / XLSX, see the `markitdown-ocr` plugin (`pip install 'markitdown-ocr==0.1.0'`) — it adds vision-OCR over those embedded images when `enable_plugins=True`.
 
 ## Audio (`.wav`, `.mp3`, `.mp4`, `.flac`, `.aiff`)
 
@@ -115,7 +115,7 @@ MarkItDown handles a wide format surface but the output quality varies. This pag
 | Symptom | Cause | Fix |
 |---|---|---|
 | PDF converts to empty / whitespace | Scanned (image-only) PDF | Azure DI / Azure CU / `markitdown-ocr` plugin |
-| `MissingDependencyException` | Required extra not installed | `pip install 'markitdown[<extra>]'` |
+| `MissingDependencyException` | Required extra not installed | `pip install 'markitdown[<extra>]==0.1.6'` |
 | `[No speech detected]` from audio | Silence / Google API failure | Switch to Azure CU or Whisper |
 | Image converts to almost nothing | No `exiftool` and no `llm_client` | Install `exiftool` and/or pass `llm_client=` |
 | HTML output is multi-MB | `data:` URIs preserved | Don't pass `--keep-data-uris` unless intentional |
