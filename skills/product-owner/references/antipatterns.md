@@ -185,7 +185,7 @@ Fix: Per Scrum Guide 2020, scope may be **renegotiated** — that means trading,
 
 The PO and PM roles overlap, especially in small orgs where one person does both. When in doubt about who owns what:
 
-| Question | PO (this skill) | PM (separate skill — out of scope here) |
+| Question | PO (this skill) | PM (see `product-manager` skill) |
 |---|---|---|
 | *Should we even build this?* | ❌ Hand off | ✅ |
 | *What's the smallest valuable slice?* | ✅ | (collaborate) |
