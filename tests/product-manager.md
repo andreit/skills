@@ -78,6 +78,21 @@
 - "Sanity-check this story before handoff." (PO skill)
 - "Draft a one-pager PRD." (PO skill — PRD is downstream of strategy)
 
+### Full market research → market-researcher
+- "Design a brand-equity tracker for the EU market." (market-researcher skill — full study design)
+- "Run a Van Westendorp price-sensitivity study." (market-researcher skill — primary pricing study; PM frames pricing, MR runs the study)
+- "Run a choice-based conjoint to size feature value." (market-researcher skill)
+- "Design a Gabor-Granger ladder for our new subscription tier." (market-researcher skill)
+- "Build a needs-based segmentation and a typing tool." (market-researcher skill)
+- "Run a MaxDiff on 18 candidate features." (market-researcher skill — feature ranking research)
+- "Scope a U&A (Usage & Attitudes) study in the home-coffee category." (market-researcher skill)
+- "Pre-test these 3 video ads with n ≥ 300 before media." (market-researcher skill)
+- "Stand up an NPS / CSAT / CES program with relationship + transactional waves." (market-researcher skill)
+- "Draft the screener and questionnaire for next month's wave." (market-researcher skill)
+- "Bias-check this survey for leading questions and double-barrels." (market-researcher skill)
+- "Synthesize 8 focus-group transcripts into themes." (market-researcher skill)
+- "Compute sample size for ±5% MoE at 95% confidence." (market-researcher skill)
+
 ### Engineering / DevOps
 - "Implement this React component."
 - "Why is my Next.js build failing?"

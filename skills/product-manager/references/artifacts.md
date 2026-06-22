@@ -28,6 +28,7 @@ Use this to map a PM request to the right artifact and template. Default to the 
 | The user asks for … | Skill / response |
 |---|---|
 | "Write a user story." / "Write AC." / "Split this epic." / "Rank this backlog." | Out of PM scope — that is **`product-owner`** work. Hand off. |
+| "Design a brand tracker." / "Build a needs-based segmentation + typing tool." / "Run a Van Westendorp / Gabor-Granger / conjoint pricing study." / "Run a MaxDiff on these features." / "Design a U&A study." / "Pre-test these 3 ads with n ≥ 200." / "Stand up an NPS / CSAT / CES program." / "Bias-check this survey." | Out of PM scope — these are full primary market-research studies. That is **`market-researcher`** work. PM *commissions* and *consumes*; MR *designs and runs*. Hand off. |
 | "Estimate how long this will take." | Out of scope — Developers estimate (Scrum Guide 2020). Frame the work so it *can* be estimated; let the team do it. |
 | "Write performance reviews." / "Plan the offsite." | People management — out of scope. Decline politely. |
 | "Implement this." / "Deploy this." | Engineering / DevOps — use respective skills. |
