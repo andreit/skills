@@ -104,7 +104,7 @@ gh issue develop <number> --base main --branch-repo owner/repo --checkout
 gh issue develop <number> --list
 ```
 
-Linked branches auto-close the issue on PR merge if the PR body includes `Closes #<n>` / `Fixes #<n>` / `Resolves #<n>`.
+Linked branches auto-close the issue on PR merge if the PR body includes `Closes #NNN` / `Fixes #NNN` / `Resolves #NNN` (where `NNN` is the issue number).
 
 ## Pull requests
 

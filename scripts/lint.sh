@@ -7,6 +7,8 @@ Checks:
   - `name` matches directory and regex ^[a-z0-9]+(-[a-z0-9]+)*$, <=64 chars.
   - `description` is 1-1024 chars.
   - Only recognized frontmatter keys present (warns on unknown).
+  - Bare (unquoted) frontmatter values containing ' #' — strict YAML parsers
+    truncate at the '#' (comment), so this is a silent-truncation trap.
   - SKILL.md body <= MAX_LINES.
   - tests/<name>.md exists.
   - Scripts under skills/<name>/scripts/ have a shebang and are executable.
@@ -90,6 +92,77 @@ def parse_frontmatter(text: str, where: str) -> dict[str, object] | None:
     return data
 
 
+def is_fully_quoted(val: str) -> bool:
+    """True if val is entirely wrapped in matching '...' or "..." quotes.
+
+    Whitespace inside the quoted region is fine; a trailing '#comment' after
+    the closing quote would still be YAML-truncated, but that's a separate
+    (much rarer) trap. This is the common case we want to catch.
+    """
+    v = val.strip()
+    if len(v) < 2:
+        return False
+    return (v[0] == v[-1]) and v[0] in ('"', "'")
+
+
+def check_yaml_hash_trap(text: str, where: str) -> None:
+    """Warn on bare (unquoted) frontmatter values containing ' #'.
+
+    Strict YAML parsers (including the one OpenCode uses at runtime) treat
+    ' #' in a bare scalar as the start of a comment and drop everything from
+    the '#' to end-of-line. The repo's lint parser is intentionally lenient
+    and does NOT strip inline comments, so this bug went undetected for skills
+    that describe GitHub / IRC / Slack / etc. — anywhere '#' appears naturally
+    (issue/PR numbers, C# / F# names, channel names, hex colors, etc.).
+
+    Recommendation to the author: wrap the value in double quotes (escape any
+    inner '"' as '\\"') or rephrase to avoid ' #'.
+    """
+    if not text.startswith("---\n"):
+        return
+    end = text.find("\n---", 4)
+    if end == -1:
+        return
+    body = text[4:end]
+
+    # Match either top-level `key: value` or nested `  key: value` (two-space
+    # indent inside a map). Only inspect the value portion.
+    line_re = re.compile(r"^(?:  )?([A-Za-z0-9_-]+):\s*(.+)$")
+
+    for lineno, raw in enumerate(body.splitlines(), start=2):
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        m = line_re.match(raw)
+        if not m:
+            continue
+        key, val = m.group(1), m.group(2)
+        # Only bare (unquoted) scalars are at risk.
+        if is_fully_quoted(val):
+            continue
+        # ' #' anywhere in the bare value is the trap. YAML also treats
+        # tabs+# as a comment separator, but leading whitespace before '#'
+        # is what matters; ' #' catches the typical natural-language case.
+        idx = val.find(" #")
+        if idx == -1:
+            # Also flag a bare value that starts with '#' — YAML treats the
+            # whole value as empty in that case, which is almost never intent.
+            if val.lstrip().startswith("#"):
+                warn(
+                    f"{where}:{lineno}: bare frontmatter value for '{key}' "
+                    f"starts with '#'; YAML will parse this as empty. "
+                    f"Wrap the value in double quotes."
+                )
+            continue
+        truncated_at = val[:idx]
+        dropped = val[idx:].rstrip()
+        warn(
+            f"{where}:{lineno}: bare frontmatter value for '{key}' contains ' #'; "
+            f"strict YAML will truncate to {truncated_at!r} and drop {dropped!r}. "
+            f"Wrap the value in double quotes or rephrase to avoid ' #'."
+        )
+
+
 def lint_skill(skill_dir: Path) -> None:
     name = skill_dir.name
     skill_md = skill_dir / "SKILL.md"
@@ -103,6 +176,9 @@ def lint_skill(skill_dir: Path) -> None:
     fm = parse_frontmatter(text, where)
     if fm is None:
         return
+
+    # Warn on ' #' in bare frontmatter values (strict YAML truncation trap).
+    check_yaml_hash_trap(text, where)
 
     # Required keys
     for k in REQUIRED_KEYS:
