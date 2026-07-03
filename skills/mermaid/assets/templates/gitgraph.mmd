@@ -1,0 +1,38 @@
+---
+title: Feature Development Flow
+---
+%% gitGraph — Git branching visualization.
+%% Direction is postfix-colon: gitGraph LR:, not gitGraph LR.
+%% Commit types: NORMAL (default), HIGHLIGHT, REVERSE.
+gitGraph LR:
+    accTitle: Feature development git flow
+    accDescr: Simulated Git history showing a feature branch, hotfix, and release.
+
+    commit id: "init"
+    commit id: "add readme"
+
+    branch develop
+    checkout develop
+    commit id: "scaffold app"
+
+    branch feature/login
+    checkout feature/login
+    commit id: "form UI"
+    commit id: "validation"
+    commit id: "tests"
+
+    checkout develop
+    merge feature/login tag: "login-mvp"
+
+    checkout main
+    branch hotfix/security
+    commit id: "patch CVE" type: HIGHLIGHT
+    checkout main
+    merge hotfix/security tag: "v1.0.1"
+
+    checkout develop
+    merge main
+    commit id: "rc1"
+
+    checkout main
+    merge develop tag: "v1.1.0"

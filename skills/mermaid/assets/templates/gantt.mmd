@@ -1,0 +1,33 @@
+---
+title: Q3 Roadmap
+---
+%% gantt — schedules with tasks, sections, dependencies.
+%% Task syntax: label : [tag,]* id, start, duration|end
+%%   Tags: done | active | crit | milestone
+%%   Start: YYYY-MM-DD | after <id> [<id2>...]
+%%   End:   YYYY-MM-DD | Nd | Nw | Nh | until <id>
+%% excludes weekends skips inside tasks (creates visual gaps between tasks).
+gantt
+    accTitle: Q3 product roadmap
+    accDescr: Gantt chart of Q3 discovery, build, and launch phases.
+
+    title Q3 Product Roadmap
+    dateFormat  YYYY-MM-DD
+    axisFormat  %b %d
+    excludes    weekends
+
+    section Discovery
+    User interviews         :done,     disc1, 2026-07-01, 10d
+    Draft PRD               :active,   disc2, after disc1, 5d
+    Design review           :crit,     disc3, after disc2, 2d
+
+    section Build
+    API scaffolding         :          build1, after disc3, 10d
+    Data model              :          build2, after disc3, 8d
+    UI implementation       :          build3, after disc3, 15d
+    Integration             :          build4, after build1 build2 build3, 5d
+
+    section Launch
+    QA and bug bash         :          qa1, after build4, 5d
+    Beta rollout            :crit,     beta1, after qa1, 5d
+    GA launch               :milestone, ga1, after beta1, 0d

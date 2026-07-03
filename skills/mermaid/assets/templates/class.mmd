@@ -1,0 +1,53 @@
+---
+title: Example Class Diagram
+---
+%% classDiagram — OO / type model.
+%% Members: + public, - private, # protected, ~ package.
+%% Trailing () marks a method; without it it's an attribute.
+%% Generics with ~T~. Namespaces with `namespace Foo { ... }`.
+classDiagram
+    accTitle: Example class diagram
+    accDescr: A base Animal class inherited by Duck (also implements Swimmer) and Fish.
+
+    direction TB
+
+    class Animal {
+        <<abstract>>
+        +int age
+        +String gender
+        +isMammal() bool
+        +mate()*
+    }
+
+    class Duck {
+        +String beakColor
+        +swim()
+        +quack()
+    }
+
+    class Fish {
+        -int sizeInCm
+        +swim()
+    }
+
+    class Swimmer {
+        <<interface>>
+        +swim()
+    }
+
+    Animal <|-- Duck : extends
+    Animal <|-- Fish : extends
+    Swimmer <|.. Duck : implements
+    Swimmer <|.. Fish : implements
+
+    Duck "1" o-- "*" Feather : has
+
+    class Feather {
+        +String color
+        +Float length
+    }
+
+    %% Relationship arrows:
+    %% <|-- inheritance   *-- composition   o-- aggregation
+    %% --> association    -- link           ..> dependency
+    %% ..|> realization   ..  dashed link

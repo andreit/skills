@@ -1,0 +1,41 @@
+---
+title: Example Sequence Diagram
+---
+%% sequenceDiagram — actors interact over time.
+%% Every loop / alt / opt / par / critical / break / box / rect needs `end`.
+%% style / classDef / linkStyle are silently ignored here. Use themeVariables.
+sequenceDiagram
+    accTitle: Example sequence diagram
+    accDescr: A user logs in via an app, which authenticates against a service and stores a session.
+
+    autonumber
+    participant U as User
+    participant A as App
+    participant S as Auth Service
+    participant D as Session Store
+
+    U->>A: Login (creds)
+    activate A
+    A->>S: POST /authenticate
+    activate S
+    S-->>A: JWT + refresh token
+    deactivate S
+    A->>D: Store session
+    A-->>U: 200 OK + set-cookie
+    deactivate A
+
+    Note over A,D: Session cached for 15m.
+
+    alt refresh token still valid
+        U->>A: Any request
+        A->>D: Look up session
+        D-->>A: Session found
+        A-->>U: Response
+    else session expired
+        U->>A: Any request
+        A-->>U: 401 Unauthorized
+    end
+
+    %% Arrow types: -> line no arrow, --> dotted no arrow,
+    %% ->> line + arrow, -->> dotted + arrow, <<->> bidirectional,
+    %% -x line + cross, -) async open arrow.

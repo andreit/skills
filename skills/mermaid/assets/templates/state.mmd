@@ -1,0 +1,42 @@
+---
+title: Example State Diagram
+---
+%% stateDiagram-v2 — finite state machine.
+%% ALWAYS use stateDiagram-v2, not stateDiagram (v1 is deprecated).
+%% [*] at the top = start; [*] at the bottom = end.
+stateDiagram-v2
+    accTitle: Example state machine
+    accDescr: Order lifecycle from creation through payment, fulfilment, and completion or refund.
+
+    [*] --> Created
+
+    Created --> AwaitingPayment : place order
+    AwaitingPayment --> Paid : payment confirmed
+    AwaitingPayment --> Cancelled : timeout
+
+    Paid --> Fulfilling
+    Fulfilling --> Shipped : dispatched
+    Shipped --> Delivered : signed for
+
+    state Fulfilling {
+        [*] --> Picking
+        Picking --> Packing
+        Packing --> Labelling
+        Labelling --> [*]
+    }
+
+    Delivered --> Completed
+    Delivered --> RefundRequested : issue reported
+    RefundRequested --> Refunded : approved
+    RefundRequested --> Completed : denied
+
+    Completed --> [*]
+    Refunded --> [*]
+    Cancelled --> [*]
+
+    note right of Fulfilling : Composite state — 3 internal steps.
+
+    %% Choice / fork / join:
+    %% state ChoiceExample <<choice>>
+    %% state ForkExample   <<fork>>
+    %% state JoinExample   <<join>>

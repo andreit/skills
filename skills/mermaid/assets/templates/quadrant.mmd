@@ -1,0 +1,26 @@
+---
+title: Priority Matrix
+---
+%% quadrantChart — 2×2 matrix (Eisenhower, BCG, effort/impact).
+%% Points must be in [0..1] × [0..1].
+%% Optional per-point styling: radius, color, stroke-color, stroke-width.
+quadrantChart
+    accTitle: Priority matrix
+    accDescr: Backlog items placed on urgency and importance axes.
+
+    title Priority Matrix (urgency × importance)
+    x-axis Low urgency --> High urgency
+    y-axis Low importance --> High importance
+    quadrant-1 Do first
+    quadrant-2 Schedule
+    quadrant-3 Delegate
+    quadrant-4 Eliminate
+
+    "Fix P0 bug"                 : [0.9, 0.9]
+    "Write Q4 OKRs"              : [0.3, 0.9]
+    "Draft blog post"            : [0.2, 0.5]
+    "Refactor logging"           : [0.4, 0.6]
+    "Answer support email"       : [0.7, 0.3]
+    "Attend low-stakes meeting"  : [0.5, 0.2]
+    "Deep documentation review"  : [0.1, 0.7]
+    "Reply to spam"              : [0.6, 0.05]

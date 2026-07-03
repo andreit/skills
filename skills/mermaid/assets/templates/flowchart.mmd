@@ -1,0 +1,28 @@
+---
+title: Example Flowchart
+config:
+  theme: default
+---
+%% flowchart LR|TD|BT|RL — pick your direction.
+%% Quote every label that isn't purely [A-Za-z0-9_].
+flowchart LR
+    accTitle: Example flowchart
+    accDescr: A minimal flowchart with a decision node, showing yes/no branches.
+
+    Start(["Start"]) --> Input[/"User input"/]
+    Input --> Check{"Valid?"}
+    Check -->|"Yes"| Save[("Database")]
+    Check -->|"No"| Error["Show error"]
+    Save --> Done(["Done"])
+    Error --> Input
+
+    %% Node shapes: [] rect, () rounded, ([]) stadium, [[]] subroutine,
+    %% [()] cylinder, ((())) doublecircle, > asymmetric, {} diamond,
+    %% {{}} hexagon, [/\] [\/] trapezoid, [/[/\]] parallelogram.
+    %% Edges: --> arrow, --- line, -.-> dotted, ==> thick, --x cross, -) async.
+
+    %% Uncomment to style:
+    %% classDef ok fill:#d1fae5,stroke:#065f46,color:#065f46
+    %% classDef err fill:#fee2e2,stroke:#991b1b,color:#991b1b
+    %% class Save,Done ok
+    %% class Error err
