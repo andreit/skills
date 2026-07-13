@@ -46,5 +46,6 @@ Grounded in "Anatomy of an Adobe Portfolio Site".
 - Design/customize and Settings panels for site-wide and page-level options.
 - Top toolbar with Preview and Publish/Update controls.
 
-Because exact markup shifts between releases, **map these landmarks by snapshot at
-runtime** (see `browser-automation.md`) rather than assuming fixed selectors.
+Because exact labels and placement shift between themes and releases, **describe
+these landmarks by purpose and location** (see `writing-instructions.md`) and tell
+the user what to look for rather than asserting one fixed label.

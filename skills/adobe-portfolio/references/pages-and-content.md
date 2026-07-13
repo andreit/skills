@@ -20,7 +20,7 @@ Docs: `https://help.myportfolio.com/hc/en-us/categories/360002319433-Pages-Conte
   `destructive-ops.md`.
 - **Duplicate:** reuse a page's layout as a starting point.
 - **Reorder:** drag pages in the list; reorder modules by dragging within the
-  page. Verify order by re-snapshotting.
+  page. Have the user verify the new order visually (or in Preview).
 - **Password-protect** individual pages, or set a site-wide password (see
   `settings-seo-analytics.md`).
 - **Page info:** each page has a title and description that can also surface on

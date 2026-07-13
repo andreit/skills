@@ -20,10 +20,10 @@ Docs:
 - **SSL** certificates are provisioned automatically for connected domains.
 - **Disconnect / reconnect** flows exist for troubleshooting.
 
-**Confirm before changing a live domain.** Disconnecting or repointing a domain
-that's already serving the live site can take the site offline for visitors during
-propagation — treat as destructive (`destructive-ops.md`). The agent can guide DNS
-steps but the user performs registrar-side changes and any purchases.
+**Flag changes to a live domain before the user makes them.** Disconnecting or
+repointing a domain that's already serving the live site can take the site offline
+for visitors during propagation — treat as destructive (`destructive-ops.md`). Guide
+the DNS steps, but the user performs registrar-side changes and any purchases.
 
 ## Preview (safe)
 
@@ -31,20 +31,20 @@ steps but the user performs registrar-side changes and any purchases.
   site. This is the primary verification tool — use it freely.
 - Preview at desktop/tablet/mobile widths for responsive checks.
 
-## Publish / update (consent-gated)
+## Publish / update (flag before the user does it)
 
 - Editor changes stay as a **draft** until published. **Publishing** makes the
   current draft live; on an already-published site the control is **Update**.
-- **Never publish or update without explicit user consent.** State exactly what
-  will go live, then wait for approval. After publishing, report the live URL and
-  re-check it loads.
+- **Always flag publishing/updating and get the user's go-ahead first.** In your
+  instructions, state exactly what will go live before the publish step. After they
+  publish, ask for the live URL and help verify it loads.
 
-## Unpublish (consent-gated)
+## Unpublish (flag before the user does it)
 
 - **Unpublishing** takes the site offline (visitors can no longer reach it). The
-  content/draft is retained and can be re-published. Confirm before unpublishing.
+  content/draft is retained and can be re-published. Warn the user before this step.
 
 ## Delete site (destructive, irreversible)
 
-- Deleting a site is permanent. Never do this without explicit, unambiguous user
-  confirmation — see `destructive-ops.md`.
+- Deleting a site is permanent. Warn the user unambiguously and confirm they intend
+  it before they proceed — see `destructive-ops.md`.

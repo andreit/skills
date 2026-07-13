@@ -30,10 +30,10 @@ Docs: `https://help.myportfolio.com/hc/en-us/categories/360002363734-Adobe-Integ
 - Use **Adobe Fonts** for site typography. Selected fonts become available as the
   site-wide font (see `design-and-theme.md`).
 
-## Automation notes
+## Notes for writing instructions
 
-- Integrations authenticate through the already-signed-in Adobe session. Never
-  enter Adobe credentials yourself; if an integration prompts for a separate
-  sign-in/authorization, pause and let the user complete it, then resume.
-- After importing, verify the imported pages/images in the editor and Preview
-  before any publish.
+- Integrations authenticate through the user's already-signed-in Adobe session.
+  Never ask for Adobe credentials; if an integration prompts for a separate
+  sign-in/authorization, tell the user to complete it in their browser.
+- After importing, have the user check the imported pages/images in the editor and
+  in Preview before any publish.

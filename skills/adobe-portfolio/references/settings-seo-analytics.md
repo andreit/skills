@@ -37,9 +37,10 @@ From the site's Settings panel:
   visitors. If GA isn't recording, re-check the ID and that the site is published
   (tracking only runs on the live site).
 
-## Notes for automation
+## Notes for writing instructions
 
-- These are form fields in side panels/drawers — snapshot the panel, target
-  inputs by their visible labels, type values, and confirm the field saved.
+- These are form fields in side panels/drawers — tell the user which panel to open
+  and which labeled field to fill, then to save/close the panel.
 - None of these settings publish the site by themselves, but they only take
-  effect for visitors once the site is (re)published — get consent to publish.
+  effect for visitors once the site is (re)published — flag publishing as an opt-in
+  step (`destructive-ops.md`).

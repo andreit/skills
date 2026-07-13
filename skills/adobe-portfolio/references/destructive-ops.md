@@ -1,13 +1,15 @@
-# Destructive & consent-required operations
+# Destructive & confirmation-required steps to flag
 
-Never perform any operation below without first stating the exact intent and
-getting **explicit user consent**. When possible, verify via Preview instead of
-publishing. Default posture is read/reconnaissance; escalate to these only on
-clear approval.
+You don't click anything in Adobe Portfolio — the user does. Your job is to make
+sure the user never trips a destructive or irreversible step unaware. For any step
+below, put a visible warning **immediately before** it in your instructions, state
+whether it can be undone, and ask the user to confirm they want to proceed before
+they do it. Prefer steering the user to **Preview** to check their work instead of
+publishing to check.
 
-## Requires explicit consent — always
+## Flag these — always warn and get a go-ahead first
 
-| Operation | Why | Undo? |
+| Step | Why it's risky | Undo? |
 |---|---|---|
 | **Publish / Update site** | Pushes the current draft live to visitors | Re-publishable; can unpublish, but the change was public |
 | **Unpublish site** | Takes the live site offline | Re-publishable; draft retained |
@@ -20,27 +22,28 @@ clear approval.
 | **Buying a domain (Namecheap) or any paid action** | Spends money | Subject to registrar/refund policy |
 | **Disable an integration that deletes synced pages** | May remove imported content | May require re-import |
 
-## Safe without special consent
+## Safe — no special warning needed
 
-- Opening the dashboard/editor and inspecting state.
+- Opening the dashboard/editor and looking around.
 - Adding/editing pages and modules in the **draft** (not yet live).
 - Reordering pages/modules in the draft.
-- Editing settings/SEO/design in the draft (they only affect visitors after a
-  publish, which is itself consent-gated).
+- Editing settings/SEO/design in the draft (these only reach visitors after a
+  publish, which is itself a flagged step).
 - **Preview** at any width.
 
-## Confirmation pattern
+## How to warn in your instructions
 
-Before a consent-required action, say plainly:
-- what the action is,
-- what it affects (which site/page/domain),
+Right before a risky step, state plainly:
+- what the step does,
+- what it affects (which site / page / domain),
 - whether it's reversible,
-- and ask for a clear yes.
+- and ask the user to confirm before doing it.
 
-Then, and only then, execute — and verify + report the result afterward.
+Example: "⚠️ **Next step publishes your site — it becomes visible to everyone.**
+If you're ready, click **Publish** in the top-right. Tell me once it's live and I'll
+help you verify it."
 
 ## Credentials & privacy
 
-- Never enter, request, store, print, or transmit Adobe credentials, cookies, or
-  session tokens. Rely on the user's existing signed-in browser session.
-- `scripts/detect-session.sh` reports session *status* only — never secrets.
+- Never ask the user to share Adobe credentials, cookies, or session tokens, and
+  never request them yourself. The user signs in on their own in their browser.
