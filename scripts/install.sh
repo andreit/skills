@@ -1,16 +1,20 @@
 #!/usr/bin/env sh
-# install.sh — symlink each skill in skills/ into a universal `.agents/skills/` directory.
+# install.sh — symlink each skill in skills/ into a harness skills directory.
 #
-# All major CLI harnesses (OpenCode, Gemini CLI, GitHub Copilot CLI) honor the
-# `.agents/skills/` path as a cross-tool interoperability alias, so a single
-# install target works everywhere. See:
+# OpenCode, Gemini CLI, and GitHub Copilot CLI honor the universal
+# `.agents/skills/` path as a cross-tool interoperability alias, so one install
+# target reaches all three. Claude Code does NOT read `.agents/skills/` — it
+# discovers skills under `~/.claude/skills/` (user) or `./.claude/skills/`
+# (project), so it needs its own target (`--target claude`). See:
 #   - https://opencode.ai/docs/skills
 #   - https://geminicli.com/docs/cli/skills/
 #   - https://docs.github.com/en/copilot/concepts/agents/about-agent-skills
+#   - https://docs.claude.com/en/docs/claude-code/skills
 
 set -eu
 
 SCOPE="user"
+TARGET_NAME="agents"
 DRY_RUN=0
 FORCE=0
 TARGET_DIR=""
@@ -20,18 +24,23 @@ usage() {
 Usage: $0 [options]
 
 Options:
+  --target <t>       agents (default) | claude
+                       agents -> .agents/skills  (OpenCode, Gemini, Copilot)
+                       claude -> .claude/skills  (Claude Code)
   --scope <s>        user (default) | project
-                       user    -> ~/.agents/skills
-                       project -> ./.agents/skills
+                       user    -> \$HOME/<target>
+                       project -> ./<target>
   --target-dir <p>   Override the install directory entirely (advanced).
-                     Useful if you want to install only into a harness-specific
-                     path like ~/.config/opencode/skills or ~/.gemini/skills.
+                     Useful for a harness-specific path like
+                     ~/.config/opencode/skills or ~/.gemini/skills.
   --force            Replace existing entries at the target.
   --dry-run          Print what would happen without doing it.
   -h, --help         Show this help.
 
 Examples:
-  $0                                    # ~/.agents/skills (works for all harnesses)
+  $0                                    # ~/.agents/skills (OpenCode/Gemini/Copilot)
+  $0 --target claude                    # ~/.claude/skills (Claude Code)
+  $0 --target claude --scope project    # ./.claude/skills
   $0 --scope project                    # ./.agents/skills
   $0 --target-dir ~/.config/opencode/skills   # OpenCode-only install
 EOF
@@ -40,6 +49,7 @@ EOF
 
 while [ $# -gt 0 ]; do
   case "$1" in
+    --target)     TARGET_NAME="${2:-}"; shift 2 ;;
     --scope)      SCOPE="${2:-}"; shift 2 ;;
     --target-dir) TARGET_DIR="${2:-}"; shift 2 ;;
     --force)      FORCE=1; shift ;;
@@ -54,6 +64,12 @@ SKILLS_DIR="$ROOT/skills"
 
 [ -d "$SKILLS_DIR" ] || { echo "error: $SKILLS_DIR not found" >&2; exit 1; }
 
+case "$TARGET_NAME" in
+  agents) TARGET_LEAF=".agents/skills" ;;
+  claude) TARGET_LEAF=".claude/skills" ;;
+  *) echo "error: --target must be 'agents' or 'claude'" >&2; exit 2 ;;
+esac
+
 if [ -n "$TARGET_DIR" ]; then
   # Expand a leading ~
   case "$TARGET_DIR" in
@@ -62,8 +78,8 @@ if [ -n "$TARGET_DIR" ]; then
   TARGET="$TARGET_DIR"
 else
   case "$SCOPE" in
-    user)    TARGET="$HOME/.agents/skills" ;;
-    project) TARGET="$PWD/.agents/skills" ;;
+    user)    TARGET="$HOME/$TARGET_LEAF" ;;
+    project) TARGET="$PWD/$TARGET_LEAF" ;;
     *) echo "error: --scope must be 'user' or 'project'" >&2; exit 2 ;;
   esac
 fi

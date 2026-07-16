@@ -4,7 +4,7 @@ Rules for any agent editing this repository.
 
 ## What this repo is
 
-A library of [Agent Skills](https://agentskills.io)-format skills (`SKILL.md`), canonical under `skills/<name>/`. Installed via symlinks into the universal `.agents/skills/` path, which is honored natively by OpenCode, Gemini CLI, and GitHub Copilot CLI. No harness-specific adapters exist or are needed.
+A library of [Agent Skills](https://agentskills.io)-format skills (`SKILL.md`), canonical under `skills/<name>/`. Installed via symlinks into a harness skills directory: the universal `.agents/skills/` path (honored natively by OpenCode, Gemini CLI, and GitHub Copilot CLI), or `.claude/skills/` for Claude Code, which does not read the universal path (`./scripts/install.sh --target claude`). The `SKILL.md` files are identical across all of them — only the install target differs, and no harness-specific adapters exist or are needed.
 
 ## Hard rules
 
@@ -16,7 +16,7 @@ A library of [Agent Skills](https://agentskills.io)-format skills (`SKILL.md`), 
    - Optional: `license`, `compatibility`, `metadata` (string-to-string map).
    - No other fields — OpenCode ignores them.
 4. **Keep `SKILL.md` short.** Aim for ≤150 lines. Push reference material into `references/` and load it on demand from within the skill's workflow.
-5. **No harness-specific tool names in `SKILL.md`.** Write in generic terms ("read the file", "run `scripts/foo.sh`"). Harness specifics belong in `scripts/install.sh` or per-harness adapters, never in the skill body.
+5. **No harness-specific tool names in `SKILL.md`.** Write in generic terms ("read the file", "run `scripts/foo.sh`"). Harness specifics belong in `scripts/install.sh` or per-harness adapters, never in the skill body. Staying generic is also what keeps every skill portable across OpenCode, Gemini CLI, Copilot CLI, and Claude Code without edits.
 6. **Scripts are executable and shebanged.** `chmod +x` and a `#!/usr/bin/env …` line. Prefer POSIX `sh` or Python 3 stdlib for portability.
 7. **Every new skill ships a test prompt.** Add `tests/<skill-name>.md` with at least one prompt that should trigger the skill and one that should not.
 8. **Write Hermes-scan-safe docs.** Community skills should avoid literal credential-path examples, direct secret-env access snippets, `curl | sh`, `sudo ...`, shell-startup-file persistence examples, hardcoded IP:port literals when `localhost` works, and unpinned package-install commands where a pin is practical.

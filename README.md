@@ -2,13 +2,17 @@
 
 A personal, shareable library of agentic skills in the [Agent Skills](https://agentskills.io) open standard (`SKILL.md` format).
 
-Compatible with any CLI harness that honors the [`.agents/skills/`](https://agentskills.io) interoperability path, including:
+The `SKILL.md` format is shared, so the skills themselves work unchanged across harnesses — only the install directory differs.
+
+Harnesses that honor the universal [`.agents/skills/`](https://agentskills.io) interoperability path (one install target reaches all three):
 
 - [OpenCode](https://opencode.ai/docs/skills)
 - [Gemini CLI](https://geminicli.com/docs/cli/skills/)
 - [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) (also Copilot cloud agent and VS Code agent mode)
 
-No per-harness adapters needed — the format and discovery path are shared.
+[Claude Code](https://docs.claude.com/en/docs/claude-code/skills) does **not** read `.agents/skills/`; it discovers skills under `~/.claude/skills/` (user) or `./.claude/skills/` (project). Install into it with `--target claude` (see Quickstart). The skill files are identical — only the target path changes.
+
+No per-harness adapters needed — the format is shared; only the discovery path differs.
 
 ## Layout
 
@@ -29,19 +33,23 @@ tests/              # eval prompts per skill
 ```sh
 git clone https://github.com/<you>/agent-skills.git
 cd agent-skills
-./scripts/install.sh                  # symlinks every skill into ~/.agents/skills
-./scripts/install.sh --scope project  # symlinks into ./.agents/skills instead
+./scripts/install.sh                    # ~/.agents/skills  (OpenCode, Gemini, Copilot)
+./scripts/install.sh --target claude    # ~/.claude/skills  (Claude Code)
+./scripts/install.sh --scope project    # ./.agents/skills  (project-scoped)
 ```
+
+`--target` and `--scope` compose — e.g. `--target claude --scope project` installs into `./.claude/skills`. Install into more than one target by running the command once per target. `./scripts/uninstall.sh` takes the same `--target`/`--scope` flags to remove them.
 
 Verify in your harness:
 
 - **OpenCode** — skills appear in the `skill` tool's `<available_skills>` list.
 - **Gemini CLI** — run `/skills list` inside a session, or `gemini skills list` from a shell.
 - **Copilot CLI** — skills appear when relevant; see Copilot's docs for inspection.
+- **Claude Code** — run `/skills` in a session, or check that the Skill tool lists them (start a new session after installing).
 
 ### Installing into a harness-specific path
 
-If you'd rather scope skills to one tool (e.g. only OpenCode), use `--target-dir`:
+The `--target claude` shortcut covers Claude Code. For any other tool-specific directory, use `--target-dir`:
 
 ```sh
 ./scripts/install.sh --target-dir ~/.config/opencode/skills

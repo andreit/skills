@@ -7,6 +7,7 @@
 set -eu
 
 SCOPE="user"
+TARGET_NAME="agents"
 DRY_RUN=0
 TARGET_DIR=""
 
@@ -14,6 +15,7 @@ usage() {
   cat >&2 <<EOF
 Usage: $0 [options]
 
+  --target <t>       agents (default) | claude  (must match the install target)
   --scope <s>        user (default) | project
   --target-dir <p>   Override the install directory (must match the one used at install time).
   --dry-run          Print without removing.
@@ -24,6 +26,7 @@ EOF
 
 while [ $# -gt 0 ]; do
   case "$1" in
+    --target)     TARGET_NAME="${2:-}"; shift 2 ;;
     --scope)      SCOPE="${2:-}"; shift 2 ;;
     --target-dir) TARGET_DIR="${2:-}"; shift 2 ;;
     --dry-run)    DRY_RUN=1; shift ;;
@@ -35,6 +38,12 @@ done
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SKILLS_DIR="$ROOT/skills"
 
+case "$TARGET_NAME" in
+  agents) TARGET_LEAF=".agents/skills" ;;
+  claude) TARGET_LEAF=".claude/skills" ;;
+  *) echo "error: --target must be 'agents' or 'claude'" >&2; exit 2 ;;
+esac
+
 if [ -n "$TARGET_DIR" ]; then
   case "$TARGET_DIR" in
     "~"|"~/"*) TARGET_DIR="$HOME${TARGET_DIR#~}" ;;
@@ -42,8 +51,8 @@ if [ -n "$TARGET_DIR" ]; then
   TARGET="$TARGET_DIR"
 else
   case "$SCOPE" in
-    user)    TARGET="$HOME/.agents/skills" ;;
-    project) TARGET="$PWD/.agents/skills" ;;
+    user)    TARGET="$HOME/$TARGET_LEAF" ;;
+    project) TARGET="$PWD/$TARGET_LEAF" ;;
     *) echo "error: --scope must be 'user' or 'project'" >&2; exit 2 ;;
   esac
 fi
