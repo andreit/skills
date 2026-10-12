@@ -1,12 +1,12 @@
 # Figma MCP tool catalog
 
-One line per tool in scope, grouped by use. "Remote" = remote server only (desktop lacks it). Call tools by exact name.
+One line per tool in scope, grouped by use. "Remote-only" = yes: remote server only (desktop lacks it); no: available on both. Call tools by exact name.
 
 Source: https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/
 
 ## Read
 
-| Tool | Does | Remote |
+| Tool | Does | Remote-only |
 |---|---|---|
 | `whoami` | Email, plans, seat types (rate-limit exempt) | yes |
 | `get_design_context` | Design context and code for a layer/selection; main design-to-code tool | no |
@@ -20,7 +20,7 @@ Source: https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/
 
 ## Write
 
-| Tool | Does | Remote |
+| Tool | Does | Remote-only |
 |---|---|---|
 | `use_figma` | General create/edit/inspect for Design, FigJam and Slides via plugin JS | yes |
 | `generate_figma_design` | Send live web UI to Figma as design layers; needs edit access on existing files | yes |
@@ -30,7 +30,7 @@ Source: https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/
 
 ## Code Connect
 
-| Tool | Does | Remote |
+| Tool | Does | Remote-only |
 |---|---|---|
 | `get_code_connect_map` | Node ID to code component mappings (filter `clientFrameworks`, `clientLanguages`) | no |
 | `add_code_connect_map` | Map a node to a code component (rate-limit exempt) | no |
@@ -40,7 +40,7 @@ Source: https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/
 
 ## FigJam and Slides
 
-| Tool | Does | Remote |
+| Tool | Does | Remote-only |
 |---|---|---|
 | `generate_diagram` | FigJam diagram from Mermaid or text: flowchart, Gantt, state, sequence, architecture, ERD | yes |
 | `get_figjam` | Read a FigJam board | no |

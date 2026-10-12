@@ -12,4 +12,4 @@ Fallback workflow for turning a Figma frame into code when the official skill is
 
 Optional: run the `create_design_system_rules` prompt once per project to save conventions.
 
-Full rules: official `figma-design-to-code` skill
+Full rules: official `figma-design-to-code` skill.

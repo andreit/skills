@@ -29,7 +29,7 @@ WRITES = {
 HINTS = {
     400: "bad request: check IDs and payload shape",
     403: "forbidden: token lacks the scope, the file isn't shared with you, or the "
-         "endpoint is plan-gated (variables: Enterprise full members; dev resources: Dev seat)",
+         "endpoint is plan-gated (variables: Enterprise full members; dev resources: may need a Dev/Full seat)",
     404: "not found: wrong file key or node id (dev resources need the main file key, not a branch key)",
 }
 MAX_WAIT = 60  # ponytail: one capped retry on 429; longer Retry-After → exit 2 and let the agent report it
@@ -69,8 +69,8 @@ def _dev_update(a):
 def _comment_post(a):
     body = {"message": a.message}
     if a.reply_to:
-        body["comment_id"] = a.reply_to
-    if a.node_id:
+        body["comment_id"] = a.reply_to  # replies inherit the parent's position
+    elif a.node_id:
         body["client_meta"] = {"node_id": ids(a.node_id), "node_offset": {"x": 0, "y": 0}}
     return "POST", f"/v1/files/{a.key}/comments", {}, body
 
@@ -214,6 +214,7 @@ def self_test():
     assert build("nodes", "K", "1-2,3-4") == ("GET", API + "/v1/files/K/nodes?ids=1%3A2%2C3%3A4", None)
     assert build("images", "K", "1-2", "--format", "svg")[1] == API + "/v1/images/K?ids=1%3A2&format=svg"
     assert build("variables", "K", "--published")[1] == API + "/v1/files/K/variables/published"
+    assert build("comment-post", "K", "hi", "--reply-to", "C1", "--node-id", "1-2")[2] == {"message": "hi", "comment_id": "C1"}
     assert build("comment-post", "K", "hi", "--node-id", "1-2")[2] == {
         "message": "hi", "client_meta": {"node_id": "1:2", "node_offset": {"x": 0, "y": 0}}}
     assert build("reaction-delete", "K", "C1", ":+1:") == (

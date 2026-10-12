@@ -24,7 +24,7 @@ Limits apply to tools that **read** data from Figma. Tools that write to files a
 
 ## Edit access
 
-Starter, View and Collab seats are effectively read-only for this skill: they have a handful of calls and cannot sensibly write. Writes need edit permission on the file and a Full seat. The user must belong to the plan that owns the file.
+Starter, View and Collab seats are effectively read-only for this skill: they have 20 calls/month and cannot sensibly write. Writes need edit permission on the file and a Full seat. The user must belong to the plan that owns the file.
 
 ## Budgeting
 

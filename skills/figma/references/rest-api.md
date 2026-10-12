@@ -10,9 +10,9 @@ Source: https://developers.figma.com/docs/rest-api/
 |---|---|---|
 | Reads (files, nodes, images, components, styles) | yes | yes |
 | Create/edit canvas nodes | yes (`use_figma`) | no |
-| Variables | yes | Enterprise only; POST needs Full seat and admin |
+| Variables | yes | Enterprise only; POST needs Enterprise full member with edit access to the file |
 | Comments | read | read and write |
-| Dev resources | no | write needs Dev seat |
+| Dev resources | no | write may need a Dev/Full seat |
 | New files, diagrams, Code Connect | yes | no |
 
 ## Commands
@@ -39,7 +39,7 @@ Run any command with `--help`; `--self-test` runs offline checks.
 ## URL rules
 
 - Use `parse-url` on pasted links. Node IDs in URLs use dashes (`1-2`); the API wants colons (`1:2`).
-- Branch links carry a branch key; reads work on it, but dev resources need the main file key.
+- Branch links carry a branch key; most reads work on it, but dev resources and `variables --published` need the main file key.
 
 ## Gotchas
 
@@ -48,7 +48,7 @@ Run any command with `--help`; `--self-test` runs offline checks.
 - Replies to replies are not allowed.
 - `variables-write` takes the bulk envelope (`variableCollections`, `variableModes`, `variables`, `variableModeValues`), applied in that order.
 - Exit code 2 means rate-limited; report the wait to the user.
-- A 403 from `variables` or `variables-write` usually means a non-Enterprise plan (or no Full seat / admin for writes). Use MCP `get_variable_defs` to read and `use_figma` to write.
+- A 403 from `variables` or `variables-write` usually means a non-Enterprise plan (or, for writes, not an Enterprise full member with edit access). Use MCP `get_variable_defs` to read and `use_figma` to write.
 
 ## Write flow
 

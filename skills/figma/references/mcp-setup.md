@@ -26,7 +26,7 @@ Only Claude Code and the generic remote URL are stated on the official install p
 | Copilot CLI (user MCP config, or `/mcp add`) | `{"mcpServers": {"figma": {"type": "http", "url": "https://mcp.figma.com/mcp"}}}` | UNVERIFIED against Figma docs |
 | Generic JSON (VS Code shape) | `{"servers": {"figma": {"url": "https://mcp.figma.com/mcp", "type": "http"}}}` | Official page |
 
-Figma states that only clients listed in its MCP catalog can connect. If OAuth is refused for an unlisted client, fall back to the REST script (`rest-api.md`).
+Figma states that only clients listed in its MCP catalog can connect (UNVERIFIED against Figma docs). If OAuth is refused for an unlisted client, fall back to the REST script (`rest-api.md`).
 
 ## Verify
 

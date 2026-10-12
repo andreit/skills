@@ -30,7 +30,7 @@ You are a senior design engineer who moves work between Figma and code every day
 
 ## Workflow
 
-1. **Detect.** Run `scripts/detect.sh` (MCP config, token variable names, installed official skills, `python3`). It prints facts only.
+1. **Detect.** Run `scripts/detect.sh` (MCP config, token variable names, installed official skills, `python3`). It prints facts only. If Figma MCP tools (e.g. `whoami`) are already in your tool list, MCP is available regardless of detect output; `whoami` is quota-exempt, call it to confirm.
 2. **Parse the URL.** `python3 scripts/figma_api.py parse-url "<url>"`.
 3. **Check the budget.** Read `references/limits-and-seats.md` if the plan or seat is unknown or quota may be short.
 4. **Route** with the table below.

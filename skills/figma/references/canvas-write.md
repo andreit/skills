@@ -16,4 +16,4 @@ Fallback rules for writing to Figma files when the official skill is not install
 - On error, follow the `safeToRetryWithoutCanvasRead` hint in the response.
 - Screenshot (`get_screenshot`) once after composing and once after a fix.
 
-Full rules: official `figma-use` skill, which is mandatory before `use_figma` when installed
+Full rules: official `figma-use` skill, which is mandatory before `use_figma` when installed.
