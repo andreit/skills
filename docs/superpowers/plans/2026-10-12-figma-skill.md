@@ -20,7 +20,7 @@
 - Hermes scan-safe: no literal loopback IP:port (write `localhost:3845`), no `curl | sh`, no `sudo`, no unpinned `npm install`/`pip install`/`npx`, no direct secret-env snippets in docs (scripts may read the token inside `load_secret()`; docs say "set `FIGMA_TOKEN`").
 - Never print token values.
 - `./scripts/lint.sh` must pass with 0 errors, and no new warnings for `figma`.
-- Rate-limit facts verbatim: Starter or View/Collab seat → 6 MCP tool calls/month; Full/Dev seat on Pro/Org → 200/day; Enterprise → 600/day; per-minute 10 (Pro) / 15 (Org) / 20 (Enterprise). Confirmed exempt: `add_code_connect_map`, `create_new_file`, `whoami`, `generate_figma_design`. `use_figma` exemption is **unconfirmed**; docs must say so.
+- Rate-limit facts verbatim: Starter or View/Collab seat → 20 MCP tool calls/month; Full/Dev seat on Pro/Org → 200/day; Enterprise → 600/day; per-minute 10 (Pro) / 15 (Org) / 20 (Enterprise). Confirmed exempt: `add_code_connect_map`, `create_new_file`, `whoami`, `generate_figma_design`. `use_figma` exemption is **unconfirmed**; docs must say so.
 - REST cannot create or edit canvas nodes. Docs must never imply otherwise.
 - Branch: `feat/figma-skill`. Commit messages end with:
   ```

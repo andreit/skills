@@ -29,7 +29,7 @@ without duplicating Figma's own official skills.
 - Clients catalog (OpenCode-compatible clients, Claude Code, Copilot CLI, Gemini/Antigravity, …):
   https://www.figma.com/mcp-catalog/
 - Rate limits (https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/): Starter plan or
-  View/Collab seats → 6 tool calls/month; Full/Dev seat on Pro/Org → 200/day, Enterprise → 600/day;
+  View/Collab seats → 20 tool calls/month; Full/Dev seat on Pro/Org → 200/day, Enterprise → 600/day;
   per-minute caps 10/15/20 (Pro/Org/Ent). The limit targets read tools; confirmed exempt:
   `add_code_connect_map`, `create_new_file`, `whoami` (rate-limits page) and `generate_figma_design`
   (tools page). `use_figma` exemption is **unconfirmed** — docs must say so, not assert it.
