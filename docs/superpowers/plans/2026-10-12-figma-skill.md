@@ -477,6 +477,7 @@ Before writing, re-fetch these official pages; they are the source of truth over
     - Replies to replies aren't allowed.
     - `variables-write` takes the bulk envelope (`variableCollections`, `variableModes`, `variables`, `variableModeValues`), applied in that order.
     - Exit code 2 means rate-limited; report the wait.
+    - A 403 from `variables` or `variables-write` usually means a non-Enterprise plan; use MCP `get_variable_defs` to read and `use_figma` to write.
   - **Write flow:** run without `--yes`, show the dry-run JSON to the user, get confirmation, re-run with `--yes`.
 - [ ] **Step 8: `destructive-ops.md`.** Table: operation | why confirm | undo:
   - `use_figma` mutations on files not created in this session: undo via version history.
@@ -580,7 +581,7 @@ Should NOT trigger:
 - [ ] **Step 3: Lint**
 
 Run: `./scripts/lint.sh && awk '/^---$/{n++; next} n>=2' skills/figma/SKILL.md | wc -l`
-Expected: `0 error(s)`, no warnings mentioning `figma`, body ≤150. Then `grep -nE '\b(Read|Bash|Grep|Glob|Edit|Write)\b' skills/figma/SKILL.md` should return nothing.
+Expected: `0 error(s)`, no warnings mentioning `figma`, body ≤150. Then `grep -nE '\b(Read|Bash|Grep|Glob|Edit|Write)\b' skills/figma/SKILL.md` should return no tool-name usages. Ordinary English ("read the file") is fine; reword any hit that names a harness tool.
 
 - [ ] **Step 4: Commit:** `git add skills/figma/SKILL.md tests/figma.md && git commit -m "feat(skill): add figma" -m "<attribution lines>"`
 
