@@ -6,14 +6,13 @@ Source: https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/
 
 ## Limits (read tools)
 
-| Plan | View / Collab seat | Full / Dev seat |
+| Plan / seat | Calls | Per minute |
 |---|---|---|
-| Starter | Monthly cap | Monthly cap (the page describes it as the upgrade case) |
-| Professional | Monthly cap | 200/day, 10/min |
-| Organization | Monthly cap | 200/day, 15/min |
-| Enterprise | Monthly cap | 600/day, 20/min |
-
-The monthly cap for Starter and View/Collab seats is **6 tool calls/month** in this skill's notes; the current official page says **20 per month**. Treat it as "very small", and do not plan work around it. Education plans: 200/day, 10/min.
+| Starter plan, or View/Collab seat on any plan | 20/month | n/a |
+| Full/Dev seat, Professional | 200/day | 10 |
+| Full/Dev seat, Organization | 200/day | 15 |
+| Full/Dev seat, Enterprise | 600/day | 20 |
+| Education plans | 200/day (same as Professional Full/Dev) | 10 |
 
 Limits apply to tools that **read** data from Figma. Tools that write to files are said to be exempt, but the page does not list every write tool.
 
