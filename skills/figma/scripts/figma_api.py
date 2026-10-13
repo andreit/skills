@@ -282,76 +282,78 @@ def self_test():
 
     # Writes without --yes must never touch the network or need a token.
     global send
-    real_send, send = send, lambda *a, **k: (_ for _ in ()).throw(AssertionError("sent without --yes"))
+    stubbed = lambda *a, **k: (_ for _ in ()).throw(AssertionError("sent without --yes"))
+    real_send, send = send, stubbed
     saved = {n: os.environ.pop(n, None) for n in ("FIGMA_TOKEN", "FIGMA_ACCESS_TOKEN")}
     try:
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             assert main(["comment-delete", "K", "C1"]) == 0
         assert json.loads(out.getvalue())["dry_run"] is True
+        def limited(retry_after):
+            def f(*a, **k):
+                raise urllib.error.HTTPError(API, 429, "Too Many Requests", {"Retry-After": retry_after}, None)
+            return f
+
+        def run(fn):
+            """Call fn with stderr/stdout swallowed (stdout kept in run.out); return its SystemExit code (None if it returned)."""
+            run.out = io.StringIO()
+            try:
+                with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(run.out):
+                    fn()
+            except SystemExit as e:
+                return 1 if isinstance(e.code, str) else e.code  # sys.exit("msg") exits 1
+            return None
+
+        def with_open(stub, fn):
+            global send  # real send (its 429 retry recurses via the global) only while urlopen is stubbed
+            real, send = urllib.request.urlopen, real_send
+            urllib.request.urlopen = stub
+            try:
+                return run(fn)
+            finally:
+                urllib.request.urlopen, send = real, stubbed
+
+        get = lambda: real_send("GET", API + "/v1/files/K", None, "t")
+        # A long Retry-After must exit 3 immediately, not sleep for hours.
+        assert with_open(limited("3600"), get) == 3
+        # HTTP-date Retry-After: unparseable counts as too long, no crash.
+        assert with_open(limited("Wed, 21 Oct 2026 07:28:00 GMT"), get) == 3
+        assert with_open(limited("-5"), get) == 3  # clamped to 0: one retry, then exits 3
+        assert retry_wait("1.5") == 1.5 and retry_wait("-5") == 0 and retry_wait("Wed, 21 Oct") is None
+        # Network and response failures are clean exit 1, never a traceback.
+        def boom(exc):
+            def f(*a, **k):
+                raise exc
+            return f
+        for exc in (TimeoutError(), ConnectionResetError(), http.client.IncompleteRead(b""), OSError("x")):
+            assert with_open(boom(exc), get) == 1, exc
+        class Html(io.BytesIO):
+            status = 200
+
+        assert with_open(lambda *a, **k: Html(b"<html>oops"), get) == 1
+        assert any(isinstance(h, NoRedirect) for h in urllib.request._opener.handlers)
+        # Redirects are refused so the token never follows a Location header.
+        assert NoRedirect().redirect_request(None, None, 302, "Found", {}, "https://evil.example/") is None
+        assert with_open(boom(urllib.error.HTTPError(API, 302, "Found", {"Location": "https://evil.example/x"}, None)), get) == 1
+        # Path segments are validated before any URL is built or printed.
+        for argv in (["file", "../x"], ["file", "K?x=1"], ["nodes", "K", ""], ["nodes", "K", "1-2,"],
+                     ["images", "K", "../1"], ["comment-delete", "K/../x", "C1"], ["comment-delete", "K", "a/b"],
+                     ["reaction-post", "K", "C?1", ":+1:"], ["dev-resources", "K", "--node-ids", ""],
+                     ["dev-resource-delete", "K", "../x"], ["comment-post", "K", "hi", "--reply-to", "a b"]):
+            assert run(lambda: main(argv)) == 1, argv
+            assert run.out.getvalue() == "", argv
+        # variables-write payload: missing / invalid / non-object file is a clean error, even in dry-run.
+        assert run(lambda: main(["variables-write", "K", "/nonexistent/payload.json"])) == 1
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".json") as tf:
+            tf.write("[1]")
+            tf.flush()
+            assert run(lambda: main(["variables-write", "K", tf.name])) == 1
+        assert "only the author can delete" in HINTS[403]
     finally:
         send = real_send
         os.environ.update({k: v for k, v in saved.items() if v is not None})
-    def limited(retry_after):
-        def f(*a, **k):
-            raise urllib.error.HTTPError(API, 429, "Too Many Requests", {"Retry-After": retry_after}, None)
-        return f
-
-    def run(fn):
-        """Call fn with stderr/stdout swallowed; return its SystemExit code (None if it returned)."""
-        try:
-            with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-                fn()
-        except SystemExit as e:
-            return 1 if isinstance(e.code, str) else e.code  # sys.exit("msg") exits 1
-        return None
-
-    def with_open(stub, fn):
-        real = urllib.request.urlopen
-        urllib.request.urlopen = stub
-        try:
-            return run(fn)
-        finally:
-            urllib.request.urlopen = real
-
-    get = lambda: send("GET", API + "/v1/files/K", None, "t")
-    # A long Retry-After must exit 3 immediately, not sleep for hours.
-    assert with_open(limited("3600"), get) == 3
-    # HTTP-date Retry-After: unparseable counts as too long, no crash.
-    assert with_open(limited("Wed, 21 Oct 2026 07:28:00 GMT"), get) == 3
-    assert with_open(limited("-5"), get) == 3  # clamped to 0: one retry, then exits 3
-    assert retry_wait("1.5") == 1.5 and retry_wait("-5") == 0 and retry_wait("Wed, 21 Oct") is None
-    # Network and response failures are clean exit 1, never a traceback.
-    def boom(exc):
-        def f(*a, **k):
-            raise exc
-        return f
-    for exc in (TimeoutError(), ConnectionResetError(), http.client.IncompleteRead(b""), OSError("x")):
-        assert with_open(boom(exc), get) == 1, exc
-    class Html(io.BytesIO):
-        status = 200
-
-    assert with_open(lambda *a, **k: Html(b"<html>oops"), get) == 1
-    # Redirects are refused so the token never follows a Location header.
-    assert NoRedirect().redirect_request(None, None, 302, "Found", {}, "https://evil.example/") is None
-    assert with_open(boom(urllib.error.HTTPError(API, 302, "Found", {"Location": "https://evil.example/x"}, None)), get) == 1
-    # Path segments are validated before any URL is built or printed.
-    for argv in (["file", "../x"], ["file", "K?x=1"], ["nodes", "K", ""], ["nodes", "K", "1-2,"],
-                 ["images", "K", "../1"], ["comment-delete", "K/../x", "C1"], ["comment-delete", "K", "a/b"],
-                 ["reaction-post", "K", "C?1", ":+1:"], ["dev-resources", "K", "--node-ids", ""],
-                 ["dev-resource-delete", "K", "../x"], ["comment-post", "K", "hi", "--reply-to", "a b"]):
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            assert run(lambda: main(argv)) == 1, argv
-        assert out.getvalue() == "", argv
-    # variables-write payload: missing / invalid / non-object file is a clean error, even in dry-run.
-    assert run(lambda: main(["variables-write", "K", "/nonexistent/payload.json"])) == 1
-    import tempfile
-    with tempfile.NamedTemporaryFile("w", suffix=".json") as tf:
-        tf.write("[1]")
-        tf.flush()
-        assert run(lambda: main(["variables-write", "K", tf.name])) == 1
-    assert "only the author can delete" in HINTS[403]
     print("self-test: ok")
     return 0
 
