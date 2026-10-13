@@ -170,7 +170,7 @@ def send(method, url, body, token, retry=True):
             host = urllib.parse.urlparse(e.headers.get("Location") or "").netloc or "unknown"
             fail(f"HTTP {e.code} redirect to {host} refused (the token is never forwarded)")
         if e.code == 429:
-            raw = e.headers.get("Retry-After")
+            raw = (e.headers.get("Retry-After") or "").strip() or None  # empty/blank = absent
             wait = retry_wait(raw) if raw else MAX_WAIT + 1
             if retry and wait is not None and wait <= MAX_WAIT:
                 time.sleep(wait)
@@ -323,6 +323,8 @@ def self_test():
         assert with_open(limited("Wed, 21 Oct 2026 07:28:00 GMT"), get) == 3
         assert with_open(limited("-5"), get) == 3  # clamped to 0: one retry, then exits 3
         assert with_open(limited(None), get) == 3 and "no Retry-After" in run.err.getvalue()  # absent header: don't invent a number
+        for blank in ("", "  "):  # empty/blank header counts as absent too
+            assert with_open(limited(blank), get) == 3 and "no Retry-After" in run.err.getvalue(), repr(blank)
         assert retry_wait("1.5") == 1.5 and retry_wait("-5") == 0 and retry_wait("Wed, 21 Oct") is None
         # Network and response failures are clean exit 1, never a traceback.
         def boom(exc):
