@@ -1,5 +1,7 @@
 # Figma skill — design
 
+> Revised after a five-person review panel; the code is authoritative where this spec differs. Changes: `figjam-slides.md` was folded into `canvas-write.md`; the Resources section was removed; rate-limited is now exit 3; comments and dev resources always go through REST.
+
 Date: 2026-10-12
 Status: approved in brainstorming; pending written-spec review
 

@@ -39,7 +39,7 @@ Run any command with `--help`; `--self-test` runs offline checks.
 ## URL rules
 
 - Use `parse-url` on pasted links. Node IDs in URLs use dashes (`1-2`); the API wants colons (`1:2`).
-- Branch links carry a branch key; file, node, image and comment reads work on it, but dev resources, `components`, `styles` and `variables --published` need the main file key.
+- Branch links carry a branch key; file, node, image and comment calls (read and write) work on it, but dev resources, `components`, `styles` and `variables --published` need the main file key.
 
 ## Gotchas
 

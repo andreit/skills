@@ -31,7 +31,7 @@ WRITES = {
 HINTS = {
     400: "bad request: check IDs and payload shape",
     403: "forbidden: token lacks the scope, the file isn't shared with you, or the "
-         "endpoint is plan-gated (variables: Enterprise full members; dev resources: may need a Dev/Full seat); "
+         "endpoint is plan-gated (variables: Enterprise full members); "
          "only the author can delete a comment/reaction",
     404: "not found: wrong file key or node id (dev resources need the main file key, not a branch key)",
 }
@@ -46,13 +46,14 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 urllib.request.install_opener(urllib.request.build_opener(NoRedirect))
-SEG = {"key": r"[A-Za-z0-9]+", "node": r"[A-Za-z0-9:;_-]+", "id": r"[A-Za-z0-9_-]+"}
+SEG = {"key": r"[A-Za-z0-9]+", "node": r"[A-Za-z0-9:;_-]+", "id": r"[A-Za-z0-9_-]+",
+       "one": r"[A-Za-z0-9:;_-]+"}  # one: a single node id, no commas
 
 
 def validate(a):
     """Reject path/query segments that could escape their slot; runs before any URL is built."""
     for attr, kind in (("key", "key"), ("comment_id", "id"), ("reply_to", "id"), ("id", "id"),
-                       ("ids", "node"), ("node_ids", "node"), ("node_id", "node")):
+                       ("ids", "node"), ("node_ids", "node"), ("node_id", "one")):
         v = getattr(a, attr, None)
         if v is None:
             continue
@@ -174,7 +175,8 @@ def send(method, url, body, token, retry=True):
             if retry and wait is not None and wait <= MAX_WAIT:
                 time.sleep(wait)
                 return send(method, url, body, token, retry=False)
-            fail(f"rate limited (429); retry after {raw if wait is None else f'{wait:g}s'}", 3)
+            fail("rate limited (429); no Retry-After given" if raw is None
+                 else f"rate limited (429); retry after {raw if wait is None else f'{wait:g}s'}", 3)
         try:
             detail = e.read().decode(errors="replace")[:500]
         except (OSError, http.client.HTTPException):
@@ -297,9 +299,9 @@ def self_test():
 
         def run(fn):
             """Call fn with stderr/stdout swallowed (stdout kept in run.out); return its SystemExit code (None if it returned)."""
-            run.out = io.StringIO()
+            run.out, run.err = io.StringIO(), io.StringIO()
             try:
-                with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(run.out):
+                with contextlib.redirect_stderr(run.err), contextlib.redirect_stdout(run.out):
                     fn()
             except SystemExit as e:
                 return 1 if isinstance(e.code, str) else e.code  # sys.exit("msg") exits 1
@@ -320,6 +322,7 @@ def self_test():
         # HTTP-date Retry-After: unparseable counts as too long, no crash.
         assert with_open(limited("Wed, 21 Oct 2026 07:28:00 GMT"), get) == 3
         assert with_open(limited("-5"), get) == 3  # clamped to 0: one retry, then exits 3
+        assert with_open(limited(None), get) == 3 and "no Retry-After" in run.err.getvalue()  # absent header: don't invent a number
         assert retry_wait("1.5") == 1.5 and retry_wait("-5") == 0 and retry_wait("Wed, 21 Oct") is None
         # Network and response failures are clean exit 1, never a traceback.
         def boom(exc):
@@ -340,7 +343,7 @@ def self_test():
         for argv in (["file", "../x"], ["file", "K?x=1"], ["nodes", "K", ""], ["nodes", "K", "1-2,"],
                      ["images", "K", "../1"], ["comment-delete", "K/../x", "C1"], ["comment-delete", "K", "a/b"],
                      ["reaction-post", "K", "C?1", ":+1:"], ["dev-resources", "K", "--node-ids", ""],
-                     ["dev-resource-delete", "K", "../x"], ["comment-post", "K", "hi", "--reply-to", "a b"]):
+                     ["dev-resource-delete", "K", "../x"], ["dev-resource-create", "K", "1-2,3-4", "n", "https://x.example"], ["comment-post", "K", "hi", "--reply-to", "a b"]):
             assert run(lambda: main(argv)) == 1, argv
             assert run.out.getvalue() == "", argv
         # variables-write payload: missing / invalid / non-object file is a clean error, even in dry-run.
@@ -350,7 +353,7 @@ def self_test():
             tf.write("[1]")
             tf.flush()
             assert run(lambda: main(["variables-write", "K", tf.name])) == 1
-        assert "only the author can delete" in HINTS[403]
+        assert "only the author can delete" in HINTS[403] and "Dev/Full" not in HINTS[403]
     finally:
         send = real_send
         os.environ.update({k: v for k, v in saved.items() if v is not None})
