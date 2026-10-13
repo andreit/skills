@@ -3,10 +3,12 @@
 
 REST cannot create or edit canvas nodes — use the Figma MCP server (use_figma).
 Write subcommands print the request and exit unless --yes is given.
+Exit codes: 0 ok, 1 error, 2 usage (argparse), 3 rate-limited (429, wait too long).
 Token: personal access token in FIGMA_TOKEN (or FIGMA_ACCESS_TOKEN); never printed.
 Python 3 stdlib only. Run with --self-test for an offline check.
 """
 import argparse
+import http.client
 import json
 import os
 import re
@@ -29,10 +31,34 @@ WRITES = {
 HINTS = {
     400: "bad request: check IDs and payload shape",
     403: "forbidden: token lacks the scope, the file isn't shared with you, or the "
-         "endpoint is plan-gated (variables: Enterprise full members; dev resources: may need a Dev/Full seat)",
+         "endpoint is plan-gated (variables: Enterprise full members; dev resources: may need a Dev/Full seat); "
+         "only the author can delete a comment/reaction",
     404: "not found: wrong file key or node id (dev resources need the main file key, not a branch key)",
 }
-MAX_WAIT = 60  # ponytail: one capped retry on 429; longer Retry-After → exit 2 and let the agent report it
+MAX_WAIT = 60  # ponytail: one capped retry on 429; longer or unparseable Retry-After → exit 3 and let the agent report it
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Figma's API never redirects; refusing keeps X-Figma-Token from following a Location."""
+
+    def redirect_request(self, *a, **k):
+        return None
+
+
+urllib.request.install_opener(urllib.request.build_opener(NoRedirect))
+SEG = {"key": r"[A-Za-z0-9]+", "node": r"[A-Za-z0-9:;_-]+", "id": r"[A-Za-z0-9_-]+"}
+
+
+def validate(a):
+    """Reject path/query segments that could escape their slot; runs before any URL is built."""
+    for attr, kind in (("key", "key"), ("comment_id", "id"), ("reply_to", "id"), ("id", "id"),
+                       ("ids", "node"), ("node_ids", "node"), ("node_id", "node")):
+        v = getattr(a, attr, None)
+        if v is None:
+            continue
+        parts = ids(v).split(",") if kind == "node" else [v]
+        if not all(re.fullmatch(SEG[kind], x) for x in parts):
+            sys.exit(f"error: invalid {attr}: {v!r}")
 
 
 def parse_url(url):
@@ -76,8 +102,14 @@ def _comment_post(a):
 
 
 def _variables_write(a):
-    with open(a.payload, encoding="utf-8") as f:
-        return "POST", f"/v1/files/{a.key}/variables", {}, json.load(f)
+    try:
+        with open(a.payload, encoding="utf-8") as f:
+            body = json.load(f)
+    except (OSError, ValueError) as e:
+        sys.exit(f"error: cannot read payload {a.payload}: {e}")
+    if not isinstance(body, dict):
+        sys.exit("error: payload must be a JSON object")
+    return "POST", f"/v1/files/{a.key}/variables", {}, body
 
 
 # Each route: args -> (method, path, query, body)
@@ -107,6 +139,19 @@ def full_url(path, query):
     return API + path + ("?" + q if q else "")
 
 
+def retry_wait(h):
+    """Retry-After seconds (int/float, negatives clamped to 0); None if unparseable (e.g. HTTP-date)."""
+    try:
+        return max(0.0, float(h))
+    except (TypeError, ValueError):
+        return None
+
+
+def fail(msg, code=1):
+    print(f"error: {msg}", file=sys.stderr)
+    sys.exit(code)
+
+
 def send(method, url, body, token, retry=True):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, method=method, headers={
@@ -114,21 +159,31 @@ def send(method, url, body, token, retry=True):
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             raw = r.read()
-            return json.loads(raw) if raw else {"status": r.status}
+            status = r.status
+        try:
+            return json.loads(raw) if raw else {"status": status}
+        except ValueError:
+            fail(f"non-JSON response: {raw[:200].decode(errors='replace')}")
     except urllib.error.HTTPError as e:
+        if 300 <= e.code < 400:
+            host = urllib.parse.urlparse(e.headers.get("Location") or "").netloc or "unknown"
+            fail(f"HTTP {e.code} redirect to {host} refused (the token is never forwarded)")
         if e.code == 429:
-            wait = int(e.headers.get("Retry-After") or MAX_WAIT + 1)
-            if retry and wait <= MAX_WAIT:
+            raw = e.headers.get("Retry-After")
+            wait = retry_wait(raw) if raw else MAX_WAIT + 1
+            if retry and wait is not None and wait <= MAX_WAIT:
                 time.sleep(wait)
                 return send(method, url, body, token, retry=False)
-            print(f"error: rate limited (429); retry after {wait}s", file=sys.stderr)
-            sys.exit(2)
-        detail = e.read().decode(errors="replace")[:500]
-        print(f"error: HTTP {e.code} {HINTS.get(e.code, '')}\n{detail}", file=sys.stderr)
-        sys.exit(1)
+            fail(f"rate limited (429); retry after {raw if wait is None else f'{wait:g}s'}", 3)
+        try:
+            detail = e.read().decode(errors="replace")[:500]
+        except (OSError, http.client.HTTPException):
+            detail = ""
+        fail(f"HTTP {e.code} {HINTS.get(e.code, '')}\n{detail}")
     except urllib.error.URLError as e:
-        print(f"error: network: {e.reason}", file=sys.stderr)
-        sys.exit(1)
+        fail(f"network: {e.reason}")
+    except (OSError, http.client.HTTPException) as e:  # timeouts, resets, truncated bodies
+        fail(f"network: {e or type(e).__name__}")
 
 
 def parser():
@@ -180,6 +235,7 @@ def main(argv=None):
         except ValueError as e:
             sys.exit(f"error: {e}")
         return 0
+    validate(a)
     method, path, query, body = ROUTES[a.cmd](a)
     url = full_url(path, query)
     if a.cmd in WRITES and not a.yes:
@@ -236,21 +292,75 @@ def self_test():
     finally:
         send = real_send
         os.environ.update({k: v for k, v in saved.items() if v is not None})
-    # A long Retry-After must exit 2 immediately, not sleep for hours.
-    def limited(*a, **k):
-        raise urllib.error.HTTPError(API, 429, "Too Many Requests", {"Retry-After": "3600"}, None)
-    real_open, urllib.request.urlopen = urllib.request.urlopen, limited
-    try:
-        with contextlib.redirect_stderr(io.StringIO()):
-            send("GET", API + "/v1/files/K", None, "t")
-        raise AssertionError("429 did not exit")
-    except SystemExit as e:
-        assert e.code == 2
-    finally:
-        urllib.request.urlopen = real_open
+    def limited(retry_after):
+        def f(*a, **k):
+            raise urllib.error.HTTPError(API, 429, "Too Many Requests", {"Retry-After": retry_after}, None)
+        return f
+
+    def run(fn):
+        """Call fn with stderr/stdout swallowed; return its SystemExit code (None if it returned)."""
+        try:
+            with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+                fn()
+        except SystemExit as e:
+            return 1 if isinstance(e.code, str) else e.code  # sys.exit("msg") exits 1
+        return None
+
+    def with_open(stub, fn):
+        real = urllib.request.urlopen
+        urllib.request.urlopen = stub
+        try:
+            return run(fn)
+        finally:
+            urllib.request.urlopen = real
+
+    get = lambda: send("GET", API + "/v1/files/K", None, "t")
+    # A long Retry-After must exit 3 immediately, not sleep for hours.
+    assert with_open(limited("3600"), get) == 3
+    # HTTP-date Retry-After: unparseable counts as too long, no crash.
+    assert with_open(limited("Wed, 21 Oct 2026 07:28:00 GMT"), get) == 3
+    assert with_open(limited("-5"), get) == 3  # clamped to 0: one retry, then exits 3
+    assert retry_wait("1.5") == 1.5 and retry_wait("-5") == 0 and retry_wait("Wed, 21 Oct") is None
+    # Network and response failures are clean exit 1, never a traceback.
+    def boom(exc):
+        def f(*a, **k):
+            raise exc
+        return f
+    for exc in (TimeoutError(), ConnectionResetError(), http.client.IncompleteRead(b""), OSError("x")):
+        assert with_open(boom(exc), get) == 1, exc
+    class Html(io.BytesIO):
+        status = 200
+
+    assert with_open(lambda *a, **k: Html(b"<html>oops"), get) == 1
+    # Redirects are refused so the token never follows a Location header.
+    assert NoRedirect().redirect_request(None, None, 302, "Found", {}, "https://evil.example/") is None
+    assert with_open(boom(urllib.error.HTTPError(API, 302, "Found", {"Location": "https://evil.example/x"}, None)), get) == 1
+    # Path segments are validated before any URL is built or printed.
+    for argv in (["file", "../x"], ["file", "K?x=1"], ["nodes", "K", ""], ["nodes", "K", "1-2,"],
+                 ["images", "K", "../1"], ["comment-delete", "K/../x", "C1"], ["comment-delete", "K", "a/b"],
+                 ["reaction-post", "K", "C?1", ":+1:"], ["dev-resources", "K", "--node-ids", ""],
+                 ["dev-resource-delete", "K", "../x"], ["comment-post", "K", "hi", "--reply-to", "a b"]):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            assert run(lambda: main(argv)) == 1, argv
+        assert out.getvalue() == "", argv
+    # variables-write payload: missing / invalid / non-object file is a clean error, even in dry-run.
+    assert run(lambda: main(["variables-write", "K", "/nonexistent/payload.json"])) == 1
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".json") as tf:
+        tf.write("[1]")
+        tf.flush()
+        assert run(lambda: main(["variables-write", "K", tf.name])) == 1
+    assert "only the author can delete" in HINTS[403]
     print("self-test: ok")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        rc = main()
+        sys.stdout.flush()
+        sys.exit(rc)
+    except BrokenPipeError:  # e.g. `| head`: silence the interpreter-exit flush error too
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        sys.exit(1)

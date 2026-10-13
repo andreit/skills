@@ -22,8 +22,10 @@ for f in \
 done
 [ -z "$found" ] && echo "mcp: no Figma MCP entry in config files (plugin/connector installs are not visible here; check your tool list; see references/mcp-setup.md)"
 
-names=$(env | grep -Eo '^FIGMA_[A-Z0-9_]*=' | tr -d '=' | sort -u | tr '\n' ' ')
-if [ -n "$names" ]; then echo "env: set (names only): $names"; else echo "env: no FIGMA_* variables set (REST fallback needs FIGMA_TOKEN)"; fi
+tok=""
+[ -n "${FIGMA_TOKEN:-}" ] && { echo "env: FIGMA_TOKEN set"; tok=1; }
+[ -n "${FIGMA_ACCESS_TOKEN:-}" ] && { echo "env: FIGMA_ACCESS_TOKEN set"; tok=1; }
+[ -z "$tok" ] && echo "env: FIGMA_TOKEN not set (REST fallback needs FIGMA_TOKEN)"
 
 skills=""
 for d in .agents/skills .claude/skills "${HOME:-}/.agents/skills" "${HOME:-}/.claude/skills"; do
@@ -32,7 +34,7 @@ for d in .agents/skills .claude/skills "${HOME:-}/.agents/skills" "${HOME:-}/.cl
   done
 done
 skills=$(echo "$skills" | tr ' ' '\n' | sed '/^$/d' | sort -u | tr '\n' ' ')
-if [ -n "$skills" ]; then echo "official skills: $skills"; else echo "official skills: none installed (use the condensed references/)"; fi
+if [ -n "$skills" ]; then echo "official skills: $skills"; else echo "official skills: none installed (use the condensed references/; plugin/namespaced installs, e.g. figma:figma-use, aren't visible here — check your available skills)"; fi
 
 if command -v python3 >/dev/null 2>&1; then echo "python3: $(python3 --version 2>&1)"; else echo "python3: missing (REST fallback unavailable)"; fi
 exit 0
