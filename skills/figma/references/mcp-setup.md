@@ -16,28 +16,28 @@ Source: https://developers.figma.com/docs/figma-mcp-server/remote-server-install
 
 ## Per-harness config
 
-Only Claude Code and the generic remote URL are stated on the official install page. The other three are the harness's standard remote-MCP shape plus the Figma URL; verify with the harness's own docs if the connection fails.
+The remote server only accepts clients in Figma's MCP catalog (figma.com/mcp-catalog; new clients can join the waitlist). OpenCode and Gemini CLI are not in it: if OAuth is refused, use the desktop server or the REST script (`rest-api.md`). Snippet shapes below are checked against each client's own MCP docs.
 
-| Harness | Config | Status |
-|---|---|---|
-| Claude Code | `claude mcp add --transport http figma https://mcp.figma.com/mcp` (add `--scope user` for all projects) | Official page |
-| OpenCode (`opencode.json`) | `{"mcp": {"figma": {"type": "remote", "url": "https://mcp.figma.com/mcp", "enabled": true}}}` | UNVERIFIED against Figma docs (OpenCode is not in the catalog) |
-| Gemini CLI (`settings.json`) | `{"mcpServers": {"figma": {"httpUrl": "https://mcp.figma.com/mcp"}}}` | UNVERIFIED against Figma docs |
-| Copilot CLI (user MCP config, or `/mcp add`) | `{"mcpServers": {"figma": {"type": "http", "url": "https://mcp.figma.com/mcp"}}}` | UNVERIFIED against Figma docs |
-| Generic JSON (VS Code shape) | `{"servers": {"figma": {"url": "https://mcp.figma.com/mcp", "type": "http"}}}` | Official page |
+| Harness | Config |
+|---|---|
+| Claude Code | `claude plugin install figma@claude-plugins-official` (bundles MCP + official skills), or `claude mcp add --transport http figma https://mcp.figma.com/mcp` (add `--scope user` for all projects) |
+| OpenCode (`opencode.json`) | `{"mcp": {"figma": {"type": "remote", "url": "https://mcp.figma.com/mcp", "enabled": true}}}`, then `opencode mcp auth figma` |
+| Gemini CLI | `gemini extensions install https://github.com/figma/mcp-server-guide`, then `/mcp auth figma` |
+| Copilot CLI (user MCP config, or `/mcp add`) | `{"mcpServers": {"figma": {"type": "http", "url": "https://mcp.figma.com/mcp", "tools": ["*"]}}}` |
+| Generic JSON (VS Code shape) | `{"servers": {"figma": {"url": "https://mcp.figma.com/mcp", "type": "http"}}}` |
 
-Figma states that only clients listed in its MCP catalog can connect (UNVERIFIED against Figma docs). If OAuth is refused for an unlisted client, fall back to the REST script (`rest-api.md`).
+Desktop server: Figma's page shows the loopback IP form of the URL; `localhost:3845` reaches the same local server.
 
 ## Verify
 
 1. Start a new session (tools appear only in new sessions).
 2. First tool call opens OAuth in the browser; approve it.
 3. Call `whoami`. It returns email, plans and seat types and is exempt from rate limits.
-4. Check the seat: Full or Dev seat is needed for useful quota and for writes (`limits-and-seats.md`).
+4. Check the seat: a Full or Dev seat gets useful quota; canvas writes need a Full seat (Dev is read-only). See `limits-and-seats.md`.
 
 ## Official skills
 
-Install from a checkout of `github.com/figma/mcp-server-guide`, pinned to a tag or commit: copy or symlink each `skills/figma-*` directory into the harness skills directory (`.agents/skills/` or the harness equivalent). The repo also ships Claude/Cursor plugin manifests and a Gemini extension; see its README. Do not use `npx`-style installers.
+Install from a checkout of `github.com/figma/mcp-server-guide`, pinned to a tag or commit: copy or symlink each `skills/figma-*` directory into the harness skills directory (`.agents/skills/` or the harness equivalent). The Claude Code plugin above installs them too; for the Gemini extension see the repo README. Do not use `npx`-style installers.
 
 Skills named there: `figma-use`, `figma-use-figjam`, `figma-use-slides`, `figma-design-to-code`, `figma-generate-design`, `figma-generate-diagram`, `figma-generate-library`, `figma-code-connect`, `figma-create-new-file`, plus motion, shader, SwiftUI and generative-plugin skills (out of scope here).
 
