@@ -16,3 +16,6 @@ __pycache__/
 .gemini/
 .copilot/
 .agents/
+
+# Superpowers working specs/plans live in the brain, not here
+docs/superpowers/
