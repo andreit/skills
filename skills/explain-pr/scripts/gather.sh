@@ -13,7 +13,9 @@
 # A section that cannot be filled holds one `status=<reason>` line:
 # gh_error (a gh call failed), omitted (--no-diff), or in local mode
 # local_branch_no_pr / gh_not_installed / gh_not_authenticated.
-# If nothing can be gathered, the only output is `status=<reason>`.
+# If nothing can be gathered, the only output is `status=<reason>`:
+# not_a_git_repo, gh_not_installed, gh_not_authenticated, pr_not_found,
+# gh_error, no_base_branch, or no_changes (HEAD has nothing beyond base).
 # Either way the script exits 0; bad usage exits 2.
 #
 # Text the PR author controls (description, comments, check names) is
@@ -51,6 +53,16 @@ try() { if out=$("$@" 2>/dev/null); then printf '%s\n' "$out"; else echo "status
 # Same, for author-controlled text: indent output, but not the status line.
 try_indent() { if out=$("$@" 2>/dev/null); then printf '%s\n' "$out" | indent; else echo "status=gh_error"; fi; }
 
+# Inline review-thread comments live in the REST API, not `gh pr view`.
+# Build the API path from the PR URL so it works for any repo and host.
+inline_comments() {
+  u=$(gh pr view ${ref:+"$ref"} --json url --jq .url) || return 1
+  p=${u#https://}; host=${p%%/*}; p=${p#*/}
+  owner=${p%%/*}; p=${p#*/}; repo=${p%%/*}; num=${p##*/}
+  gh api --hostname "$host" --paginate "repos/$owner/$repo/pulls/$num/comments" --jq \
+    '.[] | "[inline] \(.user.login) on \(.path):\(.line // .original_line // "?"): \(.body)"'
+}
+
 pr_mode() {
   ref="$1"
   section meta
@@ -66,6 +78,7 @@ base: {{.baseRefName}} <- head: {{.headRefName}}
   section comments
   try_indent gh pr view ${ref:+"$ref"} --json comments,reviews --jq \
     '(.comments[] | "[comment] \(.author.login): \(.body)"), (.reviews[] | select(.body != "") | "[review \(.state)] \(.author.login): \(.body)")'
+  try_indent inline_comments
   section commits
   try gh pr view ${ref:+"$ref"} --json commits --jq '.commits[] | .oid[0:7] + " " + .messageHeadline'
   section checks
@@ -80,10 +93,11 @@ base: {{.baseRefName}} <- head: {{.headRefName}}
 local_mode() {
   base=""
   head_ref=$(git symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null || true)
-  for b in $head_ref main master; do
+  for b in $head_ref origin/main origin/master main master; do
     if git rev-parse -q --verify "$b^{commit}" >/dev/null 2>&1; then base="$b"; break; fi
   done
   [ -n "$base" ] || fatal no_base_branch
+  [ -n "$(git rev-list -n 1 "$base..HEAD")" ] || fatal no_changes
   section meta
   echo "branch: $(git rev-parse --abbrev-ref HEAD)"
   echo "base: $base"
@@ -106,7 +120,12 @@ if [ -n "$TARGET" ]; then
   esac
   has gh || fatal gh_not_installed
   gh auth status >/dev/null 2>&1 || fatal gh_not_authenticated
-  gh pr view "$TARGET" --json number >/dev/null 2>&1 || fatal pr_not_found
+  if ! err=$(gh pr view "$TARGET" --json number 2>&1 >/dev/null); then
+    case "$err" in
+      *"Could not resolve"*|*"no pull requests found"*) fatal pr_not_found ;;
+      *) fatal gh_error ;;
+    esac
+  fi
   pr_mode "$TARGET"
   exit 0
 fi
