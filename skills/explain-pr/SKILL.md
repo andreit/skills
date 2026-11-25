@@ -32,6 +32,8 @@ The reader finishes knowing what changed, why, and what to check, without needin
 1. **Gather.** Run `scripts/gather.sh <number|url>`, or with no argument for the current branch. Add `--no-diff` first if the user says the PR is large. Output is labelled sections (`=== meta ===`, `description`, `comments`, `commits`, `checks`, `files`, `diff`).
    - If the only output is `status=<reason>` (`not_a_git_repo`, `gh_not_installed`, `gh_not_authenticated`, `pr_not_found`, `no_base_branch`), tell the user the reason and ask for a PR link, a pasted diff, or a description. Stop.
    - `status=local_branch_no_pr` in a section is normal for a branch without a PR. Work from commits and the diff.
+   - `status=gh_not_installed` or `status=gh_not_authenticated` in a section means the branch may have a PR that couldn't be checked. Say so, and offer to continue from the git diff alone.
+   - `status=gh_error` in a section means that one call failed. Say what's missing; never treat it as empty (an empty description is not the same as a failed fetch). If the diff failed on a big PR, follow `references/large-prs.md`.
 2. **Read for intent.** Read the description, linked issue, commits, and comments. Then read the whole diff. When a change only makes sense in context, open the file and read around it.
 3. **Check size.** If the `files` section adds up to more than about 800 changed lines or 25 files, read `references/large-prs.md` and follow it.
 4. **Plan the order.** Data and config first, then core logic, then what callers or users touch, then tests, then incidental changes. Group small related edits. Aim for 3–7 steps.
@@ -41,6 +43,6 @@ The reader finishes knowing what changed, why, and what to check, without needin
 
 ## Resources
 
-- `scripts/gather.sh` — `gather.sh [--no-diff] [<number>|<url>]`. Read-only. Uses the branch's open PR when called with no argument, otherwise compares the branch with its base. Always exits 0 with `status=` lines on failure; bad usage exits 2.
+- `scripts/gather.sh` — `gather.sh [--no-diff] [<number>|<url>]`. Read-only. Uses the branch's open PR when called with no argument, otherwise compares the branch with its base. Always exits 0; anything it can't fetch becomes a `status=` line. Bad usage exits 2.
 - `references/output-format.md` — section template and writing rules.
 - `references/large-prs.md` — finding the core change in a big PR, what to skip, how to report what was skipped.

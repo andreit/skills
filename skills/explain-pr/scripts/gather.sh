@@ -10,7 +10,9 @@
 #
 # Output: sections in this order, each headed by `=== <name> ===`:
 #   meta, description, comments, commits, checks, files, diff
-# A section that cannot be filled holds one `status=<reason>` line.
+# A section that cannot be filled holds one `status=<reason>` line:
+# gh_error (a gh call failed), omitted (--no-diff), or in local mode
+# local_branch_no_pr / gh_not_installed / gh_not_authenticated.
 # If nothing can be gathered, the only output is `status=<reason>`.
 # Either way the script exits 0; bad usage exits 2.
 #
@@ -43,11 +45,16 @@ has() { command -v "$1" >/dev/null 2>&1; }
 # Author-controlled text is indented so it can never look like a
 # `=== section ===` header or a `status=` line.
 indent() { sed 's/^/  /'; }
+# Run a gh/git command. On failure print `status=gh_error` instead of
+# aborting, so one bad call never hides the remaining sections.
+try() { if out=$("$@" 2>/dev/null); then printf '%s\n' "$out"; else echo "status=gh_error"; fi; }
+# Same, for author-controlled text: indent output, but not the status line.
+try_indent() { if out=$("$@" 2>/dev/null); then printf '%s\n' "$out" | indent; else echo "status=gh_error"; fi; }
 
 pr_mode() {
   ref="$1"
   section meta
-  gh pr view ${ref:+"$ref"} --json number,title,url,author,state,isDraft,baseRefName,headRefName \
+  try gh pr view ${ref:+"$ref"} --json number,title,url,author,state,isDraft,baseRefName,headRefName \
     --template '#{{.number}} {{.title}}
 url: {{.url}}
 author: {{.author.login}}
@@ -55,19 +62,19 @@ state: {{.state}}{{if .isDraft}} (draft){{end}}
 base: {{.baseRefName}} <- head: {{.headRefName}}
 '
   section description
-  gh pr view ${ref:+"$ref"} --json body --jq '.body' | indent
+  try_indent gh pr view ${ref:+"$ref"} --json body --jq '.body'
   section comments
-  gh pr view ${ref:+"$ref"} --json comments,reviews --jq \
-    '(.comments[] | "[comment] \(.author.login): \(.body)"), (.reviews[] | select(.body != "") | "[review \(.state)] \(.author.login): \(.body)")' | indent
+  try_indent gh pr view ${ref:+"$ref"} --json comments,reviews --jq \
+    '(.comments[] | "[comment] \(.author.login): \(.body)"), (.reviews[] | select(.body != "") | "[review \(.state)] \(.author.login): \(.body)")'
   section commits
-  gh pr view ${ref:+"$ref"} --json commits --jq '.commits[] | .oid[0:7] + " " + .messageHeadline'
+  try gh pr view ${ref:+"$ref"} --json commits --jq '.commits[] | .oid[0:7] + " " + .messageHeadline'
   section checks
   # gh pr checks exits non-zero for failing/pending/no checks; keep going.
   { gh pr checks ${ref:+"$ref"} 2>&1 || true; } | indent
   section files
-  gh pr view ${ref:+"$ref"} --json files --jq '.files[] | "\(.additions)\t\(.deletions)\t\(.path)"'
+  try gh pr view ${ref:+"$ref"} --json files --jq '.files[] | "\(.additions)\t\(.deletions)\t\(.path)"'
   section diff
-  if [ "$NO_DIFF" -eq 1 ]; then echo "status=omitted"; else gh pr diff ${ref:+"$ref"}; fi
+  if [ "$NO_DIFF" -eq 1 ]; then echo "status=omitted"; else try gh pr diff ${ref:+"$ref"}; fi
 }
 
 local_mode() {
@@ -80,11 +87,11 @@ local_mode() {
   section meta
   echo "branch: $(git rev-parse --abbrev-ref HEAD)"
   echo "base: $base"
-  for s in description comments; do section "$s"; echo "status=local_branch_no_pr"; done
+  for s in description comments; do section "$s"; echo "status=$NO_PR"; done
   section commits
   git log --oneline "$base..HEAD"
   section checks
-  echo "status=local_branch_no_pr"
+  echo "status=$NO_PR"
   section files
   git diff --numstat "$base...HEAD"
   section diff
@@ -105,9 +112,10 @@ if [ -n "$TARGET" ]; then
 fi
 
 git rev-parse --git-dir >/dev/null 2>&1 || fatal not_a_git_repo
-if has gh && gh auth status >/dev/null 2>&1 &&
-   gh pr view --json number >/dev/null 2>&1; then
-  pr_mode ""
-else
-  local_mode
+# No PR data in local mode: say why, so a gh problem isn't read as "no PR".
+if ! has gh; then NO_PR=gh_not_installed
+elif ! gh auth status >/dev/null 2>&1; then NO_PR=gh_not_authenticated
+elif gh pr view --json number >/dev/null 2>&1; then pr_mode ""; exit 0
+else NO_PR=local_branch_no_pr
 fi
+local_mode
