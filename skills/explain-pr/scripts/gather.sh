@@ -14,6 +14,9 @@
 # If nothing can be gathered, the only output is `status=<reason>`.
 # Either way the script exits 0; bad usage exits 2.
 #
+# Text the PR author controls (description, comments, check names) is
+# indented by two spaces. Commit lines start with a SHA, file rows with a
+# number, and diff lines with a diff marker, so none can fake a header.
 # `files` rows are `<added>\t<removed>\t<path>`.
 # Read-only: runs only gh/git read commands and never prints tokens.
 
@@ -37,6 +40,9 @@ done
 section() { printf '=== %s ===\n' "$1"; }
 fatal() { printf 'status=%s\n' "$1"; exit 0; }
 has() { command -v "$1" >/dev/null 2>&1; }
+# Author-controlled text is indented so it can never look like a
+# `=== section ===` header or a `status=` line.
+indent() { sed 's/^/  /'; }
 
 pr_mode() {
   ref="$1"
@@ -49,15 +55,15 @@ state: {{.state}}{{if .isDraft}} (draft){{end}}
 base: {{.baseRefName}} <- head: {{.headRefName}}
 '
   section description
-  gh pr view ${ref:+"$ref"} --json body --jq '.body'
+  gh pr view ${ref:+"$ref"} --json body --jq '.body' | indent
   section comments
   gh pr view ${ref:+"$ref"} --json comments,reviews --jq \
-    '(.comments[] | "[comment] \(.author.login): \(.body)"), (.reviews[] | select(.body != "") | "[review \(.state)] \(.author.login): \(.body)")'
+    '(.comments[] | "[comment] \(.author.login): \(.body)"), (.reviews[] | select(.body != "") | "[review \(.state)] \(.author.login): \(.body)")' | indent
   section commits
   gh pr view ${ref:+"$ref"} --json commits --jq '.commits[] | .oid[0:7] + " " + .messageHeadline'
   section checks
   # gh pr checks exits non-zero for failing/pending/no checks; keep going.
-  gh pr checks ${ref:+"$ref"} 2>&1 || true
+  { gh pr checks ${ref:+"$ref"} 2>&1 || true; } | indent
   section files
   gh pr view ${ref:+"$ref"} --json files --jq '.files[] | "\(.additions)\t\(.deletions)\t\(.path)"'
   section diff
