@@ -107,3 +107,8 @@
 
 - "Set up a Codespace" — actually this *should* trigger since `gh codespace` is covered; leave it out to avoid ambiguity in the anti-trigger list. (Not included.)
 - "Write a bash script that curls the GitHub REST API directly." (Would trigger legitimately — has GitHub angle.)
+
+### Explaining a PR (belongs to `explain-pr`)
+
+- "Explain PR 482 before I approve it."
+- "Walk me through this PR, I don't know this part of the codebase."
