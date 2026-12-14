@@ -190,7 +190,7 @@ check_slop  '\b(very|really|quite)[[:space:]]+(unique|special)\b' "'very/really/
 # CTA presence
 # ============================================================
 
-CTA_COUNT=$(grep -cE '\[.*\]|\*\*(start|get|try|see|book|read|download|sign[[:space:]]+up|subscribe|buy|order|claim|join|watch|create|connect|start[[:space:]]+free|talk[[:space:]]+to)[^*]*\*\*' "$FILE" || true)
+CTA_COUNT=$(grep -ciE '\[.*\]|\*\*(start|get|try|see|book|read|download|sign[[:space:]]+up|subscribe|buy|order|claim|join|watch|create|connect|start[[:space:]]+free|talk[[:space:]]+to)[^*]*\*\*' "$FILE" || true)
 if [ "$CTA_COUNT" -lt 1 ]; then
   warn "no clear CTA found — every asset needs at least one"
 fi

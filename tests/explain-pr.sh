@@ -1,29 +1,10 @@
 #!/usr/bin/env sh
 # Script tests for explain-pr. Run by scripts/lint.sh from the repo root.
 # Uses fixture files and a throwaway git repo, never the network.
-set -eu
-
-# Offline: no gh credentials, fixed git identity.
-unset GH_TOKEN GITHUB_TOKEN GH_ENTERPRISE_TOKEN
+# shellcheck source-path=SCRIPTDIR source=lib.sh
+. "$(dirname "$0")/lib.sh"
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.com GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.com
-
-scripts="$(cd "$(dirname "$0")/.." && pwd)/skills/explain-pr/scripts"
-tmp=$(mktemp -d)
-# The trap sets the exit code: under some sh builds an EXIT trap turns a
-# `set -u` crash into exit 0. Anything short of reaching the end fails.
-result=1
-trap 'rm -rf "$tmp"; exit "$result"' EXIT
-fails=0
-
-# expect <name> <expected-exit> <expected-output> <cmd...>
-expect() {
-  name=$1 want_code=$2 want_out=$3; shift 3
-  set +e; out=$("$@" 2>&1); code=$?; set -e
-  if [ "$code" != "$want_code" ] || [ "$out" != "$want_out" ]; then
-    printf 'FAIL %s: exit %s (want %s)\n--- got\n%s\n--- want\n%s\n' "$name" "$code" "$want_code" "$out" "$want_out"
-    fails=$((fails + 1))
-  fi
-}
+scripts="$root/skills/explain-pr/scripts"
 
 tab=$(printf '\t')
 printf '=== files ===\n1\t0\tcore\tsrc/a.ts\n2\t1\ttests\tsrc/a.test.ts\n=== diff ===\n' > "$tmp/g.txt"
@@ -42,7 +23,7 @@ expect "coverage: indented author text is not a file" 0 "status=all_covered" "$s
 repo="$tmp/repo"
 git init -q -b main "$repo"
 (
-  cd "$repo"
+  cd "$repo" || exit 1
   git commit -q --allow-empty -m init
   echo a > old.txt
   git add . && git commit -q -m base
@@ -59,4 +40,4 @@ want=$(printf 'database%sdb/migrations/001.sql\ndocs%sdocs/café.md\ndocs%snew.t
   "$tab" "$tab" "$tab" "$tab" "$tab" "$tab" | sort)
 expect "gather: local files rows" 0 "$want" printf '%s\n' "$files"
 
-[ "$fails" -eq 0 ] && result=0
+finish
