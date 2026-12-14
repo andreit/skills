@@ -16,6 +16,8 @@ Checks:
     `shellcheck -S warning` on shell scripts when shellcheck is installed.
   - tests/<name>.sh, if present, parses, runs (via sh, 120s limit), and exits 0.
   - metadata.category is one of CATEGORIES; metadata.version is MAJOR.MINOR.PATCH.
+  - A skill changed since the merge-base with $LINT_BASE (default origin/main)
+    has a new metadata.version.
   - .claude-plugin/marketplace.json lists exactly one plugin per skill, built
     from the frontmatter. `--write-marketplace` regenerates it.
 """
@@ -338,6 +340,38 @@ def check_parses(p: Path, rel: Path) -> None:
             err(f"{rel}: shellcheck findings:\n{r.stdout.strip()}")
 
 
+def git(*args: str) -> str | None:
+    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def check_version_bumps(skills: dict[str, dict[str, object]]) -> None:
+    """Error when a skill changed since the base branch but kept its version.
+
+    Installed plugins only update when the version changes, so a missed bump
+    means users never get the change. Base is $LINT_BASE, default origin/main
+    (CI checks out full history for this).
+    """
+    base_ref = os.environ.get("LINT_BASE", "origin/main")
+    base = git("merge-base", "HEAD", base_ref)
+    if base is None:
+        warn(f"version-bump check skipped: no merge-base with {base_ref}")
+        return
+    base = base.strip()
+    changed = git("diff", "--name-only", base, "--", "skills/") or ""
+    for name in sorted({line.split("/")[1] for line in changed.splitlines() if line.count("/") >= 2}):
+        if name not in skills:
+            continue  # skill deleted
+        old_text = git("show", f"{base}:skills/{name}/SKILL.md")
+        if old_text is None:
+            continue  # new skill
+        old_md = (parse_frontmatter(old_text, f"{base_ref}:skills/{name}/SKILL.md") or {}).get("metadata")
+        old = old_md.get("version") if isinstance(old_md, dict) else None
+        new = skills[name].get("metadata", {}).get("version")
+        if old is not None and old == new:
+            err(f"skills/{name}: changed since {base_ref} but metadata.version is still {old}; bump it")
+
+
 def main() -> int:
     if not SKILLS.is_dir():
         print("error: skills/ directory does not exist", file=sys.stderr)
@@ -349,6 +383,7 @@ def main() -> int:
         return 0
 
     skills = {d.name: lint_skill(d) for d in skill_dirs}
+    check_version_bumps(skills)
     want = build_marketplace(skills)
     if "--write-marketplace" in sys.argv[1:] and not errors:
         MARKETPLACE.parent.mkdir(exist_ok=True)

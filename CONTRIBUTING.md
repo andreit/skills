@@ -69,7 +69,7 @@ A skill with scripts can also ship `tests/<skill-name>.sh`: offline checks that 
 - All referenced files in `scripts/`, `references/`, `assets/` exist.
 - Scripts have a shebang, are executable, and parse (`sh -n`, Python `compile`, `shellcheck -S warning` when installed).
 - `tests/<skill-name>.md` exists.
-- `metadata.category` is one of the marketplace categories, and `metadata.version` is `MAJOR.MINOR.PATCH`. Bump the version in every PR that changes a skill: Claude Code and Copilot only update an installed skill when its version changes.
+- `metadata.category` is one of the marketplace categories, and `metadata.version` is `MAJOR.MINOR.PATCH`. Bump the version in every PR that changes a skill: Claude Code and Copilot only update an installed skill when its version changes. Lint fails when a skill changed since `origin/main` (override with `LINT_BASE`) without a bump.
 - `.claude-plugin/marketplace.json` matches `skills/`: one plugin per skill, described by its frontmatter `description` and grouped by `metadata.category`. Lint fails when it is stale; `./scripts/lint.sh --write-marketplace` regenerates it. Never edit it by hand.
 - `tests/<skill-name>.sh`, if present, exits 0. Use it for offline fixture checks of a skill's scripts.
 
