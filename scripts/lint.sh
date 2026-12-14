@@ -13,7 +13,7 @@ Checks:
   - tests/<name>.md exists.
   - Scripts under skills/<name>/scripts/ have a shebang, are executable, and
     parse: `sh -n`/`bash -n` for shell, compile() for Python, plus
-    `shellcheck -S error` on shell scripts when shellcheck is installed.
+    `shellcheck -S warning` on shell scripts when shellcheck is installed.
   - tests/<name>.sh, if present, parses, runs (via sh, 120s limit), and exits 0.
 """
 from __future__ import annotations
@@ -282,7 +282,7 @@ def check_parses(p: Path, rel: Path) -> None:
     if r.returncode != 0:
         err(f"{rel}: shell syntax error: {r.stderr.strip()}")
     elif SHELLCHECK:
-        r = subprocess.run([SHELLCHECK, "-S", "error", str(p)], capture_output=True, text=True)
+        r = subprocess.run([SHELLCHECK, "-S", "warning", str(p)], capture_output=True, text=True)
         if r.returncode != 0:
             err(f"{rel}: shellcheck errors:\n{r.stdout.strip()}")
 
