@@ -51,7 +51,9 @@ Each skill ships `tests/<skill-name>.md` with:
 - At least one prompt that **should** trigger the skill.
 - At least one prompt that **should not** trigger it (anti-trigger).
 
-Manual eval for now: install the repo into your harness and run the prompts.
+Try the prompts by hand: install the repo into your harness and run them.
+
+A skill with scripts can also ship `tests/<skill-name>.sh`: offline checks that feed the scripts fixture inputs and compare output and exit codes. Lint runs it and fails on a non-zero exit. See `tests/explain-pr.sh`.
 
 ## Linting
 
@@ -62,7 +64,8 @@ Manual eval for now: install the repo into your harness and run the prompts.
 - `description` length in bounds.
 - `SKILL.md` line count under cap.
 - All referenced files in `scripts/`, `references/`, `assets/` exist.
-- Scripts have a shebang and are executable.
+- Scripts have a shebang, are executable, and parse (`sh -n`, Python `compile`, `shellcheck -S error` when installed).
 - `tests/<skill-name>.md` exists.
+- `tests/<skill-name>.sh`, if present, exits 0. Use it for offline fixture checks of a skill's scripts.
 
 CI runs lint on every PR. Lint must be green before merge.
