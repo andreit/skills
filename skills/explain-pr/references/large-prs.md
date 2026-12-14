@@ -4,7 +4,7 @@ A PR is large when it changes more than about 800 lines or 25 files. Don't try t
 
 1. **Say so up front.** Open with one line: how big it is and that the explanation covers the core change, the "spine".
 2. **Get the overview without the diff.** Run `scripts/gather.sh --no-diff <pr>` and work from the `files` table and commits.
-3. **Set aside the noise.** Skip, and list later:
+3. **Set aside the noise.** Rows with role `generated` are almost always noise; `tests` and `docs` rows come last. Skip, and list later:
    - lock files and dependency manifests that only change versions
    - generated code, build output, vendored code
    - snapshot and fixture files
