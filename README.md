@@ -63,29 +63,9 @@ The `--target claude` shortcut covers Claude Code. For any other tool-specific d
 ./scripts/install.sh --target-dir ~/.copilot/skills
 ```
 
-## Authoring a new skill
+## Contributing
 
-```sh
-./scripts/new-skill.sh my-skill-name
-$EDITOR skills/my-skill-name/SKILL.md
-./scripts/lint.sh --write-marketplace   # validate, and list the skill in the marketplace
-```
-
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for conventions and [AGENTS.md](./AGENTS.md) for rules agents must follow when editing this repo.
-
-## Hermes scan-safe authoring notes
-
-If you want these skills to install cleanly under Hermes as **community** skills, avoid patterns that trip `skills_guard`:
-
-- Prefer **generic sensitive-path wording** over literal examples like `~/.ssh/`, `~/.aws/`, `.env`, or `/etc/shadow`.
-- Prefer neutral secret-loading helpers like `load_secret("service_key")` over examples using `os.environ[...]`, `os.getenv(...)`, `ENV[...]`, or `process.env...` with secret-shaped variable names.
-- Avoid persistence-shaped references unless truly necessary — e.g. shell startup files, agent config files, or instructions that modify long-lived local config.
-- Avoid `curl | sh` install examples and avoid privilege-escalation examples (`sudo ...`) in skill docs when a safer wording works.
-- Pin package-install examples where practical; unpinned `pip install ...` / `npm install ...` lines are treated as supply-chain risk.
-- Avoid hardcoded IP:port literals when a hostname works just as well; prefer `localhost` over `127.0.0.1` in examples.
-- Avoid runtime `git clone` examples inside the skill body/reference docs unless the workflow genuinely depends on cloning.
-
-Practical rule: if an example looks like it could read secrets, persist instructions, escalate privileges, or fetch/install arbitrary code, rewrite it into a safer abstract pattern before merging.
+Fixes are welcome; see [CONTRIBUTING.md](./CONTRIBUTING.md). The rules for skill text, including the Hermes scan-safe wording, are in [AGENTS.md](./AGENTS.md).
 
 ## License
 
