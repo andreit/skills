@@ -1,5 +1,6 @@
 #!/usr/bin/env sh
 # Script tests for figma. Run by scripts/lint.sh from the repo root. Offline.
+# shellcheck source-path=SCRIPTDIR source=lib.sh
 . "$(dirname "$0")/lib.sh"
 s="$root/skills/figma/scripts"
 

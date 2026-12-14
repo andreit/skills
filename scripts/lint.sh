@@ -282,7 +282,7 @@ def check_parses(p: Path, rel: Path) -> None:
     if r.returncode != 0:
         err(f"{rel}: shell syntax error: {r.stderr.strip()}")
     elif SHELLCHECK:
-        r = subprocess.run([SHELLCHECK, "-S", "warning", str(p)], capture_output=True, text=True)
+        r = subprocess.run([SHELLCHECK, "-x", "-S", "warning", str(p)], capture_output=True, text=True)
         if r.returncode != 0:
             err(f"{rel}: shellcheck findings:\n{r.stdout.strip()}")
 

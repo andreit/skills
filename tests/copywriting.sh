@@ -1,8 +1,9 @@
 #!/usr/bin/env sh
 # Script tests for copywriting. Run by scripts/lint.sh from the repo root. Offline.
+# shellcheck source-path=SCRIPTDIR source=lib.sh
 . "$(dirname "$0")/lib.sh"
 s="$root/skills/copywriting/scripts"
-cd "$tmp"
+cd "$tmp" || exit 1
 
 # new-asset.sh: scaffolds into the cwd, refuses to overwrite, rejects unknown kinds
 expect_has "new-asset: creates brief" 0 "Created: brief-spring-launch.md" "$s/new-asset.sh" brief "Spring Launch"

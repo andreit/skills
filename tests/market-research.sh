@@ -1,8 +1,9 @@
 #!/usr/bin/env sh
 # Script tests for market-research. Run by scripts/lint.sh from the repo root. Offline.
+# shellcheck source-path=SCRIPTDIR source=lib.sh
 . "$(dirname "$0")/lib.sh"
 s="$root/skills/market-research/scripts"
-cd "$tmp"
+cd "$tmp" || exit 1
 
 # sample-size.py: textbook values for proportions at 95% CL, p = 0.5
 expect_has "sample-size: n for ±5%" 0 "required n    = 385" "$s/sample-size.py" --moe 0.05

@@ -1,6 +1,7 @@
 #!/usr/bin/env sh
 # Script tests for explain-pr. Run by scripts/lint.sh from the repo root.
 # Uses fixture files and a throwaway git repo, never the network.
+# shellcheck source-path=SCRIPTDIR source=lib.sh
 . "$(dirname "$0")/lib.sh"
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.com GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.com
 scripts="$root/skills/explain-pr/scripts"
@@ -22,7 +23,7 @@ expect "coverage: indented author text is not a file" 0 "status=all_covered" "$s
 repo="$tmp/repo"
 git init -q -b main "$repo"
 (
-  cd "$repo"
+  cd "$repo" || exit 1
   git commit -q --allow-empty -m init
   echo a > old.txt
   git add . && git commit -q -m base
