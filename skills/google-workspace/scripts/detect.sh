@@ -66,6 +66,7 @@ if [ -d "$WMCP_DIR" ]; then
   [ -d "$WMCP_DIR/attachments" ] && ART="$ART attachments/"
   [ -d "$WMCP_DIR/cli-tokens" ] && ART="$ART cli-tokens/"
   [ -f "$WMCP_DIR/.cli-encryption-key" ] && ART="$ART .cli-encryption-key"
+  # shellcheck disable=SC2088 # `~` here is a printed label, not a path
   echo "~/.workspace-mcp/: present$ART"
 fi
 
@@ -74,11 +75,13 @@ fi
 CRED_DIR="$HOME/.google_workspace_mcp/credentials"
 if [ -d "$CRED_DIR" ]; then
   CRED_COUNT=$(find "$CRED_DIR" -maxdepth 1 -type f 2>/dev/null | wc -l | tr -d ' ')
+  # shellcheck disable=SC2088 # `~` here is a printed label, not a path
   echo "~/.google_workspace_mcp/credentials/: present ($CRED_COUNT cached token file(s))"
 fi
 
 LOG_DIR="$HOME/.google_workspace_mcp/logs"
 if [ -d "$LOG_DIR" ]; then
+  # shellcheck disable=SC2088 # `~` here is a printed label, not a path
   echo "~/.google_workspace_mcp/logs/: present"
 fi
 

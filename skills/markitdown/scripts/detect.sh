@@ -77,7 +77,8 @@ else
 fi
 
 # Azure env var NAMES (never values)
-AZ_ENV=$(compgen -A variable | grep -E '^(AZURE_|DOCINTEL_|CU_|MARKITDOWN_)' | sort -u | tr '\n' ' ' || true)
+# awk's ENVIRON yields names only; `env` output would split multi-line values.
+AZ_ENV=$(awk 'BEGIN { for (k in ENVIRON) print k }' | grep -E '^(AZURE_|DOCINTEL_|CU_|MARKITDOWN_)' | sort -u | tr '\n' ' ' || true)
 [ -n "$AZ_ENV" ] && echo "azure / markitdown env vars (names only): $AZ_ENV"
 
 # MCP config — check common locations for a markitdown server entry

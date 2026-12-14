@@ -23,7 +23,7 @@ A personal, shareable library of agentic skills in the [Agent Skills](https://ag
 **Installing into Claude Code:** Claude Code discovers skills under `~/.claude/skills/` (user) or `./.claude/skills/` (project) — it does **not** read the universal `.agents/skills/` path the other harnesses share, so it needs `--target claude`. Install uses **symlinks** into that directory, and Claude Code follows them (verified: the symlinked `SKILL.md` resolves and is discovered), so no copy mode is needed. Newly installed skills only appear in a **new** session, not the running one.
 
 - **Lint is the gate.** `scripts/lint.sh` is a Python 3 stdlib script (despite the `.sh` name) with no dependencies. CI (`.github/workflows/lint.yml`) runs it on every push and PR; it must be green to merge. Errors fail the build; warnings do not but should be addressed.
-- `tests/<name>.md` files are manual eval prompts (one that should trigger the skill, one that should not), tried by hand in a harness. Skills with scripts can add an executable `tests/<name>.sh`: offline fixture checks that lint runs and fails on a non-zero exit (see `tests/explain-pr.sh`). Lint also syntax-checks every skill script (`sh -n`, Python `compile`, and `shellcheck -S error` when installed, as on CI).
+- `tests/<name>.md` files are manual eval prompts (one that should trigger the skill, one that should not), tried by hand in a harness. Skills with scripts can add an executable `tests/<name>.sh`: offline fixture checks that lint runs and fails on a non-zero exit (see `tests/explain-pr.sh`). Lint also syntax-checks every skill script (`sh -n`, Python `compile`, and `shellcheck -S warning` when installed, as on CI).
 
 ## Architecture
 

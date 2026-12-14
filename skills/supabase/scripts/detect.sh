@@ -47,9 +47,18 @@ fi
 
 # Edge Functions
 if [ -d supabase/functions ]; then
-  FNS=$(ls -1 supabase/functions 2>/dev/null | grep -v '^_' | wc -l | tr -d ' ')
+  FNS=0
+  FN_LIST=""
+  for f in supabase/functions/*; do
+    [ -e "$f" ] || continue
+    n=${f##*/}
+    case "$n" in _*) continue ;; esac
+    FNS=$((FNS + 1))
+    FN_LIST="$FN_LIST  - $n
+"
+  done
   echo "edge functions: $FNS"
-  ls -1 supabase/functions 2>/dev/null | grep -v '^_' | sed 's/^/  - /' || true
+  printf '%s' "$FN_LIST"
 else
   echo "edge functions: no supabase/functions/ directory"
 fi
