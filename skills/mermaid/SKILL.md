@@ -4,6 +4,7 @@ description: Use when authoring, validating, fixing, rendering, or embedding [Me
 license: MIT
 metadata:
   category: documents
+  version: 1.0.0
 ---
 
 # Mermaid

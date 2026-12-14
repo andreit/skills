@@ -4,6 +4,7 @@ description: Use when building, debugging, refactoring, or deploying Next.js app
 license: MIT
 metadata:
   category: web-stack
+  version: 1.0.0
 ---
 
 # Next.js + Vercel

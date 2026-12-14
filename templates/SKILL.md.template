@@ -5,6 +5,8 @@ license: MIT
 metadata:
   # one of: engineering | web-stack | design | documents | product | productivity
   category: CATEGORY
+  # bump on every change; installed copies update only when this changes
+  version: 0.1.0
 ---
 
 # Skill Name

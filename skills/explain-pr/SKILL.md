@@ -4,6 +4,7 @@ description: "Use when someone wants to understand a pull request before approvi
 license: MIT
 metadata:
   category: engineering
+  version: 1.0.0
 ---
 
 # Explain a PR

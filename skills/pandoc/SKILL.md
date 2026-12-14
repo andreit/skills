@@ -4,6 +4,7 @@ description: Use when converting documents between markup or word-processing for
 license: MIT
 metadata:
   category: documents
+  version: 1.0.0
 ---
 
 # Pandoc

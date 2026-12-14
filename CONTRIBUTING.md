@@ -1,5 +1,7 @@
 # Contributing
 
+Bug reports and fixes to existing skills are welcome: open an issue or a PR. This is a personal library, so proposals for new skills are out of scope. If you built one, publish it from your own repo; `npx skills` and plugin marketplaces install from any GitHub repo.
+
 ## Adding a skill
 
 ```sh
@@ -20,6 +22,7 @@ license: MIT                  # optional
 compatibility: opencode       # optional, free-form string
 metadata:                     # string-to-string map
   category: engineering       # required: engineering | web-stack | design | documents | product | productivity
+  version: 1.0.0              # required; bump on every change so installs update
 ---
 ```
 
@@ -66,7 +69,7 @@ A skill with scripts can also ship `tests/<skill-name>.sh`: offline checks that 
 - All referenced files in `scripts/`, `references/`, `assets/` exist.
 - Scripts have a shebang, are executable, and parse (`sh -n`, Python `compile`, `shellcheck -S warning` when installed).
 - `tests/<skill-name>.md` exists.
-- `metadata.category` is one of the marketplace categories.
+- `metadata.category` is one of the marketplace categories, and `metadata.version` is `MAJOR.MINOR.PATCH`. Bump the version in every PR that changes a skill: Claude Code and Copilot only update an installed skill when its version changes.
 - `.claude-plugin/marketplace.json` matches `skills/`: one plugin per skill, described by its frontmatter `description` and grouped by `metadata.category`. Lint fails when it is stale; `./scripts/lint.sh --write-marketplace` regenerates it. Never edit it by hand.
 - `tests/<skill-name>.sh`, if present, exits 0. Use it for offline fixture checks of a skill's scripts.
 

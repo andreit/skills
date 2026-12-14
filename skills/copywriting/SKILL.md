@@ -4,6 +4,7 @@ description: Use when writing external-facing marketing copy — tasks like "dra
 license: MIT
 metadata:
   category: product
+  version: 1.0.0
 ---
 
 # Copywriting

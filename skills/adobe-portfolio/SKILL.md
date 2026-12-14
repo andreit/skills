@@ -4,6 +4,7 @@ description: Use when building, editing, or managing a website on Adobe Portfoli
 license: MIT
 metadata:
   category: design
+  version: 1.0.0
 ---
 
 # Adobe Portfolio

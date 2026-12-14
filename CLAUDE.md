@@ -46,7 +46,7 @@ The `description` frontmatter field is load-bearing: it is the sole signal for s
 ## Hard constraints (enforced by lint or convention)
 
 - **Directory name === `name` frontmatter field**, both matching `^[a-z0-9]+(-[a-z0-9]+)*$`, ≤64 chars.
-- **Frontmatter keys are a closed set**: `name`, `description` (required); `license`, `compatibility`, `metadata` (`metadata` is a string→string map and must hold `category`, one of `CATEGORIES` in `scripts/lint.sh`; it groups the skill in the marketplace). Any other key is ignored by OpenCode and warned by lint.
+- **Frontmatter keys are a closed set**: `name`, `description` (required); `license`, `compatibility`, `metadata` (`metadata` is a string→string map and must hold `category`, one of `CATEGORIES` in `scripts/lint.sh`, and `version` (`MAJOR.MINOR.PATCH`). Category groups the skill in the marketplace; bump version whenever a skill changes, or installed copies never update). Any other key is ignored by OpenCode and warned by lint.
 - **No harness-specific tool names in `SKILL.md`.** Never write `Read`, `Bash`, `Grep`, etc. — those are OpenCode-internal. Say "read the file" / "run `scripts/foo.sh`". Harness specifics live only in `scripts/install.sh`.
 - **No hardcoded absolute paths in skills.** Use paths relative to the skill directory.
 - **Skills encode workflows, not primitives.** Don't re-implement file editing, web search, etc.

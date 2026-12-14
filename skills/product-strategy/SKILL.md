@@ -4,6 +4,7 @@ description: Use when doing the upstream half of product work — discovery, str
 license: MIT
 metadata:
   category: product
+  version: 1.0.0
 ---
 
 # Product Manager

@@ -4,6 +4,7 @@ description: Use when working with GitHub as a platform — repositories, issues
 license: MIT
 metadata:
   category: engineering
+  version: 1.0.0
 ---
 
 # GitHub

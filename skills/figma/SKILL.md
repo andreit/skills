@@ -4,6 +4,7 @@ description: "Use when working with Figma files or the Figma MCP server — incl
 license: MIT
 metadata:
   category: design
+  version: 1.0.0
 ---
 
 # Figma

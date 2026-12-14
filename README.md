@@ -4,25 +4,16 @@ Agent Skills (`SKILL.md`, the [Agent Skills](https://agentskills.io) open standa
 
 ## Install
 
-**Claude Code** and **GitHub Copilot CLI** read this repo as a plugin marketplace named `andreit-skills`. Each skill is its own plugin:
+Every skill installs on its own. Pick one route per tool: installing the same skill through two routes loads it twice.
 
-```sh
-# Claude Code (or /plugin marketplace add … inside a session)
-claude plugin marketplace add andreit/skills
-claude plugin install explain-pr@andreit-skills
+| Tool | Install one skill | Updates |
+|---|---|---|
+| Claude Code | `claude plugin marketplace add andreit/skills`<br>`claude plugin install explain-pr@andreit-skills` | `claude plugin marketplace update andreit-skills`<br>`claude plugin update explain-pr@andreit-skills`<br>Picks up a new version of the skill |
+| GitHub Copilot CLI | `copilot plugin marketplace add andreit/skills`<br>`copilot plugin install explain-pr@andreit-skills` | When the skill's version changes. Not yet tested on Copilot. |
+| Gemini CLI | `gemini skills install https://github.com/andreit/skills.git --path skills/explain-pr` | Manual: run the install again |
+| Anything else (OpenCode, Cursor, …) | `npx skills@1.11.0 add andreit/skills --skill explain-pr` | Manual: `npx skills@1.11.0 update` |
 
-# Copilot CLI
-copilot plugin marketplace add andreit/skills
-copilot plugin install explain-pr@andreit-skills
-```
-
-**Any harness** (OpenCode, Gemini CLI, Copilot, Claude Code, and others), via [`skills`](https://skills.sh):
-
-```sh
-npx skills add andreit/skills --skill explain-pr
-```
-
-Browse the skills in [`skills/`](./skills), or with `/plugin` in Claude Code once the marketplace is added, where they are grouped by category: engineering, web-stack, design, documents, product, and productivity.
+In Claude Code you can also run `/plugin marketplace add andreit/skills` inside a session, then browse with `/plugin`. Skills are grouped by category: engineering, web-stack, design, documents, product, and productivity. The full list is in [`skills/`](./skills).
 
 ## Layout
 

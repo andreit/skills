@@ -4,6 +4,7 @@ description: Use when designing, building, debugging, or operating any integrati
 license: MIT
 metadata:
   category: web-stack
+  version: 1.0.0
 ---
 
 # Stripe

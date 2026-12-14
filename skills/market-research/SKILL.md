@@ -4,6 +4,7 @@ description: Use when designing, executing, analyzing, or reporting market or co
 license: MIT
 metadata:
   category: product
+  version: 1.0.0
 ---
 
 # Market Researcher

@@ -4,6 +4,7 @@ description: Use when designing, building, debugging, scaling, or operating apps
 license: MIT
 metadata:
   category: web-stack
+  version: 1.0.0
 ---
 
 # Supabase

@@ -15,7 +15,7 @@ Checks:
     parse: `sh -n`/`bash -n` for shell, compile() for Python, plus
     `shellcheck -S warning` on shell scripts when shellcheck is installed.
   - tests/<name>.sh, if present, parses, runs (via sh, 120s limit), and exits 0.
-  - metadata.category is one of CATEGORIES.
+  - metadata.category is one of CATEGORIES; metadata.version is MAJOR.MINOR.PATCH.
   - .claude-plugin/marketplace.json lists exactly one plugin per skill, built
     from the frontmatter. `--write-marketplace` regenerates it.
 """
@@ -30,6 +30,7 @@ import sys
 from pathlib import Path
 
 MAX_LINES = 150
+VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 ALLOWED_KEYS = {"name", "description", "license", "compatibility", "metadata"}
 REQUIRED_KEYS = {"name", "description"}
@@ -243,6 +244,9 @@ def lint_skill(skill_dir: Path) -> dict[str, object]:
     category = md.get("category") if isinstance(md, dict) else None
     if category not in CATEGORIES:
         err(f"{where}: metadata.category is {category!r}; use one of {sorted(CATEGORIES)}")
+    version = md.get("version") if isinstance(md, dict) else None
+    if not (isinstance(version, str) and VERSION_RE.match(version)):
+        err(f"{where}: metadata.version is {version!r}; use MAJOR.MINOR.PATCH, bumped on every change")
 
     # body length
     end = text.find("\n---", 4)
@@ -301,6 +305,7 @@ def build_marketplace(skills: dict[str, dict[str, object]]) -> str:
                 "source": f"./skills/{name}",
                 "description": fm.get("description", ""),
                 "category": fm.get("metadata", {}).get("category", ""),
+                "version": fm.get("metadata", {}).get("version", ""),
                 **({"license": fm["license"]} if "license" in fm else {}),
             }
             for name, fm in skills.items()

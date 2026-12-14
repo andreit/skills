@@ -4,6 +4,7 @@ description: Use when building, composing, or restyling React or Next.js UIs wit
 license: MIT
 metadata:
   category: web-stack
+  version: 1.0.0
 ---
 
 # Tailwind Plus

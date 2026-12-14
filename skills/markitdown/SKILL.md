@@ -4,6 +4,7 @@ description: Use when converting proprietary document formats or web resources i
 license: MIT
 metadata:
   category: documents
+  version: 1.0.0
 ---
 
 # MarkItDown

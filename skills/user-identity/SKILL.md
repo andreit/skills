@@ -4,6 +4,7 @@ description: Use when a task depends on knowing who the current user actually is
 license: MIT
 metadata:
   category: engineering
+  version: 1.0.0
 ---
 
 # User Identity

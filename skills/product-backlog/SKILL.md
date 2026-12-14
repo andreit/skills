@@ -4,6 +4,7 @@ description: Use when turning a vague product idea, customer request, or stakeho
 license: MIT
 metadata:
   category: product
+  version: 1.0.0
 ---
 
 # Product Owner

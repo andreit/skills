@@ -4,6 +4,7 @@ description: Use when reading, searching, creating, editing, sharing, or automat
 license: MIT
 metadata:
   category: productivity
+  version: 1.0.0
 ---
 
 # Google Workspace
