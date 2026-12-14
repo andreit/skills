@@ -33,6 +33,8 @@ step "add marketplace"      claude plugin marketplace add "$ROOT"
 step "install $skill"       claude plugin install "$skill@$market"
 
 details=$(claude plugin details "$skill@$market" 2>&1)
+# ponytail: parses the 'Skills (N) a, b' line of `claude plugin details` (Claude Code 2.1.346);
+# if that output format changes, this reports "got: nothing" — update the sed.
 loaded=$(printf '%s\n' "$details" | sed -n 's/^ *Skills ([0-9]*) *//p')
 if [ "$loaded" = "$skill" ]; then
   echo "loads exactly '$skill' ... ok"

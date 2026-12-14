@@ -6,7 +6,7 @@ The rules every change follows (frontmatter, length, scan-safe wording) live in 
 
 ## Changing a skill
 
-1. Edit it, then bump `metadata.version` in its frontmatter. Installed copies update only when the version changes, so lint fails a changed skill that kept its version.
+1. Edit it, then bump `metadata.version` in its frontmatter.
 2. Run `./scripts/lint.sh --write-marketplace` and fix what it reports. CI runs lint on every PR.
 
 ## Adding a skill

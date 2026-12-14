@@ -11,17 +11,17 @@ A library of [Agent Skills](https://agentskills.io) (`SKILL.md`), one directory 
 
 ## Hard rules
 
-1. **Lint is the gate.** `./scripts/lint.sh` (Python 3 stdlib, despite the name) must pass before work is done; CI runs it on every push and PR. Its error messages name the fix. Its docstring lists every check.
+1. **Lint is the gate.** `./scripts/lint.sh` (Python 3 stdlib, despite the name) must pass before work is done; CI runs it on every push and PR. Errors fail the build; fix warnings too. Its error messages name the fix. Its docstring lists every check.
 2. **One skill = one directory**, named exactly as the `name` frontmatter field.
 3. **Frontmatter** is a closed set of keys:
    - `name`: `^[a-z0-9]+(-[a-z0-9]+)*$`, ≤64 chars.
    - `description`: 1–1024 chars, starting "Use when …", listing concrete triggers and anti-triggers. It is the only routing signal.
-   - `license`, `compatibility`: optional.
+   - `license`, `compatibility` (free-form string): optional.
    - `metadata`: string→string map holding `category` (one of `CATEGORIES` in `scripts/lint.sh`) and `version` (`MAJOR.MINOR.PATCH`). Bump `version` in every change to a skill: installed copies update only when it changes, and lint fails a changed skill that kept its version.
    - Quote any value containing ` #` (`C#`, `#123`, hex colors): strict YAML truncates it at the `#`.
-4. **`.claude-plugin/marketplace.json` is generated.** After adding a skill or changing a name, description, category, or version, run `./scripts/lint.sh --write-marketplace`.
+4. **`.claude-plugin/marketplace.json` is generated; never edit it by hand.** After adding a skill or changing a name, description, category, or version, run `./scripts/lint.sh --write-marketplace`.
 5. **Progressive disclosure.** Keep `SKILL.md` ≤150 lines of numbered, deterministic steps. Push reference material into `references/`, loaded on demand; ship deterministic logic as `scripts/`.
-6. **Harness-neutral skill text.** Say "read the file" or "run `scripts/foo.sh`", never a harness's tool name (`Read`, `Bash`). Use paths relative to the skill directory.
+6. **Harness-neutral skill text.** Say "read the file" or "run `scripts/foo.sh`", never a harness's tool name (`Read`, `Bash`); harness specifics live only in `scripts/install.sh`. Use paths relative to the skill directory.
 7. **Skills encode workflows**, never primitives the agent already has (file editing, web search).
 8. **Scripts** carry a shebang, are executable, and prefer POSIX `sh` or Python 3 stdlib.
 9. **Every skill ships `tests/<name>.md`**: one prompt that should trigger it, one that should not. A skill with scripts can add `tests/<name>.sh` (offline fixture checks, helpers in `tests/lib.sh`), which lint runs.
@@ -30,8 +30,8 @@ A library of [Agent Skills](https://agentskills.io) (`SKILL.md`), one directory 
 
 Skills may be scanned as **community** skills before install. Write examples as safe abstractions:
 
-1. Name sensitive locations by category ("private-key directories", "cloud credential directories"), not by path.
-2. Load secrets through a helper (`load_secret("service_key")`), not direct environment access.
+1. Name sensitive locations by category ("private-key directories", "cloud credential directories"), not by path (`~/.ssh/`, `~/.aws/`, `.env`, `/etc/shadow`).
+2. Load secrets through a helper (`load_secret("service_key")`), not direct environment access (`os.environ[...]`, `os.getenv(...)`, `process.env...` with secret-shaped names).
 3. Pin `pip install` / `npm install` examples.
 4. Use `localhost`, not loopback IP:port literals.
 5. Describe manual install steps instead of pipe-to-shell, and run commands without privilege escalation (no `sudo`).
@@ -42,8 +42,10 @@ The test: an example that could read secrets, persist instructions, escalate pri
 
 ## Workflows
 
-**Adding:** `./scripts/new-skill.sh <name>` → write `SKILL.md` and `tests/<name>.md` → `./scripts/lint.sh --write-marketplace` → commit as `feat(skill): add <name>`.
+**Adding:** `./scripts/new-skill.sh <name>` → write `SKILL.md` and replace the TODO prompts in `tests/<name>.md` → `./scripts/lint.sh --write-marketplace` → commit as `feat(skill): add <name>`.
 
-**Editing:** read the whole `SKILL.md` first → change it → bump `metadata.version` → `./scripts/lint.sh --write-marketplace`.
+**Editing:** read the whole `SKILL.md` first → change it, keeping frontmatter as is unless the change is about it → bump `metadata.version` → `./scripts/lint.sh --write-marketplace`.
+
+**Changing `scripts/lint.sh`:** run `sh tests/lint.sh` (CI runs it; lint does not).
 
 **Changing the marketplace format or lint's generator:** run `./scripts/test-install.sh <skill>`. It installs one skill into a throwaway Claude Code config, the only check that catches what `claude plugin validate` misses (reserved marketplace names, plugins that load the wrong skills).
