@@ -1,73 +1,49 @@
 # AGENTS.md
 
-Rules for any agent editing this repository.
+Rules for any agent editing this repository. This file is the single source of truth for them; CLAUDE.md imports it and CONTRIBUTING.md points here.
 
 ## What this repo is
 
-A library of [Agent Skills](https://agentskills.io)-format skills (`SKILL.md`), canonical under `skills/<name>/`. Installed via symlinks into a harness skills directory: the universal `.agents/skills/` path (honored natively by OpenCode, Gemini CLI, and GitHub Copilot CLI), or `.claude/skills/` for Claude Code, which does not read the universal path (`./scripts/install.sh --target claude`). The `SKILL.md` files are identical across all of them — only the install target differs, and no harness-specific adapters exist or are needed.
+A library of [Agent Skills](https://agentskills.io) (`SKILL.md`), one directory per skill under `skills/<name>/`. The same files serve every harness, so no per-harness adapters exist or are needed. Two ways in:
+
+- **Published:** the public repo `andreit/skills` is a plugin marketplace named `andreit-skills`, one plugin per skill, so users install only the skills they pick. Keep it that way: a bundle loads a skill twice when a user also installs that skill alone.
+- **Local:** `./scripts/install.sh` symlinks skills into `.agents/skills/` (OpenCode, Gemini CLI, Copilot CLI) or, with `--target claude`, `.claude/skills/`.
 
 ## Hard rules
 
-1. **One skill = one directory** under `skills/`. Directory name must match the `name` frontmatter field exactly.
-2. **`SKILL.md` must validate.** Run `./scripts/lint.sh` before declaring work complete. Lint must pass.
-3. **Frontmatter constraints** (enforced by OpenCode and the linter):
-   - `name`: required, regex `^[a-z0-9]+(-[a-z0-9]+)*$`, 1–64 chars, matches directory name.
-   - `description`: required, 1–1024 chars, should start with a trigger phrase ("Use when …") so the model can route correctly.
-   - Optional: `license`, `compatibility`, `metadata` (string-to-string map).
-   - No other fields — OpenCode ignores them.
-4. **Keep `SKILL.md` short.** Aim for ≤150 lines. Push reference material into `references/` and load it on demand from within the skill's workflow.
-5. **No harness-specific tool names in `SKILL.md`.** Write in generic terms ("read the file", "run `scripts/foo.sh`"). Harness specifics belong in `scripts/install.sh` or per-harness adapters, never in the skill body. Staying generic is also what keeps every skill portable across OpenCode, Gemini CLI, Copilot CLI, and Claude Code without edits.
-6. **Scripts are executable and shebanged.** `chmod +x` and a `#!/usr/bin/env …` line. Prefer POSIX `sh` or Python 3 stdlib for portability.
-7. **Every new skill ships a test prompt.** Add `tests/<skill-name>.md` with at least one prompt that should trigger the skill and one that should not.
-8. **Write Hermes-scan-safe docs.** Community skills should avoid literal credential-path examples, direct secret-env access snippets, `curl | sh`, `sudo ...`, shell-startup-file persistence examples, hardcoded IP:port literals when `localhost` works, and unpinned package-install commands where a pin is practical.
+1. **Lint is the gate.** `./scripts/lint.sh` (Python 3 stdlib, despite the name) must pass before work is done; CI runs it on every push and PR. Its error messages name the fix. Its docstring lists every check.
+2. **One skill = one directory**, named exactly as the `name` frontmatter field.
+3. **Frontmatter** is a closed set of keys:
+   - `name`: `^[a-z0-9]+(-[a-z0-9]+)*$`, ≤64 chars.
+   - `description`: 1–1024 chars, starting "Use when …", listing concrete triggers and anti-triggers. It is the only routing signal.
+   - `license`, `compatibility`: optional.
+   - `metadata`: string→string map holding `category` (one of `CATEGORIES` in `scripts/lint.sh`) and `version` (`MAJOR.MINOR.PATCH`). Bump `version` in every change to a skill: installed copies update only when it changes, and lint fails a changed skill that kept its version.
+   - Quote any value containing ` #` (`C#`, `#123`, hex colors): strict YAML truncates it at the `#`.
+4. **`.claude-plugin/marketplace.json` is generated.** After adding a skill or changing a name, description, category, or version, run `./scripts/lint.sh --write-marketplace`.
+5. **Progressive disclosure.** Keep `SKILL.md` ≤150 lines of numbered, deterministic steps. Push reference material into `references/`, loaded on demand; ship deterministic logic as `scripts/`.
+6. **Harness-neutral skill text.** Say "read the file" or "run `scripts/foo.sh`", never a harness's tool name (`Read`, `Bash`). Use paths relative to the skill directory.
+7. **Skills encode workflows**, never primitives the agent already has (file editing, web search).
+8. **Scripts** carry a shebang, are executable, and prefer POSIX `sh` or Python 3 stdlib.
+9. **Every skill ships `tests/<name>.md`**: one prompt that should trigger it, one that should not. A skill with scripts can add `tests/<name>.sh` (offline fixture checks, helpers in `tests/lib.sh`), which lint runs.
 
-## Workflow when adding a skill
+## Hermes scan-safe docs
 
-1. `./scripts/new-skill.sh <skill-name>` — scaffolds the directory from `templates/SKILL.md.template`.
-2. Edit `skills/<skill-name>/SKILL.md`. Keep frontmatter tight; write the body as numbered steps.
-3. Add helpers under `scripts/`, docs under `references/`, templates under `assets/` as needed.
-4. Add `tests/<skill-name>.md`.
-5. Run `./scripts/lint.sh --write-marketplace`. Fix everything it reports.
-6. Commit with a message like `feat(skill): add <skill-name>`.
+Skills may be scanned as **community** skills before install. Write examples as safe abstractions:
 
-## Workflow when editing an existing skill
+1. Name sensitive locations by category ("private-key directories", "cloud credential directories"), not by path.
+2. Load secrets through a helper (`load_secret("service_key")`), not direct environment access.
+3. Pin `pip install` / `npm install` examples.
+4. Use `localhost`, not loopback IP:port literals.
+5. Describe manual install steps instead of pipe-to-shell, and run commands without privilege escalation (no `sudo`).
+6. Mention persistence-sensitive files (shell startup, agent config) only when the task is about them.
+7. Show `git clone` at runtime only when the workflow depends on cloning.
 
-1. Read the full `SKILL.md` first — do not skim.
-2. Preserve frontmatter unless explicitly changing it.
-3. If a change grows `SKILL.md` past ~150 lines, move detail into `references/` and link to it from the body.
-4. Re-run `./scripts/lint.sh` (with `--write-marketplace` if the name or description changed).
+The test: an example that could read secrets, persist instructions, escalate privileges, or fetch and run arbitrary code gets rewritten as a safe abstraction.
 
-## Anti-patterns to avoid
+## Workflows
 
-- Vague `description` ("helps with Python"). Bad — the model can't route. Use "Use when debugging Python tracebacks or analyzing exception chains."
-- Dumping a wall of prose into `SKILL.md`. Use progressive disclosure.
-- Hardcoding absolute paths. Use paths relative to the skill directory.
-- Skills that duplicate built-in agent capabilities (file editing, web search, etc.). Skills should encode *workflows*, not re-implement primitives.
-- Mentioning specific tool names like `Read`/`Bash`/`Grep` — those are OpenCode-internal. Stay generic.
-- Literal exploit-shaped examples for sensitive paths / secret sources when a generic category description would teach the same lesson.
-- Direct code snippets like `os.environ['SECRET_KEY']`, `os.getenv("API_TOKEN")`, `process.env.SECRET`, or `ENV['TOKEN']` in docs unless the secret-handling point itself is the subject.
-- Install guidance that implies agent-side privilege escalation or arbitrary remote code execution when safer wording is available.
+**Adding:** `./scripts/new-skill.sh <name>` → write `SKILL.md` and `tests/<name>.md` → `./scripts/lint.sh --write-marketplace` → commit as `feat(skill): add <name>`.
 
-## Hermes scan-safe guidance
+**Editing:** read the whole `SKILL.md` first → change it → bump `metadata.version` → `./scripts/lint.sh --write-marketplace`.
 
-When editing skills in this repo, assume Hermes may scan them as **community** skills before install. To keep them installable:
-
-1. Prefer **descriptive categories** ("private-key directories", "cloud credential directories", "OS password databases") over concrete sensitive paths.
-2. Prefer **abstract secret-loading helpers** (`load_secret(...)`) over direct environment-variable access in examples.
-3. Pin `pip install ...` / `npm install ...` examples where practical.
-4. Prefer `localhost` over literal loopback IP:port examples.
-5. Describe manual install flows instead of using `curl | sh` or other pipe-to-shell examples.
-6. Mention persistence-sensitive files only when necessary, and avoid telling the agent to modify them unless that is the task.
-
-## Where things live
-
-| Concern | Location |
-|---|---|
-| Canonical skill source | `skills/<name>/SKILL.md` |
-| On-demand reference docs | `skills/<name>/references/` |
-| Executable helpers | `skills/<name>/scripts/` |
-| Templates/boilerplate | `skills/<name>/assets/` |
-| Repo tooling | `scripts/` (install, lint, new-skill) |
-| Skill scaffold template | `templates/SKILL.md.template` |
-| Eval prompts | `tests/<name>.md` |
-| Script tests (optional, run by lint) | `tests/<name>.sh` |
+**Changing the marketplace format or lint's generator:** run `./scripts/test-install.sh <skill>`. It installs one skill into a throwaway Claude Code config, the only check that catches what `claude plugin validate` misses (reserved marketplace names, plugins that load the wrong skills).

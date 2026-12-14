@@ -17,3 +17,5 @@ jobs:
           python-version: "3.12"
       - name: Run lint
         run: ./scripts/lint.sh
+      - name: Test lint
+        run: sh tests/lint.sh
