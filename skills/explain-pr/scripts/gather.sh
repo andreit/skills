@@ -21,7 +21,8 @@
 # Text the PR author controls (description, comments, check names) is
 # indented by two spaces. Commit lines start with a SHA, file rows with a
 # number, and diff lines with a diff marker, so none can fake a header.
-# `files` rows are `<added>\t<removed>\t<path>`.
+# `files` rows are `<added>\t<removed>\t<role>\t<path>`, where role is a
+# path-based guess: core, supporting, database, tests, docs, or generated.
 # Read-only: runs only gh/git read commands and never prints tokens.
 
 set -eu
@@ -47,6 +48,26 @@ has() { command -v "$1" >/dev/null 2>&1; }
 # Author-controlled text is indented so it can never look like a
 # `=== section ===` header or a `status=` line.
 indent() { sed 's/^/  /'; }
+# Guess a file's role from its path. Most specific first.
+role() {
+  case "$1" in
+    *package-lock.json|*yarn.lock|*pnpm-lock.yaml|*.lock|*.lockb|*go.sum|*.min.js|*.min.css|*.map|*.snap|*.pb.go|*_pb2.py|*.g.dart|*.generated.*|dist/*|*/dist/*|build/*|vendor/*|*/vendor/*|*generated/*) echo generated ;;
+    test/*|*/test/*|tests/*|*/tests/*|*__tests__/*|spec/*|*/spec/*|e2e/*|*/e2e/*|*fixtures/*|*testdata/*|*.test.*|*.spec.*|*_test.*|test_*.py|*/test_*.py) echo tests ;;
+    *migrations/*|*migrate/*|*alembic/*|*.sql|*.prisma|*schema.rb|*schema.graphql) echo database ;;
+    *requirements*.txt|*CMakeLists.txt) echo supporting ;;
+    *.md|*.mdx|*.rst|*.adoc|*.txt|docs/*|*/docs/*|LICENSE*|CHANGELOG*|CODEOWNERS|*/CODEOWNERS) echo docs ;;
+    *.json|*.yml|*.yaml|*.toml|*.ini|*.cfg|*.xml|*.d.ts|*Dockerfile|*Makefile|.github/*|*/.github/*|*.config.*|config/*|*/config/*|types/*|*/types/*|utils/*|*/utils/*|helpers/*|*/helpers/*|*constants.*) echo supporting ;;
+    *) echo core ;;
+  esac
+}
+# Add the role column to `<added>\t<removed>\t<path>` rows; pass status= lines.
+add_roles() {
+  tab=$(printf '\t')
+  while IFS="$tab" read -r added removed path; do
+    case "$added" in status=*) echo "$added"; continue ;; esac
+    printf '%s\t%s\t%s\t%s\n' "$added" "$removed" "$(role "$path")" "$path"
+  done
+}
 # Run a gh/git command. On failure print `status=gh_error` instead of
 # aborting, so one bad call never hides the remaining sections.
 try() { if out=$("$@" 2>/dev/null); then printf '%s\n' "$out"; else echo "status=gh_error"; fi; }
@@ -85,7 +106,7 @@ base: {{.baseRefName}} <- head: {{.headRefName}}
   # gh pr checks exits non-zero for failing/pending/no checks; keep going.
   { gh pr checks ${ref:+"$ref"} 2>&1 || true; } | indent
   section files
-  try gh pr view ${ref:+"$ref"} --json files --jq '.files[] | "\(.additions)\t\(.deletions)\t\(.path)"'
+  try gh pr view ${ref:+"$ref"} --json files --jq '.files[] | "\(.additions)\t\(.deletions)\t\(.path)"' | add_roles
   section diff
   if [ "$NO_DIFF" -eq 1 ]; then echo "status=omitted"; else try gh pr diff ${ref:+"$ref"}; fi
 }
@@ -107,7 +128,8 @@ local_mode() {
   section checks
   echo "status=$NO_PR"
   section files
-  git diff --numstat "$base...HEAD"
+  # Renames as delete + add, and raw paths, so each row is one real path.
+  try git -c core.quotePath=false diff --no-renames --numstat "$base...HEAD" | add_roles
   section diff
   if [ "$NO_DIFF" -eq 1 ]; then echo "status=omitted"; else git diff "$base...HEAD"; fi
 }

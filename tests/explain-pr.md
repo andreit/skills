@@ -8,6 +8,7 @@ Prompts the router should use to decide whether to load this skill.
 - "Walk me through this PR: https://github.com/acme/api/pull/77"
 - "What does this branch change? I don't know this part of the codebase."
 - "Help me understand #91, it's in Rust and I don't write Rust."
+- "Take me through PR 12 one step at a time, show me the code as we go."
 - "Can you break down what this pull request is doing and what I should check?"
 
 ## Should NOT trigger

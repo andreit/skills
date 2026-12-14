@@ -6,6 +6,20 @@ Use these sections in this order. Omit a section only where noted.
 
 Two or three sentences: the problem, the change, the outcome. No jargon.
 
+## Before / after
+
+The core behaviour change at a glance: 4–10 lines of simplified pseudo-code in a `diff` block, not a literal hunk. Mark removed lines `-` and added lines `+`, and keep a few unchanged lines for context. Put a short note (10 words at most) and the walkthrough step that builds it on each changed line:
+
+```diff
+  delay = retry.delay(count)
+- return min(limit, delay)                   # every client waits the same
++ if jitter: delay = random() * delay        # spreads retries out (step 1)
+  return min(limit, delay)                   # cap now applies after jitter
++ defaults.jitter = undefined                # off unless you opt in (step 2)
+```
+
+Omit it when the PR changes no behaviour (docs only, dependency bumps, formatting). A line no step builds gets a note but no step number.
+
 ## Background you need
 
 Only the concepts this PR relies on, one or two sentences each. Cover this codebase's ideas and any framework or language idioms the reader may not know. Skip general programming. Add an everyday analogy only when it makes the idea land faster. Skip anything the walkthrough doesn't use.
