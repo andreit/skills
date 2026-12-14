@@ -5,7 +5,7 @@
 ```sh
 ./scripts/new-skill.sh my-skill-name
 $EDITOR skills/my-skill-name/SKILL.md
-./scripts/lint.sh
+./scripts/lint.sh --write-marketplace
 ```
 
 ## Writing a good `SKILL.md`
@@ -18,8 +18,8 @@ name: my-skill-name           # must match the directory name; ^[a-z0-9]+(-[a-z0
 description: Use when ...     # 1–1024 chars; start with a trigger phrase
 license: MIT                  # optional
 compatibility: opencode       # optional, free-form string
-metadata:                     # optional string-to-string map
-  audience: maintainers
+metadata:                     # string-to-string map
+  category: engineering       # required: engineering | web-stack | design | documents | product | productivity
 ---
 ```
 
@@ -66,6 +66,8 @@ A skill with scripts can also ship `tests/<skill-name>.sh`: offline checks that 
 - All referenced files in `scripts/`, `references/`, `assets/` exist.
 - Scripts have a shebang, are executable, and parse (`sh -n`, Python `compile`, `shellcheck -S warning` when installed).
 - `tests/<skill-name>.md` exists.
+- `metadata.category` is one of the marketplace categories.
+- `.claude-plugin/marketplace.json` matches `skills/`: one plugin per skill, described by its frontmatter `description` and grouped by `metadata.category`. Lint fails when it is stale; `./scripts/lint.sh --write-marketplace` regenerates it. Never edit it by hand.
 - `tests/<skill-name>.sh`, if present, exits 0. Use it for offline fixture checks of a skill's scripts.
 
 CI runs lint on every PR. Lint must be green before merge.

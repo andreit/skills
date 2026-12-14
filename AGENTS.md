@@ -27,7 +27,7 @@ A library of [Agent Skills](https://agentskills.io)-format skills (`SKILL.md`), 
 2. Edit `skills/<skill-name>/SKILL.md`. Keep frontmatter tight; write the body as numbered steps.
 3. Add helpers under `scripts/`, docs under `references/`, templates under `assets/` as needed.
 4. Add `tests/<skill-name>.md`.
-5. Run `./scripts/lint.sh`. Fix everything it reports.
+5. Run `./scripts/lint.sh --write-marketplace`. Fix everything it reports.
 6. Commit with a message like `feat(skill): add <skill-name>`.
 
 ## Workflow when editing an existing skill
@@ -35,7 +35,7 @@ A library of [Agent Skills](https://agentskills.io)-format skills (`SKILL.md`), 
 1. Read the full `SKILL.md` first — do not skim.
 2. Preserve frontmatter unless explicitly changing it.
 3. If a change grows `SKILL.md` past ~150 lines, move detail into `references/` and link to it from the body.
-4. Re-run `./scripts/lint.sh`.
+4. Re-run `./scripts/lint.sh` (with `--write-marketplace` if the name or description changed).
 
 ## Anti-patterns to avoid
 

@@ -2,6 +2,8 @@
 name: mermaid
 description: Use when authoring, validating, fixing, rendering, or embedding [Mermaid](https://mermaid.js.org) diagrams in Markdown, HTML, docs sites, or wikis — tasks like "draw a flowchart / sequence / class / ER / state / gantt / pie / mindmap / journey / gitGraph / architecture / quadrant / timeline diagram", "fix this broken Mermaid syntax", "why does this diagram render on GitHub but not Notion", "render Mermaid to SVG/PNG/PDF", "add a Mermaid diagram to a README / Docusaurus / MkDocs / VitePress / Confluence / Obsidian / Notion page", "theme this diagram to match our brand", "wire up mmdc / mermaid-cli / kroki / mermaid.ink / an MCP server", or "escape special characters in a Mermaid label". Covers every stable + beta diagram type in Mermaid 11, renderer-compat pitfalls, the mmdc CLI, Kroki and mermaid.ink rendering, and the MCP-server ecosystem. Do not use for other diagram languages (PlantUML, D2, Structurizr, GraphViz DOT, draw.io, Excalidraw, tldraw) or for generic Markdown authoring unrelated to diagrams.
 license: MIT
+metadata:
+  category: documents
 ---
 
 # Mermaid

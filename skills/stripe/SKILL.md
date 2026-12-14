@@ -2,6 +2,8 @@
 name: stripe
 description: Use when designing, building, debugging, or operating any integration with the Stripe payments platform — including tasks like "accept a one-time payment with Checkout", "build a subscription with Billing", "wire up a Stripe webhook with signature verification", "design a marketplace on Connect with Accounts v2", "save a card with Setup Intents", "switch from `payment_method_types` to dynamic methods", "migrate off the Charges API or Card Element", "use the Stripe CLI to forward webhooks locally", "create a restricted API key", "test with `pm_card_visa`", "implement Stripe Tax", "use Stripe Issuing / Treasury / Identity / Terminal", or "upgrade the Stripe API version / SDK". Covers the Stripe CLI, MCP server, server-side SDKs (Node, Python, Go, Ruby, Java, PHP, .NET), Stripe.js / Elements, mobile SDKs, and the agent toolkit. Do not use for non-Stripe processors (Adyen, Braintree, Square, PayPal), generic PCI-DSS questions with no Stripe angle, or fintech topics unrelated to the Stripe stack.
 license: MIT
+metadata:
+  category: web-stack
 ---
 
 # Stripe

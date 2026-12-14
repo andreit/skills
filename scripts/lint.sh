@@ -15,9 +15,13 @@ Checks:
     parse: `sh -n`/`bash -n` for shell, compile() for Python, plus
     `shellcheck -S warning` on shell scripts when shellcheck is installed.
   - tests/<name>.sh, if present, parses, runs (via sh, 120s limit), and exits 0.
+  - metadata.category is one of CATEGORIES.
+  - .claude-plugin/marketplace.json lists exactly one plugin per skill, built
+    from the frontmatter. `--write-marketplace` regenerates it.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
@@ -35,6 +39,9 @@ SKILLS = ROOT / "skills"
 TESTS = ROOT / "tests"
 SHELLCHECK = shutil.which("shellcheck")
 TEST_TIMEOUT = 120  # seconds per tests/<name>.sh
+MARKETPLACE = ROOT / ".claude-plugin" / "marketplace.json"
+# Marketplace categories, set per skill as `metadata.category`; /plugin groups by them.
+CATEGORIES = {"engineering", "web-stack", "design", "documents", "product", "productivity"}
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -92,11 +99,21 @@ def parse_frontmatter(text: str, where: str) -> dict[str, object] | None:
             current_map = {}
             data[key] = current_map
         else:
-            data[key] = val.strip().strip('"').strip("'")
+            data[key] = unquote(val.strip())
             current_key = None
             current_map = None
 
     return data
+
+
+def unquote(v: str) -> str:
+    """Strip quotes; decode backslash escapes in a double-quoted scalar (\\" -> ")."""
+    if len(v) >= 2 and v[0] == v[-1] == '"':
+        try:
+            return json.loads(v)  # YAML double-quoted escapes are a superset of JSON's
+        except ValueError:
+            pass
+    return v.strip('"').strip("'")
 
 
 def is_fully_quoted(val: str) -> bool:
@@ -170,19 +187,19 @@ def check_yaml_hash_trap(text: str, where: str) -> None:
         )
 
 
-def lint_skill(skill_dir: Path) -> None:
+def lint_skill(skill_dir: Path) -> dict[str, object]:
     name = skill_dir.name
     skill_md = skill_dir / "SKILL.md"
     where = str(skill_md.relative_to(ROOT))
 
     if not skill_md.is_file():
         err(f"{where}: missing SKILL.md")
-        return
+        return {}
 
     text = skill_md.read_text(encoding="utf-8")
     fm = parse_frontmatter(text, where)
     if fm is None:
-        return
+        return {}
 
     # Warn on ' #' in bare frontmatter values (strict YAML truncation trap).
     check_yaml_hash_trap(text, where)
@@ -223,6 +240,9 @@ def lint_skill(skill_dir: Path) -> None:
         for k, v in md.items():
             if not isinstance(v, str):
                 err(f"{where}: metadata.{k} must be a string")
+    category = md.get("category") if isinstance(md, dict) else None
+    if category not in CATEGORIES:
+        err(f"{where}: metadata.category is {category!r}; use one of {sorted(CATEGORIES)}")
 
     # body length
     end = text.find("\n---", 4)
@@ -258,9 +278,35 @@ def lint_skill(skill_dir: Path) -> None:
                                text=True, timeout=TEST_TIMEOUT)
         except subprocess.TimeoutExpired:
             err(f"{rel}: timed out after {TEST_TIMEOUT}s")
-            return
+            return fm
         if r.returncode != 0:
             err(f"{rel}: failed (exit {r.returncode})\n{(r.stdout + r.stderr).strip()}")
+    return fm
+
+
+def build_marketplace(skills: dict[str, dict[str, object]]) -> str:
+    """The marketplace manifest: one plugin per skill, so users install only what they pick.
+
+    Claude Code and Copilot CLI read .claude-plugin/marketplace.json. A plugin whose
+    source is a skill directory loads that directory's SKILL.md as its one skill.
+    """
+    manifest = {
+        "name": "andreit-skills",
+        "owner": {"name": "andreit"},
+        "description": "Agent Skills (SKILL.md) for developer platforms, docs, and product work. "
+                       "Each skill is its own plugin: install only the ones you want.",
+        "plugins": [
+            {
+                "name": name,
+                "source": f"./skills/{name}",
+                "description": fm.get("description", ""),
+                "category": fm.get("metadata", {}).get("category", ""),
+                **({"license": fm["license"]} if "license" in fm else {}),
+            }
+            for name, fm in skills.items()
+        ],
+    }
+    return json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
 
 
 def check_parses(p: Path, rel: Path) -> None:
@@ -297,8 +343,15 @@ def main() -> int:
         print("lint: no skills found in skills/ (nothing to validate)")
         return 0
 
-    for d in skill_dirs:
-        lint_skill(d)
+    skills = {d.name: lint_skill(d) for d in skill_dirs}
+    want = build_marketplace(skills)
+    if "--write-marketplace" in sys.argv[1:] and not errors:
+        MARKETPLACE.parent.mkdir(exist_ok=True)
+        MARKETPLACE.write_text(want, encoding="utf-8")
+        print(f"wrote {MARKETPLACE.relative_to(ROOT)}")
+    elif not MARKETPLACE.is_file() or MARKETPLACE.read_text(encoding="utf-8") != want:
+        err(f"{MARKETPLACE.relative_to(ROOT)}: out of date with skills/ "
+            f"(run ./scripts/lint.sh --write-marketplace)")
 
     for w in warnings:
         print(f"warning: {w}")

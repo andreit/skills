@@ -2,6 +2,8 @@
 name: figma
 description: "Use when working with Figma files or the Figma MCP server — including tasks like \"implement this Figma design\", \"build this screen from a figma.com link\", \"export these icons from Figma as SVG\", \"pull design tokens/variables from Figma into our Tailwind config\", \"add a component with variants to our Figma library\", \"create a FigJam diagram of this flow\", \"map our components with Code Connect\", \"reply to the comments on this Figma file\", \"set up the Figma MCP server\", or \"I'm out of Figma MCP calls\". Routes to Figma's official skills (figma-design-to-code, figma-use, …) when installed, otherwise uses condensed references; uses the Figma REST API for comments and dev resources, and for reads and variables when MCP is missing or out of quota. Do not use for Sketch, Penpot, Adobe XD, Framer, Canva, authoring Figma plugins or widgets, conceptual Figma questions with no file, generic CSS/UI work with no Figma source, Mermaid diagrams with no FigJam target, or Adobe Portfolio sites."
 license: MIT
+metadata:
+  category: design
 ---
 
 # Figma

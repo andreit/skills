@@ -2,6 +2,8 @@
 name: supabase
 description: Use when designing, building, debugging, scaling, or operating apps on the Supabase stack (Postgres, Auth, Storage, Realtime, Edge Functions, Vector/pgvector, Cron, Queues, Branching) — including tasks like "design a multi-tenant schema with RLS", "write a row-level security policy", "set up Supabase Auth with social providers", "wire up Realtime subscriptions", "deploy an Edge Function", "add pgvector embeddings", "generate TypeScript types from the schema", "run a migration on a branch", "diagnose slow queries via advisors", "inspect Auth or Edge Function logs", "implement Stripe webhooks via Edge Functions", or "set up Supabase local dev with the CLI". Covers application-level use of supabase-js / server SDKs and platform operations (projects, branches, migrations, logs, advisors). Do not use for non-Supabase Postgres hosting (Neon, RDS, self-hosted Postgres without the Supabase stack), Firebase, or generic SQL questions with no Supabase context.
 license: MIT
+metadata:
+  category: web-stack
 ---
 
 # Supabase

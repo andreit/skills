@@ -2,6 +2,8 @@
 name: user-identity
 description: Use when a task depends on knowing who the current user actually is — e.g. "list my open PRs", "what git email am I committing as", "which github account is authenticated on this machine", "publish under my npm name" — and the identity has not yet been established from surrounding context. Resolves via local, read-only sources (OS user, git config) and, on demand, the authenticated `gh` CLI. Caches the resolved identity for the session and hands off to the matching domain skill (github, google-workspace, stripe, supabase, etc.) for any actual writes. Do not use for generic first-person phrasing that does not hinge on identity ("I think this is a bug", "my code isn't compiling", "help me refactor this"), for authentication or login flows (those belong to the domain skill), for building persistent user profiles or preference dossiers, or for probing other users' identities.
 license: MIT
+metadata:
+  category: engineering
 ---
 
 # User Identity
@@ -47,7 +49,7 @@ You resolve the concrete, real-world identifiers behind first-person references 
    - `<source>.status=not_installed` → the source's tool isn't on this machine. State that and either fall back to another source or ask the user.
    - `<source>.status=not_authenticated` → tool is installed but the user isn't logged in. Do not run any auth flow yourself — hand that step to the domain skill or to the user.
    - Two sources disagree (e.g. git email vs. GitHub login imply different accounts) → surface both and ask.
-5. **Report the concrete identifiers back to the user before proceeding.** Example: *"You're `andreit` on `github.com`, committing as `Andrei Todorov <568461+andreit@users.noreply.github.com>`. Proceed?"* This catches wrong-account errors before any write.
+5. **Report the concrete identifiers back to the user before proceeding.** Example: *"You're `octocat` on `github.com`, committing as `The Octocat <583231+octocat@users.noreply.github.com>`. Proceed?"* This catches wrong-account errors before any write.
 6. **Hand off.** See `references/handoff.md` for the mapping from task shape to domain skill. Pass the resolved identifiers along; do not force the downstream skill to re-resolve.
 
 ## Common task playbooks

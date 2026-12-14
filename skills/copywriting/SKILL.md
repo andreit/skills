@@ -2,6 +2,8 @@
 name: copywriting
 description: Use when writing external-facing marketing copy — tasks like "draft a landing page hero", "write 5 Google search ads", "rewrite this CTA", "draft a cold email for CTOs", "name this feature", "write a tagline", "draft the pricing page", "write an app store listing", "draft a press release", "write a case study", or "draft email subject lines". Covers landing pages, ads (Google / Meta / LinkedIn / X / TikTok), email (cold / lifecycle / subjects), taglines, naming, microcopy, ASO, press releases, case studies, sales pages, outbound sequences. Strong direct-response lineage (Schwartz awareness stages, Ogilvy / Halbert / Caples, 4U test) with modern brand-voice craft. Do not use for positioning / ICP / value-prop (use `product-strategy`), concept or ad testing (use `market-research`), de-AI-ifying a draft (use `humanizer`), internal comms (use `internal-comms`), PRDs or specs (use `product-backlog`), or Anthropic brand visual artifacts (use `brand-guidelines`).
 license: MIT
+metadata:
+  category: product
 ---
 
 # Copywriting

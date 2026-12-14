@@ -18,7 +18,7 @@ control to the appropriate domain skill.
 
 ## Handoff protocol
 
-1. **State what was resolved.** Report the concrete identifiers, not the pronoun. "You're `andreit` on `github.com`, committing as `Andrei Todorov <568461+andreit@users.noreply.github.com>`." This lets the user catch a wrong-account mistake early.
+1. **State what was resolved.** Report the concrete identifiers, not the pronoun. "You're `octocat` on `github.com`, committing as `The Octocat <583231+octocat@users.noreply.github.com>`." This lets the user catch a wrong-account mistake early.
 2. **Confirm the target domain skill.** If the task is `github`-shaped, say so and let the harness route.
 3. **Do not re-check inside the domain skill.** The `github` skill has its own `detect.sh` for repo-local state (current remote, current branch, associated PR); that's complementary to the account-level identity this skill provides. They shouldn't fight each other.
 4. **On identity mismatch, stop and ask.** If `git config user.email` says one account and `gh api user` says another, do *not* pick one silently. Surface both and ask the user which one applies to this task.

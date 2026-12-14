@@ -2,6 +2,8 @@
 name: github
 description: Use when working with GitHub as a platform — repositories, issues, pull requests, Actions workflows and runs, releases, discussions, projects, notifications, or GitHub-specific security (Dependabot, code scanning, secret scanning, security advisories) — including tasks like "open a PR from this branch", "review PR 123", "merge with squash and delete branch", "trigger the CI workflow on main", "watch this run and download the failed job logs", "cut release v1.4.0 with generated notes", "triage this Dependabot alert", "delegate this issue to Copilot", "list open PRs waiting for my review", "set a repo secret for Actions", "configure branch protection", or "wire up the GitHub MCP server". Prefers the official GitHub MCP server, falling back to the `gh` CLI. Do not use for non-GitHub forges (GitLab, Bitbucket, Codeberg, Gitea, Forgejo, sr.ht), local-only git primitives (rebase, cherry-pick, stash) with no GitHub angle, generic Git tutorials, or explaining a PR before approving it (use `explain-pr`).
 license: MIT
+metadata:
+  category: engineering
 ---
 
 # GitHub
