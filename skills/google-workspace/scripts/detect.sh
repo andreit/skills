@@ -1,4 +1,5 @@
 #!/usr/bin/env sh
+# shellcheck disable=SC2088 # `~` appears only in printed labels, never as a path
 # detect.sh — summarize Workspace MCP / Google Workspace presence for the agent.
 #
 # Prints (each line independent):

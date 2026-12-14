@@ -113,6 +113,7 @@ if [ "$TOTAL_DASHES" -gt 0 ]; then
 fi
 
 # Curly quotes
+# shellcheck disable=SC1112 # the curly quotes are the search pattern
 CURLY_COUNT=$(grep -cE '“|”|‘|’' "$FILE" || true)
 if [ "$CURLY_COUNT" -gt 0 ]; then
   warn "$CURLY_COUNT curly quote(s) found — use straight quotes (humanizer §19)"
