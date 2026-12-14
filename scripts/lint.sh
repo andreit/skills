@@ -284,7 +284,7 @@ def check_parses(p: Path, rel: Path) -> None:
     elif SHELLCHECK:
         r = subprocess.run([SHELLCHECK, "-S", "warning", str(p)], capture_output=True, text=True)
         if r.returncode != 0:
-            err(f"{rel}: shellcheck errors:\n{r.stdout.strip()}")
+            err(f"{rel}: shellcheck findings:\n{r.stdout.strip()}")
 
 
 def main() -> int:
