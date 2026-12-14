@@ -11,12 +11,17 @@ Checks:
     truncate at the '#' (comment), so this is a silent-truncation trap.
   - SKILL.md body <= MAX_LINES.
   - tests/<name>.md exists.
-  - Scripts under skills/<name>/scripts/ have a shebang and are executable.
+  - Scripts under skills/<name>/scripts/ have a shebang, are executable, and
+    parse: `sh -n`/`bash -n` for shell, compile() for Python, plus
+    `shellcheck -S error` on shell scripts when shellcheck is installed.
+  - tests/<name>.sh, if present, runs and exits 0.
 """
 from __future__ import annotations
 
 import os
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -239,6 +244,34 @@ def lint_skill(skill_dir: Path) -> None:
                     err(f"{rel}: missing shebang (first two bytes must be '#!')")
                 if not os.access(p, os.X_OK):
                     err(f"{rel}: not executable (run `chmod +x`)")
+                check_parses(p, rel)
+
+    # optional script tests
+    test_script = TESTS / f"{name}.sh"
+    if test_script.is_file():
+        r = subprocess.run([str(test_script)], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode != 0:
+            err(f"tests/{name}.sh: failed (exit {r.returncode})\n{(r.stdout + r.stderr).strip()}")
+
+
+def check_parses(p: Path, rel: Path) -> None:
+    shebang = p.read_text(errors="replace").split("\n", 1)[0]
+    if "python" in shebang:
+        try:
+            compile(p.read_text(), str(rel), "exec")
+        except SyntaxError as e:
+            err(f"{rel}: Python syntax error: {e}")
+        return
+    shell = "bash" if "bash" in shebang else "sh" if shebang.endswith("sh") else None
+    if not shell:
+        return
+    r = subprocess.run([shell, "-n", str(p)], capture_output=True, text=True)
+    if r.returncode != 0:
+        err(f"{rel}: shell syntax error: {r.stderr.strip()}")
+    elif shutil.which("shellcheck"):
+        r = subprocess.run(["shellcheck", "-S", "error", str(p)], capture_output=True, text=True)
+        if r.returncode != 0:
+            err(f"{rel}: shellcheck errors:\n{r.stdout.strip()}")
 
 
 def main() -> int:

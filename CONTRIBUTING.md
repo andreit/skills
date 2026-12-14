@@ -62,7 +62,8 @@ Manual eval for now: install the repo into your harness and run the prompts.
 - `description` length in bounds.
 - `SKILL.md` line count under cap.
 - All referenced files in `scripts/`, `references/`, `assets/` exist.
-- Scripts have a shebang and are executable.
+- Scripts have a shebang, are executable, and parse (`sh -n`, Python `compile`, `shellcheck -S error` when installed).
 - `tests/<skill-name>.md` exists.
+- `tests/<skill-name>.sh`, if present, exits 0. Use it for offline fixture checks of a skill's scripts.
 
 CI runs lint on every PR. Lint must be green before merge.

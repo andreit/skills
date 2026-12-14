@@ -70,3 +70,4 @@ When editing skills in this repo, assume Hermes may scan them as **community** s
 | Repo tooling | `scripts/` (install, lint, new-skill) |
 | Skill scaffold template | `templates/SKILL.md.template` |
 | Eval prompts | `tests/<name>.md` |
+| Script tests (optional, run by lint) | `tests/<name>.sh` |
