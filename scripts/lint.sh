@@ -293,7 +293,8 @@ def main() -> int:
         print(f"error: {e}", file=sys.stderr)
 
     print()
-    print(f"lint: {len(skill_dirs)} skill(s), {len(errors)} error(s), {len(warnings)} warning(s)")
+    sc = "shellcheck on" if shutil.which("shellcheck") else "shellcheck not installed, skipped"
+    print(f"lint: {len(skill_dirs)} skill(s), {len(errors)} error(s), {len(warnings)} warning(s); {sc}")
     return 1 if errors else 0
 
 
