@@ -2,6 +2,9 @@
 name: explain-pr
 description: "Use when someone wants to understand a pull request before approving it, especially in code, languages, or frameworks they don't know well — tasks like \"explain PR 482\", \"walk me through this PR: https://github.com/acme/api/pull/77\", \"what does this branch change?\", \"help me understand #91 before I approve it\", or \"I don't know this part of the codebase, what is this PR doing?\". Gathers the PR description, comments, commits, CI checks, per-file line counts, and diff (via the gh CLI, or git for a local branch), then explains what changed, why, and what to watch, in dependency order with file:line references, ending with factual questions to ask the author before approving. On request, paces the walkthrough one step per turn with the real diff. Explains; does not judge. Do not use for reviewing or critiquing code for bugs or style (use a code-review tool), approving, merging, or commenting on a PR (use the github skill), writing a PR description, or explaining code that isn't part of a PR."
 license: MIT
+metadata:
+  category: engineering
+  version: 1.0.0
 ---
 
 # Explain a PR

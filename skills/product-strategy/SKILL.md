@@ -2,6 +2,9 @@
 name: product-strategy
 description: Use when doing the upstream half of product work — discovery, strategy, OKRs, positioning, GTM, lifecycle decisions — tasks like "should we even build this", "draft a product vision / strategy memo", "write OKRs for next quarter", "draft an opportunity assessment", "run JTBD framing", "build an opportunity solution tree", "plan customer interviews", "synthesize these interviews", "write a positioning statement", "frame pricing tiers", "draft a GTM brief", "should we sunset feature X", "build a North Star + KPI tree", "build-vs-buy memo", or "compare us to competitor Y". Covers Cagan's four risks, Torres's continuous discovery + OSTs, JTBD, OKRs, North Star, KPI trees, Lean Canvas, Value Proposition Canvas, Moore / Dunford positioning, competitive teardowns. Hands off to the `product-backlog` skill once strategy lands. Do not use for backlog work (stories, AC, refinement → product-backlog), project management, people management, or engineering / DevOps tasks.
 license: MIT
+metadata:
+  category: product
+  version: 1.0.0
 ---
 
 # Product Manager

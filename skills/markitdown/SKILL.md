@@ -2,6 +2,9 @@
 name: markitdown
 description: Use when converting proprietary document formats or web resources into Markdown for LLM ingestion, RAG indexing, or token-efficient context — tasks like "convert this PDF to markdown", "extract text from a DOCX/PPTX/XLSX", "ingest a YouTube transcript", "scrape this Wikipedia page", "OCR a scanned PDF with Azure Document Intelligence", "caption images with an LLM", "process an EPUB / Outlook .msg / Jupyter notebook / ZIP archive", "install the markitdown CLI", "wire up the markitdown-mcp server", or "build a batch ingestion pipeline". Covers Microsoft's MarkItDown utility, its CLI, the `markitdown-mcp` MCP server, the Python API, optional extras (PDF, DOCX, PPTX, XLSX, audio, YouTube, Azure Document Intelligence, Azure Content Understanding), and plugins. Do not use for non-MarkItDown converters (Pandoc, Marker, Docling, Unstructured, LlamaParse), high-fidelity PDF rendering, or generic Markdown authoring/linting.
 license: MIT
+metadata:
+  category: documents
+  version: 1.0.0
 ---
 
 # MarkItDown

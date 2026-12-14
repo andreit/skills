@@ -2,6 +2,9 @@
 name: pandoc
 description: Use when converting documents between markup or word-processing formats with [Pandoc](https://pandoc.org) — tasks like "convert Markdown to PDF / DOCX / EPUB / HTML / LaTeX / reveal.js / beamer / PPTX", "extract a DOCX to Markdown", "render a paper with `--citeproc` and a `.bib` file", "build an EPUB from many Markdown chapters", "set margins / fonts / TOC in a Pandoc PDF", "use `--reference-doc` for house DOCX style", "switch the PDF engine to xelatex / lualatex / tectonic / weasyprint / typst", "write a Lua filter on the Pandoc AST", "run pandoc in a sandbox on untrusted input", "set up a `-d build.yaml` defaults file", or "stand up `pandoc-server`". Covers the CLI, defaults files, templates, citations (citeproc / natbib / biblatex), Lua and JSON filters, PDF engines, and EPUB/DOCX/PPTX/slide pipelines. Do not use for non-Pandoc tools (MarkItDown, Marker, Docling, Unstructured, LibreOffice headless), generic Markdown authoring/linting, or for converting *from* PDF (Pandoc cannot read PDF).
 license: MIT
+metadata:
+  category: documents
+  version: 1.0.0
 ---
 
 # Pandoc

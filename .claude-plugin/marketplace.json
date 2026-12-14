@@ -1,0 +1,145 @@
+{
+  "name": "andreit-skills",
+  "owner": {
+    "name": "andreit"
+  },
+  "description": "Agent Skills (SKILL.md) for developer platforms, docs, and product work. Each skill is its own plugin: install only the ones you want.",
+  "plugins": [
+    {
+      "name": "adobe-portfolio",
+      "source": "./skills/adobe-portfolio",
+      "description": "Use when building, editing, or managing a website on Adobe Portfolio (portfolio.adobe.com / myportfolio.com) — including tasks like \"build me an Adobe Portfolio site\", \"add a project page\", \"add a photo grid / text / video / audio module\", \"reorder content on this page\", \"switch to the Marta theme\", \"style the navigation\", \"add a masthead and logo\", \"set up a welcome (single-page) landing\", \"connect a custom domain\", \"add Google Analytics or SEO meta tags\", \"import from Behance or Lightroom\", \"preview my Portfolio site\", or \"publish / unpublish / delete my Portfolio site\". Adobe Portfolio has no public API, CLI, or MCP server, so this skill produces detailed, step-by-step instructions the user follows in the Adobe Portfolio editor rather than performing actions directly. Do not use for other site builders (Squarespace, Wix, Webflow, WordPress, Framer, Carrd), Behance-only tasks with no Portfolio site involved, or hand-coding a static HTML/CSS site with no Adobe Portfolio angle.",
+      "category": "design",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "copywriting",
+      "source": "./skills/copywriting",
+      "description": "Use when writing external-facing marketing copy — tasks like \"draft a landing page hero\", \"write 5 Google search ads\", \"rewrite this CTA\", \"draft a cold email for CTOs\", \"name this feature\", \"write a tagline\", \"draft the pricing page\", \"write an app store listing\", \"draft a press release\", \"write a case study\", or \"draft email subject lines\". Covers landing pages, ads (Google / Meta / LinkedIn / X / TikTok), email (cold / lifecycle / subjects), taglines, naming, microcopy, ASO, press releases, case studies, sales pages, outbound sequences. Strong direct-response lineage (Schwartz awareness stages, Ogilvy / Halbert / Caples, 4U test) with modern brand-voice craft. Do not use for positioning / ICP / value-prop (use `product-strategy`), concept or ad testing (use `market-research`), de-AI-ifying a draft (use `humanizer`), internal comms (use `internal-comms`), PRDs or specs (use `product-backlog`), or Anthropic brand visual artifacts (use `brand-guidelines`).",
+      "category": "product",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "explain-pr",
+      "source": "./skills/explain-pr",
+      "description": "Use when someone wants to understand a pull request before approving it, especially in code, languages, or frameworks they don't know well — tasks like \"explain PR 482\", \"walk me through this PR: https://github.com/acme/api/pull/77\", \"what does this branch change?\", \"help me understand #91 before I approve it\", or \"I don't know this part of the codebase, what is this PR doing?\". Gathers the PR description, comments, commits, CI checks, per-file line counts, and diff (via the gh CLI, or git for a local branch), then explains what changed, why, and what to watch, in dependency order with file:line references, ending with factual questions to ask the author before approving. On request, paces the walkthrough one step per turn with the real diff. Explains; does not judge. Do not use for reviewing or critiquing code for bugs or style (use a code-review tool), approving, merging, or commenting on a PR (use the github skill), writing a PR description, or explaining code that isn't part of a PR.",
+      "category": "engineering",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "figma",
+      "source": "./skills/figma",
+      "description": "Use when working with Figma files or the Figma MCP server — including tasks like \"implement this Figma design\", \"build this screen from a figma.com link\", \"export these icons from Figma as SVG\", \"pull design tokens/variables from Figma into our Tailwind config\", \"add a component with variants to our Figma library\", \"create a FigJam diagram of this flow\", \"map our components with Code Connect\", \"reply to the comments on this Figma file\", \"set up the Figma MCP server\", or \"I'm out of Figma MCP calls\". Routes to Figma's official skills (figma-design-to-code, figma-use, …) when installed, otherwise uses condensed references; uses the Figma REST API for comments and dev resources, and for reads and variables when MCP is missing or out of quota. Do not use for Sketch, Penpot, Adobe XD, Framer, Canva, authoring Figma plugins or widgets, conceptual Figma questions with no file, generic CSS/UI work with no Figma source, Mermaid diagrams with no FigJam target, or Adobe Portfolio sites.",
+      "category": "design",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "github",
+      "source": "./skills/github",
+      "description": "Use when working with GitHub as a platform — repositories, issues, pull requests, Actions workflows and runs, releases, discussions, projects, notifications, or GitHub-specific security (Dependabot, code scanning, secret scanning, security advisories) — including tasks like \"open a PR from this branch\", \"review PR 123\", \"merge with squash and delete branch\", \"trigger the CI workflow on main\", \"watch this run and download the failed job logs\", \"cut release v1.4.0 with generated notes\", \"triage this Dependabot alert\", \"delegate this issue to Copilot\", \"list open PRs waiting for my review\", \"set a repo secret for Actions\", \"configure branch protection\", or \"wire up the GitHub MCP server\". Prefers the official GitHub MCP server, falling back to the `gh` CLI. Do not use for non-GitHub forges (GitLab, Bitbucket, Codeberg, Gitea, Forgejo, sr.ht), local-only git primitives (rebase, cherry-pick, stash) with no GitHub angle, generic Git tutorials, or explaining a PR before approving it (use `explain-pr`).",
+      "category": "engineering",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "google-workspace",
+      "source": "./skills/google-workspace",
+      "description": "Use when reading, searching, creating, editing, sharing, or automating anything in Google Workspace (Gmail, Drive, Docs, Sheets, Slides, Forms, Calendar, Tasks, Chat, Contacts, Apps Script, Programmable Search) — including tasks like \"find unread emails from last week\", \"draft a reply to Alice\", \"create a Doc from this Markdown\", \"build a status-report spreadsheet\", \"schedule a meeting Tuesday at 2pm\", \"share this folder with engineering@ as commenter\", \"export the Q3 doc as PDF\", \"post in the eng-on-call Chat space\", \"run an Apps Script function\", or \"set up a Programmable Search Engine query\". Covers the open-source Workspace MCP server (workspacemcp.com) and all twelve services it exposes, plus the underlying Google Workspace APIs and OAuth scope model. Do not use for non-Google suites (Microsoft 365, Notion, Slack) or generic email/calendar protocol questions (IMAP, SMTP, CalDAV) that have nothing to do with Google.",
+      "category": "productivity",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "market-research",
+      "source": "./skills/market-research",
+      "description": "Use when designing, executing, analyzing, or reporting market or consumer research studies — tasks like \"write a research brief\", \"design a screener / survey / discussion guide\", \"bias-check this questionnaire\", \"size a market (TAM/SAM/SOM)\", \"design a Van Westendorp / Gabor-Granger / conjoint pricing study\", \"run a MaxDiff for feature prioritization\", \"build a segmentation + typing tool\", \"stand up a brand tracker (awareness, NPS)\", \"scope a competitive landscape\", \"test a concept / pack / ad\", \"synthesize focus groups\", \"write the research report\", or \"set up NPS / CSAT / CES\". Covers the eight specializations (consumer, segmentation, competitor, product / concept, brand, pricing, advertising, satisfaction), quant & qual methods, sampling, bias control, ESOMAR ethics. Do not use for product strategy / OKRs / discovery (`product-strategy`), backlog / PRDs / AC (`product-backlog`), BI dashboards or web analytics, academic social science, financial / equity research, or political polling.",
+      "category": "product",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "markitdown",
+      "source": "./skills/markitdown",
+      "description": "Use when converting proprietary document formats or web resources into Markdown for LLM ingestion, RAG indexing, or token-efficient context — tasks like \"convert this PDF to markdown\", \"extract text from a DOCX/PPTX/XLSX\", \"ingest a YouTube transcript\", \"scrape this Wikipedia page\", \"OCR a scanned PDF with Azure Document Intelligence\", \"caption images with an LLM\", \"process an EPUB / Outlook .msg / Jupyter notebook / ZIP archive\", \"install the markitdown CLI\", \"wire up the markitdown-mcp server\", or \"build a batch ingestion pipeline\". Covers Microsoft's MarkItDown utility, its CLI, the `markitdown-mcp` MCP server, the Python API, optional extras (PDF, DOCX, PPTX, XLSX, audio, YouTube, Azure Document Intelligence, Azure Content Understanding), and plugins. Do not use for non-MarkItDown converters (Pandoc, Marker, Docling, Unstructured, LlamaParse), high-fidelity PDF rendering, or generic Markdown authoring/linting.",
+      "category": "documents",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "mermaid",
+      "source": "./skills/mermaid",
+      "description": "Use when authoring, validating, fixing, rendering, or embedding [Mermaid](https://mermaid.js.org) diagrams in Markdown, HTML, docs sites, or wikis — tasks like \"draw a flowchart / sequence / class / ER / state / gantt / pie / mindmap / journey / gitGraph / architecture / quadrant / timeline diagram\", \"fix this broken Mermaid syntax\", \"why does this diagram render on GitHub but not Notion\", \"render Mermaid to SVG/PNG/PDF\", \"add a Mermaid diagram to a README / Docusaurus / MkDocs / VitePress / Confluence / Obsidian / Notion page\", \"theme this diagram to match our brand\", \"wire up mmdc / mermaid-cli / kroki / mermaid.ink / an MCP server\", or \"escape special characters in a Mermaid label\". Covers every stable + beta diagram type in Mermaid 11, renderer-compat pitfalls, the mmdc CLI, Kroki and mermaid.ink rendering, and the MCP-server ecosystem. Do not use for other diagram languages (PlantUML, D2, Structurizr, GraphViz DOT, draw.io, Excalidraw, tldraw) or for generic Markdown authoring unrelated to diagrams.",
+      "category": "documents",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "nextjs",
+      "source": "./skills/nextjs",
+      "description": "Use when building, debugging, refactoring, or deploying Next.js applications (App Router or Pages Router) on the Vercel platform — including tasks like \"scaffold a Next.js 16 app\", \"convert a route to a Server Component\", \"add a Server Action\", \"wire up ISR / Cache Components\", \"fix a hydration error\", \"configure middleware\", \"set up next/image and next/font\", \"add OG image generation\", \"ship to Vercel\", \"inspect production runtime logs\", or \"diagnose a failed deployment\". Covers both Next.js framework expertise and Vercel platform operations (deployments, projects, domains, logs, runtime, edge/serverless functions). Do not use for non-Next.js React projects (Vite, Remix, TanStack Start, RedwoodJS), non-React frameworks, or generic frontend questions unrelated to Next.js or Vercel.",
+      "category": "web-stack",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "pandoc",
+      "source": "./skills/pandoc",
+      "description": "Use when converting documents between markup or word-processing formats with [Pandoc](https://pandoc.org) — tasks like \"convert Markdown to PDF / DOCX / EPUB / HTML / LaTeX / reveal.js / beamer / PPTX\", \"extract a DOCX to Markdown\", \"render a paper with `--citeproc` and a `.bib` file\", \"build an EPUB from many Markdown chapters\", \"set margins / fonts / TOC in a Pandoc PDF\", \"use `--reference-doc` for house DOCX style\", \"switch the PDF engine to xelatex / lualatex / tectonic / weasyprint / typst\", \"write a Lua filter on the Pandoc AST\", \"run pandoc in a sandbox on untrusted input\", \"set up a `-d build.yaml` defaults file\", or \"stand up `pandoc-server`\". Covers the CLI, defaults files, templates, citations (citeproc / natbib / biblatex), Lua and JSON filters, PDF engines, and EPUB/DOCX/PPTX/slide pipelines. Do not use for non-Pandoc tools (MarkItDown, Marker, Docling, Unstructured, LibreOffice headless), generic Markdown authoring/linting, or for converting *from* PDF (Pandoc cannot read PDF).",
+      "category": "documents",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "product-backlog",
+      "source": "./skills/product-backlog",
+      "description": "Use when turning a vague product idea, customer request, or stakeholder ask into a structured backlog artifact — tasks like \"draft a PRD for X\", \"break this epic into stories\", \"write acceptance criteria for this feature\", \"prioritize this backlog with RICE / MoSCoW / WSJF\", \"define the MVP for …\", \"this requirement is ambiguous, sharpen it\", \"split this story so it fits a sprint\", \"write a Definition of Ready / Done\", \"design a Now/Next/Later roadmap\", or \"sanity-check this spec before engineering picks it up\". Covers requirements elicitation, user stories (INVEST + Cohn's 3 C's), Gherkin acceptance criteria, MoSCoW / RICE / WSJF / Kano prioritization, story splitting (SPIDR), MVP scoping, PRDs, themed roadmaps, DoR / DoD, and clean engineering handoff. Strict Scrum 2020 Product Owner accountabilities. Do not use for product strategy / discovery / OKRs / pricing / GTM (Product Manager work), project management, people management, or engineering / DevOps tasks.",
+      "category": "product",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "product-strategy",
+      "source": "./skills/product-strategy",
+      "description": "Use when doing the upstream half of product work — discovery, strategy, OKRs, positioning, GTM, lifecycle decisions — tasks like \"should we even build this\", \"draft a product vision / strategy memo\", \"write OKRs for next quarter\", \"draft an opportunity assessment\", \"run JTBD framing\", \"build an opportunity solution tree\", \"plan customer interviews\", \"synthesize these interviews\", \"write a positioning statement\", \"frame pricing tiers\", \"draft a GTM brief\", \"should we sunset feature X\", \"build a North Star + KPI tree\", \"build-vs-buy memo\", or \"compare us to competitor Y\". Covers Cagan's four risks, Torres's continuous discovery + OSTs, JTBD, OKRs, North Star, KPI trees, Lean Canvas, Value Proposition Canvas, Moore / Dunford positioning, competitive teardowns. Hands off to the `product-backlog` skill once strategy lands. Do not use for backlog work (stories, AC, refinement → product-backlog), project management, people management, or engineering / DevOps tasks.",
+      "category": "product",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "stripe",
+      "source": "./skills/stripe",
+      "description": "Use when designing, building, debugging, or operating any integration with the Stripe payments platform — including tasks like \"accept a one-time payment with Checkout\", \"build a subscription with Billing\", \"wire up a Stripe webhook with signature verification\", \"design a marketplace on Connect with Accounts v2\", \"save a card with Setup Intents\", \"switch from `payment_method_types` to dynamic methods\", \"migrate off the Charges API or Card Element\", \"use the Stripe CLI to forward webhooks locally\", \"create a restricted API key\", \"test with `pm_card_visa`\", \"implement Stripe Tax\", \"use Stripe Issuing / Treasury / Identity / Terminal\", or \"upgrade the Stripe API version / SDK\". Covers the Stripe CLI, MCP server, server-side SDKs (Node, Python, Go, Ruby, Java, PHP, .NET), Stripe.js / Elements, mobile SDKs, and the agent toolkit. Do not use for non-Stripe processors (Adyen, Braintree, Square, PayPal), generic PCI-DSS questions with no Stripe angle, or fintech topics unrelated to the Stripe stack.",
+      "category": "web-stack",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "supabase",
+      "source": "./skills/supabase",
+      "description": "Use when designing, building, debugging, scaling, or operating apps on the Supabase stack (Postgres, Auth, Storage, Realtime, Edge Functions, Vector/pgvector, Cron, Queues, Branching) — including tasks like \"design a multi-tenant schema with RLS\", \"write a row-level security policy\", \"set up Supabase Auth with social providers\", \"wire up Realtime subscriptions\", \"deploy an Edge Function\", \"add pgvector embeddings\", \"generate TypeScript types from the schema\", \"run a migration on a branch\", \"diagnose slow queries via advisors\", \"inspect Auth or Edge Function logs\", \"implement Stripe webhooks via Edge Functions\", or \"set up Supabase local dev with the CLI\". Covers application-level use of supabase-js / server SDKs and platform operations (projects, branches, migrations, logs, advisors). Do not use for non-Supabase Postgres hosting (Neon, RDS, self-hosted Postgres without the Supabase stack), Firebase, or generic SQL questions with no Supabase context.",
+      "category": "web-stack",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "tailwind-plus",
+      "source": "./skills/tailwind-plus",
+      "description": "Use when building, composing, or restyling React or Next.js UIs with Tailwind CSS and the user has a local Tailwind Plus asset library (UI Blocks, UI Kit / Catalyst, or Tailwind Plus templates) — including tasks like \"build a marketing landing page with Tailwind Plus\", \"use a Catalyst form\", \"add a pricing section from UI Blocks\", or \"scaffold from the Salient/Spotlight/Protocol template\". Do not use for plain Tailwind questions with no Plus assets, for non-React stacks, or for unrelated design systems (shadcn, MUI, Chakra, etc.).",
+      "category": "web-stack",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "user-identity",
+      "source": "./skills/user-identity",
+      "description": "Use when a task depends on knowing who the current user actually is — e.g. \"list my open PRs\", \"what git email am I committing as\", \"which github account is authenticated on this machine\", \"publish under my npm name\" — and the identity has not yet been established from surrounding context. Resolves via local, read-only sources (OS user, git config) and, on demand, the authenticated `gh` CLI. Caches the resolved identity for the session and hands off to the matching domain skill (github, google-workspace, stripe, supabase, etc.) for any actual writes. Do not use for generic first-person phrasing that does not hinge on identity (\"I think this is a bug\", \"my code isn't compiling\", \"help me refactor this\"), for authentication or login flows (those belong to the domain skill), for building persistent user profiles or preference dossiers, or for probing other users' identities.",
+      "category": "engineering",
+      "version": "1.0.0",
+      "license": "MIT"
+    }
+  ]
+}

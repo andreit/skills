@@ -2,6 +2,11 @@
 name: SKILL_NAME
 description: Use when ... — replace this with a precise trigger phrase (1–1024 chars). The model only sees this when deciding whether to load the skill.
 license: MIT
+metadata:
+  # one of: engineering | web-stack | design | documents | product | productivity
+  category: CATEGORY
+  # bump on every change; installed copies update only when this changes
+  version: 0.1.0
 ---
 
 # Skill Name

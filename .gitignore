@@ -19,3 +19,7 @@ __pycache__/
 
 # Superpowers working specs/plans live in the brain, not here
 docs/superpowers/
+.superpowers/
+
+# Local Claude Code settings
+.claude/settings.local.json

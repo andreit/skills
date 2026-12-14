@@ -2,6 +2,9 @@
 name: tailwind-plus
 description: Use when building, composing, or restyling React or Next.js UIs with Tailwind CSS and the user has a local Tailwind Plus asset library (UI Blocks, UI Kit / Catalyst, or Tailwind Plus templates) — including tasks like "build a marketing landing page with Tailwind Plus", "use a Catalyst form", "add a pricing section from UI Blocks", or "scaffold from the Salient/Spotlight/Protocol template". Do not use for plain Tailwind questions with no Plus assets, for non-React stacks, or for unrelated design systems (shadcn, MUI, Chakra, etc.).
 license: MIT
+metadata:
+  category: web-stack
+  version: 1.0.0
 ---
 
 # Tailwind Plus

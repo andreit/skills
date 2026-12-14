@@ -2,6 +2,9 @@
 name: google-workspace
 description: Use when reading, searching, creating, editing, sharing, or automating anything in Google Workspace (Gmail, Drive, Docs, Sheets, Slides, Forms, Calendar, Tasks, Chat, Contacts, Apps Script, Programmable Search) — including tasks like "find unread emails from last week", "draft a reply to Alice", "create a Doc from this Markdown", "build a status-report spreadsheet", "schedule a meeting Tuesday at 2pm", "share this folder with engineering@ as commenter", "export the Q3 doc as PDF", "post in the eng-on-call Chat space", "run an Apps Script function", or "set up a Programmable Search Engine query". Covers the open-source Workspace MCP server (workspacemcp.com) and all twelve services it exposes, plus the underlying Google Workspace APIs and OAuth scope model. Do not use for non-Google suites (Microsoft 365, Notion, Slack) or generic email/calendar protocol questions (IMAP, SMTP, CalDAV) that have nothing to do with Google.
 license: MIT
+metadata:
+  category: productivity
+  version: 1.0.0
 ---
 
 # Google Workspace

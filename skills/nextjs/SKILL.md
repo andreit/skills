@@ -2,6 +2,9 @@
 name: nextjs
 description: Use when building, debugging, refactoring, or deploying Next.js applications (App Router or Pages Router) on the Vercel platform — including tasks like "scaffold a Next.js 16 app", "convert a route to a Server Component", "add a Server Action", "wire up ISR / Cache Components", "fix a hydration error", "configure middleware", "set up next/image and next/font", "add OG image generation", "ship to Vercel", "inspect production runtime logs", or "diagnose a failed deployment". Covers both Next.js framework expertise and Vercel platform operations (deployments, projects, domains, logs, runtime, edge/serverless functions). Do not use for non-Next.js React projects (Vite, Remix, TanStack Start, RedwoodJS), non-React frameworks, or generic frontend questions unrelated to Next.js or Vercel.
 license: MIT
+metadata:
+  category: web-stack
+  version: 1.0.0
 ---
 
 # Next.js + Vercel

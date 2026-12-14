@@ -2,6 +2,9 @@
 name: market-research
 description: Use when designing, executing, analyzing, or reporting market or consumer research studies — tasks like "write a research brief", "design a screener / survey / discussion guide", "bias-check this questionnaire", "size a market (TAM/SAM/SOM)", "design a Van Westendorp / Gabor-Granger / conjoint pricing study", "run a MaxDiff for feature prioritization", "build a segmentation + typing tool", "stand up a brand tracker (awareness, NPS)", "scope a competitive landscape", "test a concept / pack / ad", "synthesize focus groups", "write the research report", or "set up NPS / CSAT / CES". Covers the eight specializations (consumer, segmentation, competitor, product / concept, brand, pricing, advertising, satisfaction), quant & qual methods, sampling, bias control, ESOMAR ethics. Do not use for product strategy / OKRs / discovery (`product-strategy`), backlog / PRDs / AC (`product-backlog`), BI dashboards or web analytics, academic social science, financial / equity research, or political polling.
 license: MIT
+metadata:
+  category: product
+  version: 1.0.0
 ---
 
 # Market Researcher

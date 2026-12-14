@@ -2,6 +2,9 @@
 name: adobe-portfolio
 description: Use when building, editing, or managing a website on Adobe Portfolio (portfolio.adobe.com / myportfolio.com) — including tasks like "build me an Adobe Portfolio site", "add a project page", "add a photo grid / text / video / audio module", "reorder content on this page", "switch to the Marta theme", "style the navigation", "add a masthead and logo", "set up a welcome (single-page) landing", "connect a custom domain", "add Google Analytics or SEO meta tags", "import from Behance or Lightroom", "preview my Portfolio site", or "publish / unpublish / delete my Portfolio site". Adobe Portfolio has no public API, CLI, or MCP server, so this skill produces detailed, step-by-step instructions the user follows in the Adobe Portfolio editor rather than performing actions directly. Do not use for other site builders (Squarespace, Wix, Webflow, WordPress, Framer, Carrd), Behance-only tasks with no Portfolio site involved, or hand-coding a static HTML/CSS site with no Adobe Portfolio angle.
 license: MIT
+metadata:
+  category: design
+  version: 1.0.0
 ---
 
 # Adobe Portfolio

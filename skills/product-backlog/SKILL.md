@@ -2,6 +2,9 @@
 name: product-backlog
 description: Use when turning a vague product idea, customer request, or stakeholder ask into a structured backlog artifact — tasks like "draft a PRD for X", "break this epic into stories", "write acceptance criteria for this feature", "prioritize this backlog with RICE / MoSCoW / WSJF", "define the MVP for …", "this requirement is ambiguous, sharpen it", "split this story so it fits a sprint", "write a Definition of Ready / Done", "design a Now/Next/Later roadmap", or "sanity-check this spec before engineering picks it up". Covers requirements elicitation, user stories (INVEST + Cohn's 3 C's), Gherkin acceptance criteria, MoSCoW / RICE / WSJF / Kano prioritization, story splitting (SPIDR), MVP scoping, PRDs, themed roadmaps, DoR / DoD, and clean engineering handoff. Strict Scrum 2020 Product Owner accountabilities. Do not use for product strategy / discovery / OKRs / pricing / GTM (Product Manager work), project management, people management, or engineering / DevOps tasks.
 license: MIT
+metadata:
+  category: product
+  version: 1.0.0
 ---
 
 # Product Owner
