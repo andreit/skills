@@ -14,7 +14,7 @@ Checks:
   - Scripts under skills/<name>/scripts/ have a shebang, are executable, and
     parse: `sh -n`/`bash -n` for shell, compile() for Python, plus
     `shellcheck -S error` on shell scripts when shellcheck is installed.
-  - tests/<name>.sh, if present, runs and exits 0.
+  - tests/<name>.sh, if present, parses, runs (via sh, 120s limit), and exits 0.
 """
 from __future__ import annotations
 
@@ -33,6 +33,8 @@ REQUIRED_KEYS = {"name", "description"}
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 TESTS = ROOT / "tests"
+SHELLCHECK = shutil.which("shellcheck")
+TEST_TIMEOUT = 120  # seconds per tests/<name>.sh
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -249,27 +251,38 @@ def lint_skill(skill_dir: Path) -> None:
     # optional script tests
     test_script = TESTS / f"{name}.sh"
     if test_script.is_file():
-        r = subprocess.run([str(test_script)], cwd=ROOT, capture_output=True, text=True)
+        rel = test_script.relative_to(ROOT)
+        check_parses(test_script, rel)
+        try:
+            r = subprocess.run(["sh", str(test_script)], cwd=ROOT, capture_output=True,
+                               text=True, timeout=TEST_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            err(f"{rel}: timed out after {TEST_TIMEOUT}s")
+            return
         if r.returncode != 0:
-            err(f"tests/{name}.sh: failed (exit {r.returncode})\n{(r.stdout + r.stderr).strip()}")
+            err(f"{rel}: failed (exit {r.returncode})\n{(r.stdout + r.stderr).strip()}")
 
 
 def check_parses(p: Path, rel: Path) -> None:
-    shebang = p.read_text(errors="replace").split("\n", 1)[0]
-    if "python" in shebang:
+    # Interpreter name from the shebang: `#!/bin/sh`, `#!/usr/bin/env python3`.
+    words = p.read_bytes().split(b"\n", 1)[0][2:].decode(errors="replace").split()
+    if words and os.path.basename(words[0]) == "env":
+        words = words[1:]
+    interp = os.path.basename(words[0]) if words else ""
+    if interp.startswith("python"):
         try:
-            compile(p.read_text(), str(rel), "exec")
+            compile(p.read_bytes(), str(rel), "exec")
         except SyntaxError as e:
             err(f"{rel}: Python syntax error: {e}")
         return
-    shell = "bash" if "bash" in shebang else "sh" if shebang.endswith("sh") else None
-    if not shell:
+    if interp not in ("sh", "dash", "bash"):
         return
-    r = subprocess.run([shell, "-n", str(p)], capture_output=True, text=True)
+    r = subprocess.run(["bash" if interp == "bash" else "sh", "-n", str(p)],
+                       capture_output=True, text=True)
     if r.returncode != 0:
         err(f"{rel}: shell syntax error: {r.stderr.strip()}")
-    elif shutil.which("shellcheck"):
-        r = subprocess.run(["shellcheck", "-S", "error", str(p)], capture_output=True, text=True)
+    elif SHELLCHECK:
+        r = subprocess.run([SHELLCHECK, "-S", "error", str(p)], capture_output=True, text=True)
         if r.returncode != 0:
             err(f"{rel}: shellcheck errors:\n{r.stdout.strip()}")
 
@@ -293,7 +306,7 @@ def main() -> int:
         print(f"error: {e}", file=sys.stderr)
 
     print()
-    sc = "shellcheck on" if shutil.which("shellcheck") else "shellcheck not installed, skipped"
+    sc = "shellcheck on" if SHELLCHECK else "shellcheck not installed, skipped"
     print(f"lint: {len(skill_dirs)} skill(s), {len(errors)} error(s), {len(warnings)} warning(s); {sc}")
     return 1 if errors else 0
 

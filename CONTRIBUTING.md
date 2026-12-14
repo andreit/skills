@@ -51,7 +51,9 @@ Each skill ships `tests/<skill-name>.md` with:
 - At least one prompt that **should** trigger the skill.
 - At least one prompt that **should not** trigger it (anti-trigger).
 
-Manual eval for now: install the repo into your harness and run the prompts.
+Try the prompts by hand: install the repo into your harness and run them.
+
+A skill with scripts can also ship `tests/<skill-name>.sh`: offline checks that feed the scripts fixture inputs and compare output and exit codes. Lint runs it and fails on a non-zero exit. See `tests/explain-pr.sh`.
 
 ## Linting
 

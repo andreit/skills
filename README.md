@@ -25,7 +25,7 @@ skills/             # canonical skills (one directory per skill)
     assets/         # templates, boilerplate
 scripts/            # repo tooling (install, lint, scaffold)
 templates/          # SKILL.md scaffold template
-tests/              # eval prompts per skill
+tests/              # eval prompts per skill (+ optional <name>.sh script tests)
 ```
 
 ## Quickstart
