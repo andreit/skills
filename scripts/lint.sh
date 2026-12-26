@@ -241,6 +241,9 @@ def lint_skill(skill_dir: Path) -> dict[str, object]:
         if n > MAX_PLUGIN_DESC:
             err(f"{where}: plugin description is {n} chars (max {MAX_PLUGIN_DESC}); "
                 f"put ' — ' after a short opening summary in the description")
+    elif desc is not None:  # `description:` with no value parses as an empty map
+        err(f"{where}: description is empty")
+        fm["description"] = ""
 
     # metadata must be string-to-string
     md = fm.get("metadata")
