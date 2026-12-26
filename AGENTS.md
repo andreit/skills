@@ -15,7 +15,7 @@ A library of [Agent Skills](https://agentskills.io) (`SKILL.md`), one directory 
 2. **One skill = one directory**, named exactly as the `name` frontmatter field.
 3. **Frontmatter** is a closed set of keys:
    - `name`: `^[a-z0-9]+(-[a-z0-9]+)*$`, ≤64 chars.
-   - `description`: 1–1024 chars, starting "Use when …", listing concrete triggers and anti-triggers. It is the only routing signal.
+   - `description`: 1–1024 chars, starting "Use when …", listing concrete triggers and anti-triggers. It is the only routing signal. The text before the first ` — ` becomes the plugin description in the marketplace, so open with a summary of at most 500 chars (claude.ai's limit).
    - `license`, `compatibility` (free-form string): optional.
    - `metadata`: string→string map holding `category` (one of `CATEGORIES` in `scripts/lint.sh`) and `version` (`MAJOR.MINOR.PATCH`). Bump `version` in every change to a skill: installed copies update only when it changes, and lint fails a changed skill that kept its version.
    - Quote any value containing ` #` (`C#`, `#123`, hex colors): strict YAML truncates it at the `#`.
