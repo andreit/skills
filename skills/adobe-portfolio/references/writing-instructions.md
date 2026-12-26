@@ -51,8 +51,8 @@ the steps so clear they can't get lost.
   publishing is a flagged, opt-in step.
 - **Preview is non-destructive:** encourage the user to Preview often, including at
   multiple widths (desktop/tablet/mobile) for responsive checks.
-- **Text module is rich text, not Markdown:** when you prepare copy (via the
-  `markitdown` skill), give the user **plain text to paste**, then tell them to apply
+- **Text module is rich text, not Markdown:** when you prepare copy, give the
+  user **plain text to paste**, then tell them to apply
   headings/bold/links/lists using the module's formatting toolbar. Markdown syntax
   will not render.
 - **Images:** upload into Image or Photo Grid modules; remind the user to set **alt

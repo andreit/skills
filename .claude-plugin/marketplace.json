@@ -10,7 +10,7 @@
       "source": "./skills/adobe-portfolio",
       "description": "Use when building, editing, or managing a website on Adobe Portfolio (portfolio.adobe.com / myportfolio.com).",
       "category": "design",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     },
     {
@@ -18,7 +18,7 @@
       "source": "./skills/copywriting",
       "description": "Use when writing external-facing marketing copy.",
       "category": "product",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     },
     {
@@ -34,7 +34,7 @@
       "source": "./skills/figma",
       "description": "Use when working with Figma files or the Figma MCP server.",
       "category": "design",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     },
     {
@@ -42,7 +42,7 @@
       "source": "./skills/github",
       "description": "Use when working with GitHub as a platform.",
       "category": "engineering",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     },
     {
@@ -50,7 +50,7 @@
       "source": "./skills/google-workspace",
       "description": "Use when reading, searching, creating, editing, sharing, or automating anything in Google Workspace (Gmail, Drive, Docs, Sheets, Slides, Forms, Calendar, Tasks, Chat, Contacts, Apps Script, Programmable Search).",
       "category": "productivity",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     },
     {
@@ -58,7 +58,7 @@
       "source": "./skills/market-research",
       "description": "Use when designing, executing, analyzing, or reporting market or consumer research studies.",
       "category": "product",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     },
     {
@@ -66,7 +66,7 @@
       "source": "./skills/markitdown",
       "description": "Use when converting proprietary document formats or web resources into Markdown for LLM ingestion, RAG indexing, or token-efficient context.",
       "category": "documents",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     },
     {
@@ -74,7 +74,7 @@
       "source": "./skills/mermaid",
       "description": "Use when authoring, validating, fixing, rendering, or embedding [Mermaid](https://mermaid.js.org) diagrams in Markdown, HTML, docs sites, or wikis.",
       "category": "documents",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     },
     {
@@ -90,7 +90,7 @@
       "source": "./skills/pandoc",
       "description": "Use when converting documents between markup or word-processing formats with [Pandoc](https://pandoc.org).",
       "category": "documents",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     },
     {
@@ -98,7 +98,7 @@
       "source": "./skills/product-backlog",
       "description": "Use when turning a vague product idea, customer request, or stakeholder ask into a structured backlog artifact.",
       "category": "product",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     },
     {
@@ -106,7 +106,7 @@
       "source": "./skills/product-strategy",
       "description": "Use when doing the upstream half of product work (discovery, strategy, OKRs, positioning, GTM, lifecycle decisions).",
       "category": "product",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "MIT"
     },
     {
@@ -114,7 +114,7 @@
       "source": "./skills/stripe",
       "description": "Use when designing, building, debugging, or operating any integration with the Stripe payments platform.",
       "category": "web-stack",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     },
     {
@@ -122,7 +122,7 @@
       "source": "./skills/supabase",
       "description": "Use when designing, building, debugging, scaling, or operating apps on the Supabase stack (Postgres, Auth, Storage, Realtime, Edge Functions, Vector/pgvector, Cron, Queues, Branching).",
       "category": "web-stack",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     },
     {
@@ -138,7 +138,7 @@
       "source": "./skills/user-identity",
       "description": "Use when a task depends on knowing who the current user actually is.",
       "category": "engineering",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     }
   ]

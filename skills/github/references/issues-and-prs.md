@@ -1,6 +1,6 @@
 # Issues and pull requests
 
-The two most-used surfaces on GitHub. Both benefit from MCP's polymorphic read tools (`issue_read`, `pull_request_read`) which return a unified object — details plus comments plus reviews plus status — in a single call, sized for LLM reasoning.
+The two most-used surfaces on GitHub. Both benefit from MCP's polymorphic read tools (`issue_read`, `pull_request_read`) which cover details, comments, reviews, and status through one tool, one `method` per call.
 
 ## Issues
 

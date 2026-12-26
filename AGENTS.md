@@ -15,12 +15,12 @@ A library of [Agent Skills](https://agentskills.io) (`SKILL.md`), one directory 
 2. **One skill = one directory**, named exactly as the `name` frontmatter field.
 3. **Frontmatter** is a closed set of keys:
    - `name`: `^[a-z0-9]+(-[a-z0-9]+)*$`, ≤64 chars.
-   - `description`: 1–1024 chars, starting "Use when …", listing concrete triggers and anti-triggers. It is the only routing signal. The text before the first ` — ` becomes the plugin description in the marketplace, so open with a summary of at most 500 chars (claude.ai's limit).
+   - `description`: 1–1024 chars, starting "Use when …", naming the kinds of request it covers and the near misses it does not. Prefer categories to lists of example prompts: long descriptions get cut off in the skill list, anti-triggers first. It is the only routing signal. The text before the first ` — ` becomes the plugin description in the marketplace, so open with a summary of at most 500 chars (claude.ai's limit).
    - `license`, `compatibility` (free-form string): optional.
    - `metadata`: string→string map holding `category` (one of `CATEGORIES` in `scripts/lint.sh`) and `version` (`MAJOR.MINOR.PATCH`). Bump `version` in every change to a skill: installed copies update only when it changes, and lint fails a changed skill that kept its version.
    - Quote any value containing ` #` (`C#`, `#123`, hex colors): strict YAML truncates it at the `#`.
 4. **`.claude-plugin/marketplace.json` is generated; never edit it by hand.** After adding a skill or changing a name, description, category, or version, run `./scripts/lint.sh --write-marketplace`.
-5. **Progressive disclosure.** Keep `SKILL.md` ≤150 lines of numbered, deterministic steps. Push reference material into `references/`, loaded on demand; ship deterministic logic as `scripts/`.
+5. **Progressive disclosure.** Keep `SKILL.md` ≤150 lines. Number steps where order matters; for judgment work, state the goal, constraints, and how to check the result. Push reference material into `references/`, loaded on demand; ship deterministic logic as `scripts/`.
 6. **Harness-neutral skill text.** Say "read the file" or "run `scripts/foo.sh`", never a harness's tool name (`Read`, `Bash`); harness specifics live only in `scripts/install.sh`. Use paths relative to the skill directory.
 7. **Skills encode workflows**, never primitives the agent already has (file editing, web search).
 8. **Scripts** carry a shebang, are executable, and prefer POSIX `sh` or Python 3 stdlib.

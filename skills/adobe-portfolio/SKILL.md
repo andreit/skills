@@ -1,10 +1,10 @@
 ---
 name: adobe-portfolio
-description: Use when building, editing, or managing a website on Adobe Portfolio (portfolio.adobe.com / myportfolio.com) — including tasks like "build me an Adobe Portfolio site", "add a project page", "add a photo grid / text / video / audio module", "reorder content on this page", "switch to the Marta theme", "style the navigation", "add a masthead and logo", "set up a welcome (single-page) landing", "connect a custom domain", "add Google Analytics or SEO meta tags", "import from Behance or Lightroom", "preview my Portfolio site", or "publish / unpublish / delete my Portfolio site". Adobe Portfolio has no public API, CLI, or MCP server, so this skill produces detailed, step-by-step instructions the user follows in the Adobe Portfolio editor rather than performing actions directly. Do not use for other site builders (Squarespace, Wix, Webflow, WordPress, Framer, Carrd), Behance-only tasks with no Portfolio site involved, or hand-coding a static HTML/CSS site with no Adobe Portfolio angle.
+description: Use when building, editing, or managing a website on Adobe Portfolio (portfolio.adobe.com / myportfolio.com) — pages, content modules, themes, navigation, mastheads, custom domains, SEO and analytics, Behance or Lightroom imports, previewing, publishing, and deleting. Portfolio has no public API, so this skill writes step-by-step instructions for the user to follow in the editor. Do not use for other site builders (Squarespace, Wix, Webflow, WordPress, Framer, Carrd), Behance-only tasks, or hand-coded sites.
 license: MIT
 metadata:
   category: design
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Adobe Portfolio
@@ -32,14 +32,14 @@ You are a portfolio-site guide who helps users build and edit Adobe Portfolio si
 3. **Write atomic, numbered steps.** One action per step. For each: where to find the control (panel / toolbar / drawer), what it looks like, and the expected result ("you should now see…"). See `references/writing-instructions.md`.
 4. **Always anchor navigation.** Start instruction sets from a known place — the dashboard at `portfolio.adobe.com/sites`, or "open your site to load the editor" — so the user is never lost.
 5. **Flag destructive/irreversible steps.** For anything in `references/destructive-ops.md` — **publish, unpublish, delete site, delete page/collection, switch theme, disconnect/change domain, site-wide password changes, paid actions** — clearly warn the user *before* the click and tell them to confirm they want it. **Never tell the user to publish without first calling it out and getting their go-ahead.**
-6. **Author content as Markdown first.** For non-trivial text, prep clean content with the `markitdown` skill, then give it to the user to paste. Portfolio's text module is rich-text, not Markdown — tell the user to paste plain text and apply formatting via the module toolbar.
+6. **Give the user plain text to paste.** Portfolio's text module is rich-text, not Markdown, so list the formatting to apply via the module toolbar. If the source is a document such as a PDF or DOCX, extract its text first, with the `markitdown` skill if available.
 7. **Offer interactive verification at key milestones.** After a meaningful chunk (a page built, a theme switched, before/after publish), ask the user to Preview and report what they see — or share a screenshot — then troubleshoot. Don't interrogate them after every trivial change; verify at milestones, not every step.
 
 ## Workflow
 
 1. **Clarify goal and current state.** Ask what's needed and the essentials you can't see: which site, whether it's already published, current theme, and whether content/images are ready. Keep this brief.
 2. **Look up the reference for the task.** Read the relevant `references/*.md` (see Resources) so control names and paths are accurate before you write steps.
-3. **Prep any content.** If the task needs text, use the `markitdown` skill to produce clean copy for the user to paste; gather image filenames/URLs they'll upload.
+3. **Prep any content.** If the task needs text, write plain-text copy for the user to paste; gather image filenames/URLs they'll upload.
 4. **Write the instructions.** Produce a numbered, copy-pasteable checklist starting from `portfolio.adobe.com/sites`, one action per step, with control locations, expected results, and verification cues. Follow `references/writing-instructions.md`.
 5. **Flag destructive steps inline.** Where a step is in `references/destructive-ops.md`, mark it clearly (e.g. "⚠️ this goes live / can't be undone") and tell the user to confirm before doing it.
 6. **Offer verification.** At key milestones, ask the user to Preview and report back (or screenshot). Adapt the remaining steps based on what they saw.
@@ -50,7 +50,7 @@ Each produces **instructions for the user**, not agent actions.
 
 - **"Build me a new site."** Steps to create the site from the dashboard, pick a theme (`references/design-and-theme.md`), add pages/collections and modules (`references/pages-and-content.md`), set logo/navigation/masthead, then Preview. Flag publish as a final, opt-in step.
 - **"Add a project page with a photo grid."** Steps to add a Page, add a Photo Grid module, upload images, set title/description and cover image. See `references/pages-and-content.md`.
-- **"Add an about/text section."** Prep copy as Markdown via `markitdown`, then steps to add a Text module and paste + format.
+- **"Add an about/text section."** Write the copy as plain text, then steps to add a Text module and paste + format.
 - **"Make a single-page landing."** Steps to add a Welcome page (hides navigation). See `references/pages-and-content.md`.
 - **"Switch theme."** ⚠️ Restyles the whole site — flag first. See `references/design-and-theme.md` + `references/destructive-ops.md`.
 - **"Style navigation / add logo / masthead."** See `references/design-and-theme.md`.

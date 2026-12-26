@@ -35,7 +35,7 @@ The `description` is the only thing the model sees when deciding whether to load
 - Bad: `Helps with git.`
 - Good: `Use when preparing a tagged release: drafts changelog from merged PRs, proposes a version bump, and emits a gh release create command.`
 
-Structure the body as **When to use** (triggers and anti-triggers), **Workflow** (numbered steps that point at `scripts/` and `references/` by relative path), and **Resources** (a short index of bundled files).
+Structure the body as **When to use** (triggers and anti-triggers), **Workflow** (steps, numbered where order matters, that point at `scripts/` and `references/` by relative path), and **Resources** (a short index of bundled files).
 
 ## Testing
 
