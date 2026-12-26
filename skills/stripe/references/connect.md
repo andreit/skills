@@ -24,7 +24,7 @@ const account = await stripe.v2.core.accounts.create({
   defaults: {
     responsibilities: {
       losses_collector: 'stripe',           // who pays for fraud/disputes
-      fees_collector: 'application',        // platform pays processing fees
+      fees_collector: 'application',        // platform collects fees from the account, pays Stripe
     },
   },
   dashboard: 'full',                        // 'full' | 'express' | 'none'
@@ -42,12 +42,12 @@ The `defaults`, `dashboard`, and `configuration` fields replace the legacy `type
 
 Instead of "Standard / Express / Custom" labels, configure each dimension explicitly. The `controller.*` names are the Accounts v1 equivalents:
 
-| Accounts v2 property | Accounts v1 property | Controls |
-|---|---|---|
-| `defaults.responsibilities.losses_collector` | `controller.losses.payments` | Negative-balance liability |
-| `defaults.responsibilities.fees_collector` | `controller.fees.payer` | Who collects payment fees on direct charges |
-| `dashboard` | `controller.stripe_dashboard.type` | Dashboard access |
-| `defaults.responsibilities.requirements_collector` (read-only; follows from `losses_collector` and `dashboard`) | `controller.requirement_collection` | Who collects onboarding info |
+| Accounts v2 property | Values | Accounts v1 property | Controls |
+|---|---|---|---|
+| `defaults.responsibilities.losses_collector` | `application` (platform liable) / `stripe` | `controller.losses.payments` | Negative-balance liability |
+| `defaults.responsibilities.fees_collector` | `application` (platform) / `stripe` (from the connected account) | `controller.fees.payer` (`stripe` is `account` in v1) | Who collects payment fees on direct charges |
+| `dashboard` | `full` / `express` / `none` | `controller.stripe_dashboard.type` | Dashboard access |
+| `defaults.responsibilities.requirements_collector` (read-only; follows from `losses_collector` and `dashboard`) | `application` (platform) / `stripe` | `controller.requirement_collection` | Who collects onboarding info |
 
 Responsibilities can't be changed after the merchant configuration is added. If `losses_collector` is `application`, `fees_collector` must be too; `dashboard: 'express'` requires `application` for both.
 

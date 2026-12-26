@@ -41,7 +41,7 @@ MCP: `list_issues` (single repo), `search_issues` (cross-repo with GitHub search
 # Single issue
 gh issue view <number> --comments --json number,title,body,state,labels,assignees,comments
 
-# Via MCP: one call returns issue + comments + labels + sub-issues (polymorphic)
+# Via MCP: one tool covers issue, comments, labels, and sub-issues; one method per call
 # Tool: issue_read
 #   method: get | get_comments | get_sub_issues | get_parent | get_labels
 ```
@@ -188,10 +188,10 @@ gh pr review [<n>] --request-changes --body-file review.md
 gh pr review [<n>] --comment --body "..."
 ```
 
-MCP: `pull_request_review_write` — create/submit/delete reviews with `event: APPROVE | REQUEST_CHANGES | COMMENT`; supports `comments: [{path, position, body}, ...]` for inline comments in the same submission.
+MCP: `pull_request_review_write` with `method: create` and `event: APPROVE | REQUEST_CHANGES | COMMENT` submits a review in one call. For inline comments, use the two-phase flow.
 
 For a two-phase review (pending + submit later):
-- MCP: `pull_request_review_write` with `event: PENDING` for the first call; add comments via `add_comment_to_pending_review`; submit later with a new call using `event: APPROVE|...`.
+- MCP: `pull_request_review_write` with `method: create` and no `event`; add comments via `add_comment_to_pending_review`; submit with `method: submit_pending` and an `event`.
 - `add_reply_to_pull_request_comment` — reply to an inline comment in a review thread.
 
 ### Merge
@@ -254,7 +254,7 @@ Enable at repo settings → Pull Requests → "Allow merge queue". Once enabled:
 
 ## Review comments (inline, per-line)
 
-CLI: `gh pr comment <n>` is issue-level. For per-line inline comments in a review, use MCP `pull_request_review_write` with the `comments` array, or gh api:
+CLI: `gh pr comment <n>` is issue-level. For per-line inline comments in a review, use the MCP two-phase flow above, or gh api:
 
 ```sh
 gh api -X POST /repos/{owner}/{repo}/pulls/<n>/reviews \

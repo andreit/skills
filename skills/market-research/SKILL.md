@@ -1,6 +1,6 @@
 ---
 name: market-research
-description: Use when designing, executing, analyzing, or reporting market or consumer research studies — briefs, screeners, surveys, discussion guides, sampling, bias checks, market sizing, segmentation, competitor landscapes, brand trackers, pricing studies, MaxDiff, concept and ad tests, NPS / CSAT / CES programs, and research reports. Do not use for product strategy, OKRs, or discovery (use `product-strategy`), backlogs or PRDs (use `product-backlog`), BI dashboards or web analytics, academic social science, financial or equity research, or political polling.
+description: Use when designing, executing, analyzing, or reporting market or consumer research studies — briefs, screeners, surveys, discussion guides, sampling, bias checks, market sizing, segmentation, competitor landscapes, brand trackers, pricing studies, MaxDiff, concept and ad tests, focus group and interview synthesis, NPS / CSAT / CES programs, and research reports. Do not use for product strategy, OKRs, or discovery (use `product-strategy`), backlogs or PRDs (use `product-backlog`), BI dashboards or web analytics, academic social science, financial or equity research, or political polling.
 license: MIT
 metadata:
   category: product

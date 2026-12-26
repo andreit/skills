@@ -134,7 +134,7 @@ The MCP server groups tools into **toolsets** that you enable/disable. Enabling 
 | Goal | Preferred tool |
 |---|---|
 | Get authenticated user + which orgs/teams | `get_me`, `get_teams` (context) |
-| Look at an issue, its comments, sub-issues, labels in one call | `issue_read` polymorphic (issues) |
+| Look at an issue, its comments, sub-issues, labels | `issue_read`, one `method` per call (issues) |
 | Look at a PR, its diff, files, reviews, status | `pull_request_read`, one `method` per call (pull_requests) |
 | Find repos by criteria (language, stars, org) | `search_repositories` (repos) |
 | Find PRs by criteria (author:me, review:required) | `search_pull_requests` (pull_requests) |
