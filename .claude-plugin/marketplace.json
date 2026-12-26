@@ -106,7 +106,7 @@
       "source": "./skills/product-strategy",
       "description": "Use when doing the upstream half of product work (discovery, strategy, OKRs, positioning, GTM, lifecycle decisions).",
       "category": "product",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "license": "MIT"
     },
     {

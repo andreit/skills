@@ -1,10 +1,10 @@
 ---
 name: product-strategy
-description: Use when doing the upstream half of product work (discovery, strategy, OKRs, positioning, GTM, lifecycle decisions) — deciding whether to build, buy, keep, or sunset something, and writing vision and strategy memos, opportunity assessments, opportunity solution trees, JTBD statements, customer interview plans and syntheses, North Star and KPI trees, pricing frames, and competitive teardowns. Do not use for backlog work such as stories and PRDs (use `product-backlog`), full market studies (use `market-research`), project or people management, or engineering and DevOps tasks.
+description: Use when doing the upstream half of product work (discovery, strategy, OKRs, positioning, GTM, lifecycle decisions) — questions like "should we even build this?", pivot, build-vs-buy, and sunset decisions, and writing vision and strategy memos, opportunity assessments, opportunity solution trees, JTBD statements, customer interview plans and syntheses, North Star and KPI trees, pricing frames, and competitive teardowns. Do not use for backlog work such as stories and PRDs (use `product-backlog`), full market studies (use `market-research`), project or people management, or engineering and DevOps tasks.
 license: MIT
 metadata:
   category: product
-  version: 1.0.2
+  version: 1.0.3
 ---
 
 # Product Manager
