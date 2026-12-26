@@ -24,9 +24,9 @@
     {
       "name": "explain-pr",
       "source": "./skills/explain-pr",
-      "description": "Use when someone wants to understand a pull request before approving it, especially in code, languages, or frameworks they don't know well.",
+      "description": "Use when someone wants to understand a pull request or local branch.",
       "category": "engineering",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     },
     {
@@ -66,7 +66,7 @@
       "source": "./skills/markitdown",
       "description": "Use when converting proprietary document formats or web resources into Markdown for LLM ingestion, RAG indexing, or token-efficient context.",
       "category": "documents",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "MIT"
     },
     {
@@ -82,7 +82,7 @@
       "source": "./skills/nextjs",
       "description": "Use when building, debugging, refactoring, or deploying Next.js applications (App Router or Pages Router) on the Vercel platform.",
       "category": "web-stack",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     },
     {
@@ -130,7 +130,7 @@
       "source": "./skills/tailwind-plus",
       "description": "Use when building, composing, or restyling React or Next.js UIs with Tailwind CSS and the user has a local Tailwind Plus asset library (UI Blocks, UI Kit / Catalyst, or Tailwind Plus templates).",
       "category": "web-stack",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     },
     {

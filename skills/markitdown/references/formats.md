@@ -120,5 +120,5 @@ MarkItDown handles a wide format surface but the output quality varies. This pag
 | Image converts to almost nothing | No `exiftool` and no `llm_client` | Install `exiftool` and/or pass `llm_client=` |
 | HTML output is multi-MB | `data:` URIs preserved | Don't pass `--keep-data-uris` unless intentional |
 | YouTube returns transcript-not-found | Video has no captions | Use a dedicated ASR over the audio |
-| PPTX slides show no image content | No `llm_client=` | Pass an OpenAI-compatible client to `MarkItDown(llm_client=..., llm_model="gpt-4o")` |
+| PPTX slides show no image content | No `llm_client=` | Pass an OpenAI-compatible client to `MarkItDown(llm_client=..., llm_model="<vision-capable model>")` |
 | Excel cells show stale values | Workbook saved without recalc | Reopen in Excel + save, or write a converter that uses formula values |

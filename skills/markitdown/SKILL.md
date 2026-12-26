@@ -4,7 +4,7 @@ description: Use when converting proprietary document formats or web resources i
 license: MIT
 metadata:
   category: documents
-  version: 1.0.1
+  version: 1.0.2
 ---
 
 # MarkItDown
@@ -49,7 +49,7 @@ You convert proprietary document formats and web resources into Markdown using M
    - `references/python-api.md` — `MarkItDown(...)` constructor options, `convert` vs `convert_local` / `convert_stream` / `convert_uri` / `convert_response`, `StreamInfo` hints, `DocumentConverterResult` (`.markdown` / `.text_content`), exceptions.
    - `references/mcp-server.md` — install, STDIO vs `--http` transports, OpenCode / Claude Desktop config snippets, Docker, plugin gating, debugging with the MCP Inspector.
 5. **For scanned PDFs, complex layouts, audio, or video — escalate to Azure.** See `references/azure-backends.md` for endpoint setup, the `-d`/`--use-cu` flag wiring, and the `cu_file_types` cost-control knob.
-6. **For richer image / slide extraction — pass an LLM.** Construct `MarkItDown(llm_client=<openai-compatible>, llm_model="gpt-4o")`. Active for **images** and **PPTX**. See `references/python-api.md`.
+6. **For richer image / slide extraction — pass an LLM.** Construct `MarkItDown(llm_client=<openai-compatible>, llm_model="<vision-capable model>")`. Active for **images** and **PPTX**. See `references/python-api.md`.
 7. **Verify the output.** Open the produced Markdown and check: headings preserved, tables intact (especially XLSX/CSV), no `data:` URI explosion in HTML output (or `--keep-data-uris` if intentional), no `[No speech detected]` placeholder on audio (means transcription failed), no empty file (PDF often means scanned — escalate to OCR).
 8. **For batch jobs, wrap with a shell loop or a one-instance Python script.** MarkItDown has no built-in `--batch` flag. Use `scripts/batch-convert.sh` for a glob → directory loop, or `references/python-api.md` for a reusable-instance pattern.
 
@@ -62,7 +62,7 @@ You convert proprietary document formats and web resources into Markdown using M
 - **"Pipe stdin into markitdown."** → `curl https://example.com/file.pdf | markitdown -x pdf > out.md`. Always pass `-x` (and/or `-m`) when the source has no filename hint — Magika can guess wrong on heavily-stripped binaries.
 - **"Wire up `markitdown-mcp` to OpenCode."** → `pip install 'markitdown-mcp==0.0.1a4'`, then add an entry to `opencode.json` / `~/.config/opencode/opencode.json` (snippet in `references/mcp-server.md`). Restart the harness. Verify in OpenCode by inspecting the `mcp` tool list for `convert_to_markdown`.
 - **"OCR a scanned PDF."** → Set up Azure Document Intelligence (`pip install 'markitdown[az-doc-intel]==0.1.6'`, provision an Azure resource), then `markitdown scan.pdf -d -e "https://<resource>.cognitiveservices.azure.com/"`. See `references/azure-backends.md`.
-- **"Caption all images in a slide deck."** → Python only: `MarkItDown(llm_client=OpenAI(), llm_model="gpt-4o").convert("deck.pptx")`. Without `llm_client`, PPTX text is extracted but slide images are not captioned.
+- **"Caption all images in a slide deck."** → Python only: `MarkItDown(llm_client=OpenAI(), llm_model="<vision-capable model>").convert("deck.pptx")`. Without `llm_client`, PPTX text is extracted but slide images are not captioned.
 - **"Process an Outlook `.msg` export."** → `pip install 'markitdown[outlook]==0.1.6'`, then `markitdown email.msg`. Headers, body, and attachment names are preserved.
 - **"Process a `.zip` of mixed assets."** → MarkItDown recurses into the archive and concatenates per-file Markdown sections. Guard against zip bombs in untrusted input. See `references/formats.md`.
 

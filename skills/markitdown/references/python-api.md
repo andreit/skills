@@ -54,7 +54,7 @@ MarkItDown(
     enable_plugins=None,             # default False
     requests_session=None,           # supply your own requests.Session (cookies, retries, proxies)
     llm_client=None,                 # OpenAI-compatible client for image / slide captions
-    llm_model=None,                  # e.g. "gpt-4o"
+    llm_model=None,                  # a vision-capable model
     llm_prompt=None,                 # override the default caption prompt
     exiftool_path=None,              # path to exiftool; auto-discovered if None
     style_map=None,                  # Mammoth style map string for DOCX
@@ -171,7 +171,7 @@ from markitdown import MarkItDown
 
 md = MarkItDown(
     llm_client=OpenAI(),                            # any OpenAI-compatible client
-    llm_model="gpt-4o",
+    llm_model="<vision-capable model>",
     llm_prompt="Write a detailed caption for this image.",   # optional
 )
 print(md.convert("diagram.png").markdown)
