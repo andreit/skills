@@ -4,8 +4,8 @@
 # Usage:
 #   scripts/brief-check.sh <brief.md>
 #
-# Checks that the brief contains the required sections / fields. A brief is a
-# contract: no drafting without an agreed brief. Missing fields fail the lint.
+# Checks that the brief contains the required sections / fields. Use it for
+# full pages, campaigns, and sequences. Missing fields fail the lint.
 #
 # Required sections (case-insensitive, matched against H2/H3 headings or labeled
 # bold fields):

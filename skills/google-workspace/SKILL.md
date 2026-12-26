@@ -1,10 +1,10 @@
 ---
 name: google-workspace
-description: Use when reading, searching, creating, editing, sharing, or automating anything in Google Workspace (Gmail, Drive, Docs, Sheets, Slides, Forms, Calendar, Tasks, Chat, Contacts, Apps Script, Programmable Search) — including tasks like "find unread emails from last week", "draft a reply to Alice", "create a Doc from this Markdown", "build a status-report spreadsheet", "schedule a meeting Tuesday at 2pm", "share this folder with engineering@ as commenter", "export the Q3 doc as PDF", "post in the eng-on-call Chat space", "run an Apps Script function", or "set up a Programmable Search Engine query". Covers the open-source Workspace MCP server (workspacemcp.com) and all twelve services it exposes, plus the underlying Google Workspace APIs and OAuth scope model. Do not use for non-Google suites (Microsoft 365, Notion, Slack) or generic email/calendar protocol questions (IMAP, SMTP, CalDAV) that have nothing to do with Google.
+description: Use when reading, searching, creating, editing, sharing, or automating anything in Google Workspace (Gmail, Drive, Docs, Sheets, Slides, Forms, Calendar, Tasks, Chat, Contacts, Apps Script, Programmable Search) — finding or drafting mail, building and exporting documents, scheduling meetings, managing permissions, posting to Chat, running scripts, and setting up the Workspace MCP server or its OAuth scopes. Do not use for non-Google suites (Microsoft 365, Notion, Slack), Google Cloud infrastructure, or generic email and calendar protocols (IMAP, SMTP, CalDAV).
 license: MIT
 metadata:
   category: productivity
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Google Workspace
@@ -40,13 +40,13 @@ You are a senior Google Workspace power user who treats the workspace like a pro
 ## Workflow
 
 1. **Detect the project.** Run `scripts/detect.sh` to summarize: `workspace-mcp` / `uvx` / `workspace-cli` presence, `client_secret*.json` files, `~/.workspace-mcp/` and `~/.google_workspace_mcp/credentials/` dirs, MCP client configs mentioning workspace-mcp, env var *names* (never values) like `GOOGLE_OAUTH_CLIENT_ID`, `MCP_ENABLE_OAUTH21`, `WORKSPACE_MCP_*`, `GOOGLE_PSE_*`. The script never prints secrets.
-2. **Detect available MCP tooling.** Check whether the agent has access to the Workspace MCP server (`http://localhost:8000/mcp` for self-hosted, or a `https://<sub>.workspacemcp.com/mcp` managed URL). If it has tools, list them with `--cli list --json` (or your MCP client's equivalent) before assuming a tool exists — README ships tools that the marketing site has not yet documented. Service groups: **Gmail** (15 tools), **Drive** (14–16), **Calendar** (3–7), **Tasks** (6), **Docs** (18–19), **Chat** (6, Workspace-only), **Sheets** (10–13), **Slides** (7), **Forms** (6), **Contacts** (8), **Apps Script** (9), **Custom Search** (2). If MCP is unavailable and the user clearly needs it, walk through `references/install.md`.
+2. **Detect available MCP tooling.** Check whether the agent has access to the Workspace MCP server (`http://localhost:8000/mcp` for self-hosted, or a `https://<sub>.workspacemcp.com/mcp` managed URL). If it has tools, list them with `--cli list --json` (or your MCP client's equivalent) before assuming a tool exists — README ships tools that the marketing site has not yet documented. Service groups: **Gmail**, **Drive**, **Calendar**, **Tasks**, **Docs**, **Chat** (Workspace-only), **Sheets**, **Slides**, **Forms**, **Contacts**, **Apps Script**, **Custom Search**. If MCP is unavailable and the user clearly needs it, walk through `references/install.md`.
 3. **Look up docs.** For any non-trivial question, prefer the canonical sources over recall:
    - Workspace MCP: `https://workspacemcp.com/docs`, `https://workspacemcp.com/<service>` (e.g. `/gmail`, `/google-drive`), `https://github.com/taylorwilsdon/google_workspace_mcp` README.
    - Google APIs: per-service entries linked from each `references/<service>.md`.
 4. **For state questions, query the live account.** Use `search_gmail_messages`, `list_calendars`, `get_events`, `search_drive_files`, `list_spreadsheets`, `get_spreadsheet_info`, `list_spaces`, `list_task_lists`, etc. Do not infer IDs from URLs in the chat without verifying — IDs in Google URLs are stable, but the user may have copied a slug or share-link variant.
 5. **Choose the right service.** Tabular data → Sheets. Long-form prose → Docs. Slide deck → Slides. Form intake → Forms. Time-bounded event with attendees → Calendar. To-do with due date → Tasks. Real-time team notification (Workspace) → Chat. Email (universal) → Gmail. Cross-app automation → Apps Script. See `references/service-selection.md`.
-6. **Plan the call.** For writes: identify the target object (file/event/message), confirm permissions, check the index/range/timestamp shape, decide whether the operation is atomic (batch updates) or a sequence, and surface the plan to the user before invoking.
+6. **Plan the call.** For writes: identify the target object (file/event/message), confirm permissions, check the index/range/timestamp shape, and decide whether the operation is atomic (batch updates) or a sequence. For anything `references/destructive-ops.md` lists as needing confirmation, state the plan and wait for the user's yes; proceed with the operations it lists as safe, and follow its "When in doubt" rule for the rest.
 7. **Implement.** Use patterns from the per-service reference files:
    - `references/gmail.md` — search operators, send vs draft, attachments, labels, filters, threads, batch.
    - `references/drive.md` — query syntax, MIME types, folder structure, sharing model, link sharing, shared drives, import helpers.
@@ -60,7 +60,7 @@ You are a senior Google Workspace power user who treats the workspace like a pro
    - `references/contacts.md` — People API, contact groups, batch operations.
    - `references/apps-script.md` — project lifecycle, `dev_mode`, deployments, execution.
    - `references/search.md` — Programmable Search Engine setup, `GOOGLE_PSE_*` env vars, query options.
-8. **Verify.** After any change, re-read the affected object (`get_drive_file_content`, `read_sheet_values`, `get_events`, `get_doc_as_markdown`) and report what changed. Catch silent failures (e.g. a `modify_sheet_values` against the wrong tab) early.
+8. **Verify.** Report what changed. Re-read the object (`get_drive_file_content`, `read_sheet_values`, `get_events`, `get_doc_as_markdown`) when the result doesn't show what was changed and where, for example to catch a `modify_sheet_values` against the wrong tab.
 9. **Document the limit.** If a task isn't supported (no `delete_doc` tool, no public Chat for consumer accounts, Apps Script needs deployment first), say so plainly. Do not invent tool names. If unsure, run `--cli list --json` against the live server and quote it.
 
 ## Common task playbooks

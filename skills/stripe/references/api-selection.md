@@ -44,7 +44,7 @@ The most common architectural mistake is reaching for the wrong API. Stripe has 
 - **Tokens API** for new card capture. Use Payment Element + Intents.
 - **Card Element** for new integrations. Migrate to Payment Element.
 - **Payment Element in card-only mode**. The whole point is dynamic methods — use it as designed.
-- **`type: 'standard' | 'express' | 'custom'`** when creating Connect accounts. Use Accounts v2 controller properties.
+- **`type: 'standard' | 'express' | 'custom'`** when creating Connect accounts. Use Accounts v2 with `defaults.responsibilities` and `dashboard`.
 - **`payment_method_types`** in any create call. The only exception is Terminal (in-person), which requires `['card_present']` (and `['card_present', 'interac_present']` in Canada).
 - **`plan` object** in the Billing API. Use `Price` instead.
 
@@ -74,7 +74,7 @@ Bring these in only when they map to a real requirement, not as a default:
 | Card Element | Payment Element | `https://docs.stripe.com/payments/payment-element/migration.md` |
 | `createPaymentMethod` / `createToken` | Confirmation Tokens | `https://docs.stripe.com/payments/finalize-payments-on-the-server.md` |
 | Payment Intent + Elements | Checkout Sessions + Payment Element (`ui_mode: 'custom'`) | `https://docs.stripe.com/payments/payment-element/migration-ewcs.md` |
-| Connect v1 `type` accounts | Accounts v2 (controller properties) | `https://docs.stripe.com/connect/accounts-v2.md` |
+| Connect v1 `type` accounts | Accounts v2 (`defaults.responsibilities`, `dashboard`) | `https://docs.stripe.com/connect/accounts-v2.md` |
 | `plan` object | `Price` object | `https://docs.stripe.com/billing/migration/migrating-prices.md` |
 
 ## Authoritative references

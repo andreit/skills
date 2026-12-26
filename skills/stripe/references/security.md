@@ -133,7 +133,7 @@ See `https://support.stripe.com/questions/protecting-against-compromised-api-key
 
 ## Connect-specific security
 
-- **Account "type" choice has security implications.** With Accounts v2 + controller properties, configure `controller.losses.payments` and `controller.requirement_collection` explicitly. The platform absorbs liability whenever `controller.losses.payments: 'application'` — make sure that's intentional.
+- **Account "type" choice has security implications.** With Accounts v2, set `defaults.responsibilities` and `dashboard` explicitly. The platform absorbs negative balances whenever `losses_collector` is `'application'`, and must also collect KYC information if `dashboard` is `'none'` — make sure that's intentional.
 - **Stripe-hosted onboarding > custom.** Custom onboarding requires the platform to handle KYC PII, increasing regulatory burden.
 - **`stripeAccount` header** scopes API calls to a connected account. Treat the value like a user ID — never inject it from unverified client input without authorization.
 

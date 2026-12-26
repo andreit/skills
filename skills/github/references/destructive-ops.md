@@ -42,7 +42,7 @@ Grouped by surface. "How to undo" is best-effort; some ops are irreversible.
 | Merge with `--admin` bypass | `gh pr merge <n> --squash --admin` | Same as above; bypass audit-logged |
 | Auto-merge queue | `gh pr merge <n> --squash --auto` | `gh pr merge <n> --disable-auto` before merge; after merge, revert |
 | Close without merging | `gh pr close <n>` | `gh pr reopen <n>` (unless branch deleted) |
-| Delete a review | MCP `pull_request_review_write` with `event: DELETE` (pending only) | Cannot delete a submitted review; can dismiss it: `gh api -X PUT /repos/{owner}/{repo}/pulls/<n>/reviews/<id>/dismissals` |
+| Delete a review | MCP `pull_request_review_write` with `method: delete_pending` (pending only) | Cannot delete a submitted review; can dismiss it: `gh api -X PUT /repos/{owner}/{repo}/pulls/<n>/reviews/<id>/dismissals` |
 | Dismiss a review | `gh api -X PUT /repos/{owner}/{repo}/pulls/<n>/reviews/<id>/dismissals -f message="..." -f event=DISMISS` | Reviewer must re-review |
 | Delete a review comment (inline) | `gh api -X DELETE /repos/{owner}/{repo}/pulls/comments/<id>` | **Not undoable** |
 | Revert a merged PR | `gh pr revert <n>` (opens a revert PR) | Merge another PR that undoes the revert |

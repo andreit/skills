@@ -7,7 +7,7 @@
 
 ---
 
-A copy brief is a **contract**. No drafting without sign-off on every section below. Run `scripts/brief-check.sh` to validate before drafting.
+A copy brief is a **contract**. For full pages, campaigns, and sequences, settle every section below and run `scripts/brief-check.sh` before drafting.
 
 The brief exists to force you to answer the hard questions upstream — *before* writing copy, where it's cheap to fix.
 

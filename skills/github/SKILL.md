@@ -4,7 +4,7 @@ description: Use when working with GitHub as a platform — repositories, issues
 license: MIT
 metadata:
   category: engineering
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # GitHub
@@ -46,14 +46,14 @@ You are a senior open-source maintainer and platform engineer who ships via GitH
    - `references/actions-runtime.md` — listing/triggering/watching workflow runs, downloading artifacts, tailing logs, re-running failed jobs.
    - `references/actions-authoring.md` — workflow YAML shape, triggers, matrices, permissions/`GITHUB_TOKEN`, reusable workflows and composite actions, secrets and environments.
    - `references/security.md` — Dependabot, code scanning (CodeQL), secret scanning, repository/global security advisories, Copilot Autofix.
-7. **Verify.** After every write, re-read the affected object (`get_pull_request`, `gh issue view`, `gh run view`, `gh release view`) and report what changed and its new URL. Catch silent failures (wrong repo, wrong branch, wrong ref) early.
+7. **Verify.** Report what changed and its URL from the write's own result. Re-read the object (`pull_request_read`, `gh issue view`, `gh run view`, `gh release view`) when the result doesn't confirm the outcome, as with workflow dispatch, auto-merge, or a command that prints nothing.
 8. **Report the constraint.** If a task isn't achievable — MCP lacks the tool and `gh` needs a scope the user hasn't granted, or the repo is archived, or the branch has a required-check gate, or the operation is admin-only — say so plainly. Do not invent a workaround that violates repo policy or silently escalates permissions.
 
 ## Common task playbooks
 
-- **"Create an issue with labels and a milestone."** MCP `issue_write` (action `create`) with `labels: [...]`, `milestone`, `assignees`; or `gh issue create --title ... --body ... --label bug,triage --milestone "Q3" --assignee @me`.
+- **"Create an issue with labels and a milestone."** MCP `issue_write` (`method: create`) with `labels: [...]`, `milestone`, `assignees`; or `gh issue create --title ... --body ... --label bug,triage --milestone "Q3" --assignee @me`.
 - **"Open a PR from this branch."** Push the branch first, then `gh pr create --fill --draft` (draft by default; `gh pr ready <num>` when done); or MCP `create_pull_request` with `head` and `base`. Confirm the base branch is correct.
-- **"Review PR 123."** MCP `pull_request_read` (get, get_diff, get_files, get_reviews, get_status in one polymorphic call), then `pull_request_review_write` (`approve` / `comment` / `request_changes`); or `gh pr diff 123` → `gh pr review 123 --approve` / `--request-changes -b "..."`.
+- **"Review PR 123."** MCP `pull_request_read` (one `method` per call: `get`, `get_diff`, `get_files`, `get_reviews`, `get_status`), then `pull_request_review_write` with `method: create` and `event: APPROVE`, `COMMENT`, or `REQUEST_CHANGES`; or `gh pr diff 123` → `gh pr review 123 --approve` / `--request-changes -b "..."`.
 - **"Merge this PR."** Confirm strategy explicitly (`--merge` / `--squash` / `--rebase`); prefer `gh pr merge N --squash --delete-branch`. For gated PRs, `--auto` queues on required checks. Never merge without user confirmation.
 - **"Trigger the CI workflow on main with these inputs."** `gh workflow run <file.yml> --ref main -f env=prod -f version=1.2.3`; then `gh run watch $(gh run list --workflow=<file.yml> --limit 1 --json databaseId --jq '.[0].databaseId') --exit-status`.
 - **"Debug a failed run."** `gh run view <run-id> --log-failed`, or MCP `get_job_logs` with `failed_only: true, return_content: true, tail_lines: 200`. Cross-reference against `actions_get` → `get_workflow_run_usage` for timing.

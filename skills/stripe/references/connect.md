@@ -7,7 +7,7 @@ Stripe Connect is for businesses that move money to other parties: SaaS platform
 In order:
 
 1. `https://docs.stripe.com/connect/how-connect-works.md` — onboarding, account management, payments, payouts, platform tools.
-2. `https://docs.stripe.com/connect/accounts-v2.md` — the current account model and controller properties.
+2. `https://docs.stripe.com/connect/accounts-v2.md` — the current account model.
 3. `https://docs.stripe.com/connect/saas-platforms-and-marketplaces.md` — choosing an integration shape.
 4. `https://docs.stripe.com/connect/interactive-platform-guide.md` — guided decision tree.
 5. `https://docs.stripe.com/connect/charges.md` — how funds move (destination vs direct charges).
@@ -24,7 +24,7 @@ const account = await stripe.v2.core.accounts.create({
   defaults: {
     responsibilities: {
       losses_collector: 'stripe',           // who pays for fraud/disputes
-      fees_collector: 'application',        // platform pays processing fees
+      fees_collector: 'application',        // platform collects fees from the account, pays Stripe
     },
   },
   dashboard: 'full',                        // 'full' | 'express' | 'none'
@@ -38,18 +38,20 @@ const account = await stripe.v2.core.accounts.create({
 
 The `defaults`, `dashboard`, and `configuration` fields replace the legacy `type` parameter. See `https://docs.stripe.com/connect/accounts-v2/connected-account-configuration.md`.
 
-## Controller properties — describe what the account can do
+## Account properties — describe what the account can do
 
-Instead of "Standard / Express / Custom" labels, configure each dimension explicitly:
+Instead of "Standard / Express / Custom" labels, configure each dimension explicitly. The `controller.*` names are the Accounts v1 equivalents:
 
-| Property | Values | Controls |
-|---|---|---|
-| `controller.losses.payments` | `'application'` (platform liable) / `'stripe'` (Stripe liable) | Negative-balance liability |
-| `controller.fees.payer` | `'application'` (platform) / `'account'` (connected) | Who pays Stripe fees |
-| `controller.stripe_dashboard.type` | `'full'` / `'express'` / `'none'` | Dashboard access |
-| `controller.requirement_collection` | `'application'` (platform) / `'stripe'` | Who collects onboarding info |
+| Accounts v2 property | Values | Accounts v1 property | Controls |
+|---|---|---|---|
+| `defaults.responsibilities.losses_collector` | `application` (platform liable) / `stripe` | `controller.losses.payments` | Negative-balance liability |
+| `defaults.responsibilities.fees_collector` | `application` (platform) / `stripe` (from the connected account) | `controller.fees.payer` (`stripe` is `account` in v1) | Who collects payment fees on direct charges |
+| `dashboard` | `full` / `express` / `none` | `controller.stripe_dashboard.type` | Dashboard access |
+| `defaults.responsibilities.requirements_collector` (read-only; follows from `losses_collector` and `dashboard`) | `application` (platform) / `stripe` | `controller.requirement_collection` | Who collects onboarding info |
 
-Describe accounts to users by these properties, not by legacy type names. "An account where Stripe handles losses and the platform pays fees and the user has Express dashboard access" is precise; "an Express account" is ambiguous.
+Responsibilities can't be changed after the merchant configuration is added. If `losses_collector` is `application`, `fees_collector` must be too; `dashboard: 'express'` requires `application` for both.
+
+Describe accounts to users by these properties, not by legacy type names. "An account where the platform covers losses and collects fees, with Express Dashboard access" is precise; "an Express account" is ambiguous.
 
 ## Onboarding
 

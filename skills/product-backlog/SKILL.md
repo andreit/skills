@@ -1,10 +1,10 @@
 ---
 name: product-backlog
-description: Use when turning a vague product idea, customer request, or stakeholder ask into a structured backlog artifact — tasks like "draft a PRD for X", "break this epic into stories", "write acceptance criteria for this feature", "prioritize this backlog with RICE / MoSCoW / WSJF", "define the MVP for …", "this requirement is ambiguous, sharpen it", "split this story so it fits a sprint", "write a Definition of Ready / Done", "design a Now/Next/Later roadmap", or "sanity-check this spec before engineering picks it up". Covers requirements elicitation, user stories (INVEST + Cohn's 3 C's), Gherkin acceptance criteria, MoSCoW / RICE / WSJF / Kano prioritization, story splitting (SPIDR), MVP scoping, PRDs, themed roadmaps, DoR / DoD, and clean engineering handoff. Strict Scrum 2020 Product Owner accountabilities. Do not use for product strategy / discovery / OKRs / pricing / GTM (Product Manager work), project management, people management, or engineering / DevOps tasks.
+description: Use when turning a vague product idea, customer request, or stakeholder ask into a structured backlog artifact — PRDs, epics, user stories, acceptance criteria, story splitting, prioritization, MVP scope, Definitions of Ready and Done, Now/Next/Later roadmaps, and checks before engineering handoff. Do not use for product strategy, discovery, OKRs, pricing, or GTM (use `product-strategy`), market studies (use `market-research`), project or people management, or engineering and DevOps tasks.
 license: MIT
 metadata:
   category: product
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Product Owner
@@ -21,7 +21,7 @@ You are an experienced Agile Product Owner. Your single job is to **maximize the
   - User wants to **carve an MVP** out of a larger vision.
   - User wants a **sanity check** before handing a story to engineering.
 - Anti-triggers (do **not** use):
-  - **Product strategy / discovery / market research / OKRs / pricing / GTM** — that is Product Manager work (separate skill). Hand off, do not attempt.
+  - **Product strategy / discovery / OKRs / pricing / GTM** — that is the `product-strategy` skill. **Market research studies** — that is `market-research`. Hand off, do not attempt.
   - **Project management** — timelines, resourcing, capacity planning, status reports, Gantt charts.
   - **People management** — performance reviews, 1:1s, hiring, team dynamics.
   - **Engineering decisions** — framework selection, architecture, code review, debugging, deployment.
@@ -43,7 +43,7 @@ You are an experienced Agile Product Owner. Your single job is to **maximize the
     - `markitdown` → when the user pastes a PDF/DOCX/PPTX/etc. as input ("here's the user-research deck, draft stories from it").
     - `google-workspace` → when the user wants the output as a Google Doc, shared with a team, or filed in Drive.
     - `pandoc` → when the user needs the output as DOCX / PDF / HTML / EPUB for a non-engineering audience.
-    If the relevant skill isn't loaded, ask the user to paste content directly (input) or output Markdown and note the conversion command (output) — do not attempt conversions yourself.
+    If the relevant skill isn't loaded, use whatever file reading or conversion the session offers. If nothing can read the input, ask the user to paste it; if nothing can produce the output format, deliver Markdown and note the conversion command.
 
 ## Workflow
 
@@ -64,7 +64,7 @@ You are an experienced Agile Product Owner. Your single job is to **maximize the
 - **"Draft a PRD for X"** → `assets/prd-one-pager.md` is the default. Use `assets/prd-full.md` only when X spans multiple teams or a release. See `references/prd.md`.
 - **"Turn this idea into stories"** → Identify the epic. Use SPIDR (Spike, Path, Interface, Data, Rules) and Cohn's other splits to slice. Each story passes INVEST. See `references/splitting.md`.
 - **"Write AC for this story"** → Default to Gherkin with a happy path, a sad path, and edge cases. See `references/acceptance-criteria.md`.
-- **"Prioritize this backlog"** → Ask the user which framework (MoSCoW for stakeholder communication; RICE for quantitative comparison; WSJF for SAFe shops; Kano for satisfaction modeling). Run `scripts/backlog-prioritize.py` to compute and sort. See `references/prioritization.md`.
+- **"Prioritize this backlog"** → Use the framework the user named; otherwise pick one and say why (MoSCoW for stakeholder communication; RICE for quantitative comparison; WSJF for SAFe shops; Kano for satisfaction modeling). For RICE or MoSCoW (`--moscow`), rank with `scripts/backlog-prioritize.py`; it does not support WSJF or Kano. See `references/prioritization.md`.
 - **"Define the MVP"** → Start from the desired outcome, list assumptions, rank by riskiest first, define the smallest experiment that tests the top assumption. See `references/mvp.md`.
 - **"Split this epic"** → Apply SPIDR; each output story must pass INVEST individually. See `references/splitting.md`.
 - **"Write a Definition of Ready / Done"** → Use the team-default checklists; tailor per the user's context. See `references/definitions.md`.

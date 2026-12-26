@@ -31,9 +31,8 @@ Docs: `https://help.myportfolio.com/hc/en-us/categories/360002319433-Pages-Conte
 Add modules from the page's insert/add control. Core modules:
 
 - **Image** — single image; supports alt text (set it for SEO/accessibility).
-- **Text** — rich-text block. **Not Markdown.** Prep copy with the `markitdown`
-  skill, paste as plain text, then apply headings/bold/links/lists via the
-  module's formatting toolbar.
+- **Text** — rich-text block. **Not Markdown.** Paste plain text, then apply
+  headings/bold/links/lists via the module's formatting toolbar.
 - **Photo Grid** — responsive multi-image grid; upload from computer or Lightroom.
   The most common way to show visual work.
 - **Video** — hosted/embedded video (e.g. YouTube/Vimeo).
@@ -54,13 +53,13 @@ Add modules from the page's insert/add control. Core modules:
   overlay, aspect ratio, columns, and spacing are theme/collection-level (see
   `design-and-theme.md`).
 
-## Content-prep handoff (Markdown → Portfolio)
+## Content prep (source document → Portfolio)
 
-1. Use the `markitdown` skill to convert/clean source material into tidy Markdown.
-2. Strip to the text you want; Portfolio's Text module won't render Markdown
-   syntax.
+1. If the source is a document, extract its text, with the `markitdown` skill if
+   available.
+2. Reduce it to plain text; Portfolio's Text module won't render Markdown syntax.
 3. Paste plain text into the Text module and format via the toolbar.
-4. For images referenced in the Markdown, upload them into Image/Photo Grid
+4. For images in the source, upload them into Image/Photo Grid
    modules separately.
 
 ## Other content
