@@ -47,4 +47,12 @@ lint --write-marketplace >/dev/null 2>&1 || true
 expect "double-quoted escapes are decoded" 0 'Use when "quoted" text appears.' \
   python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["plugins"][0]["description"])' "$r/.claude-plugin/marketplace.json"
 
+long=$(printf '%0600d' 0)
+write_skill "description: Use when testing — $long" "$(meta engineering 1.0.1)"
+lint --write-marketplace >/dev/null 2>&1 || true
+expect "plugin description stops at the first dash" 0 'Use when testing.' \
+  python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["plugins"][0]["description"])' "$r/.claude-plugin/marketplace.json"
+write_skill "description: Use when testing $long" "$(meta engineering 1.0.1)"
+expect_has "plugin description over 500 chars fails" 1 "(max 500)" lint --write-marketplace
+
 finish

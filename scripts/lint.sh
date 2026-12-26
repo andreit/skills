@@ -18,6 +18,8 @@ Checks:
   - metadata.category is one of CATEGORIES; metadata.version is MAJOR.MINOR.PATCH.
   - A skill changed since the merge-base with $LINT_BASE (default origin/main)
     has a new metadata.version.
+  - The plugin description (skill description up to the first ' — ') is <=500
+    chars, claude.ai's limit.
   - .claude-plugin/marketplace.json lists exactly one plugin per skill, built
     from the frontmatter. `--write-marketplace` regenerates it.
 """
@@ -42,6 +44,7 @@ SKILLS = ROOT / "skills"
 TESTS = ROOT / "tests"
 SHELLCHECK = shutil.which("shellcheck")
 TEST_TIMEOUT = 120  # seconds per tests/<name>.sh
+MAX_PLUGIN_DESC = 500  # claude.ai warns on longer plugin descriptions at marketplace sync
 MARKETPLACE = ROOT / ".claude-plugin" / "marketplace.json"
 # Marketplace categories, set per skill as `metadata.category`; /plugin groups by them.
 CATEGORIES = {"engineering", "web-stack", "design", "documents", "product", "productivity"}
@@ -234,6 +237,10 @@ def lint_skill(skill_dir: Path) -> dict[str, object]:
             err(f"{where}: description length {len(desc)} out of bounds (1-1024)")
         if "TODO" in desc or "..." in desc:
             warn(f"{where}: description still contains placeholder text")
+        n = len(plugin_description(desc))
+        if n > MAX_PLUGIN_DESC:
+            err(f"{where}: plugin description is {n} chars (max {MAX_PLUGIN_DESC}); "
+                f"put ' — ' after a short opening summary in the description")
 
     # metadata must be string-to-string
     md = fm.get("metadata")
@@ -290,6 +297,14 @@ def lint_skill(skill_dir: Path) -> dict[str, object]:
     return fm
 
 
+def plugin_description(desc: str) -> str:
+    """The skill description's opening summary: everything before the first ' — '.
+
+    People browsing plugins read this; the model routes on the full text in SKILL.md.
+    """
+    return desc.split(" — ", 1)[0].rstrip(".") + "."
+
+
 def build_marketplace(skills: dict[str, dict[str, object]]) -> str:
     """The marketplace manifest: one plugin per skill, so users install only what they pick.
 
@@ -305,7 +320,7 @@ def build_marketplace(skills: dict[str, dict[str, object]]) -> str:
             {
                 "name": name,
                 "source": f"./skills/{name}",
-                "description": fm.get("description", ""),
+                "description": plugin_description(fm.get("description", "")),
                 "category": fm.get("metadata", {}).get("category", ""),
                 "version": fm.get("metadata", {}).get("version", ""),
                 **({"license": fm["license"]} if "license" in fm else {}),
