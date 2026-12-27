@@ -24,7 +24,7 @@
     {
       "name": "explain-pr",
       "source": "./skills/explain-pr",
-      "description": "Use when someone wants to understand a pull request or local branch.",
+      "description": "Use when someone wants to understand a pull request or local branch before approving it, especially in code, languages, or frameworks they don't know well.",
       "category": "engineering",
       "version": "1.0.1",
       "license": "MIT"
