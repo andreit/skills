@@ -17,14 +17,14 @@ if command -v markitdown >/dev/null 2>&1; then
   VER=$(markitdown --version 2>/dev/null | head -n1 || echo "unknown")
   echo "markitdown cli: $VER"
 else
-  echo "markitdown cli: not installed (install: pip install 'markitdown[all]==0.1.6')"
+  echo "markitdown cli: not installed (install: pip install 'markitdown[all]==0.1.10')"
 fi
 
 # MCP server presence
 if command -v markitdown-mcp >/dev/null 2>&1; then
   echo "markitdown-mcp: present"
 else
-  echo "markitdown-mcp: not installed (install: pip install 'markitdown-mcp==0.0.1a4')"
+  echo "markitdown-mcp: not installed (install: pip install 'markitdown-mcp==0.0.1a9')"
 fi
 
 # Python version
