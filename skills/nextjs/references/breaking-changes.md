@@ -15,6 +15,7 @@ Always confirm the project's Next.js version (`package.json` → `next`) before 
 - **Turbopack stable** for production builds in addition to dev.
 - **Built-in MCP endpoint** at `/_next/mcp` — no extra config beyond installing `next-devtools-mcp` in `.mcp.json`.
 - **Image defaults updated** (formats, sizes, optimization). Check `next.config.images` after upgrading.
+- **`middleware.ts` is deprecated; use `proxy.ts`.** Rename the file and its `middleware` export to `proxy`. Proxy runs on the Node.js runtime only, and setting `runtime` in it throws an error. Keep `middleware.ts` if the code needs the Edge runtime.
 - **Deprecated/removed APIs** cleared out by the codemod.
 
 Always run the **official codemod first** before manual fixes:

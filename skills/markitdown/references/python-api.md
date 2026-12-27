@@ -206,18 +206,26 @@ Plugin packages export a `markitdown.plugin` entry point and are loaded when `en
 |---|---|
 | `UnsupportedFormatException` | No converter accepted the stream |
 | `FileConversionException` | At least one converter accepted but all failed; inspect `.attempts` for per-converter tracebacks |
-| `MissingDependencyException` | A converter accepted but the relevant extra is not installed (e.g. PDF without `[pdf]`) |
+| `MissingDependencyException` | The extra a converter needs is not installed (e.g. PDF without `[pdf]`). `convert*()` reports it inside `FileConversionException.attempts` |
 | `MarkItDownException` | Base class for all of the above |
 | `FailedConversionAttempt` | One entry inside `FileConversionException.attempts` |
 
 ```python
-from markitdown import MarkItDown, MissingDependencyException, UnsupportedFormatException
+from markitdown import (
+    FileConversionException,
+    MarkItDown,
+    MissingDependencyException,
+    UnsupportedFormatException,
+)
 
 md = MarkItDown()
 try:
     result = md.convert("scan.pdf")
-except MissingDependencyException as e:
-    print("install with: pip install 'markitdown[pdf]==0.1.10'", e)
+except FileConversionException as e:
+    if any(issubclass(a.exc_info[0], MissingDependencyException) for a in e.attempts or []):
+        print("install with: pip install 'markitdown[pdf]==0.1.10'")
+    else:
+        raise
 except UnsupportedFormatException:
     print("unsupported file type")
 ```

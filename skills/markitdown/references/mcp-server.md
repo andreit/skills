@@ -31,8 +31,8 @@ The MCP server is intentionally minimal. Anything not in the table below require
 | Feature | CLI | MCP |
 |---|---|---|
 | Local files | path arg or stdin | only via `file://` URI |
-| HTTP(S) URLs | not directly | yes |
-| `data:` URIs | not via flag | yes |
+| HTTP(S) URLs | path arg | yes |
+| `data:` URIs | path arg | yes |
 | Stdin streaming | yes | no |
 | Hints (`-x`, `-m`, `-c`) | yes | no |
 | Azure Document Intelligence | `-d -e <endpoint>` | **no** |

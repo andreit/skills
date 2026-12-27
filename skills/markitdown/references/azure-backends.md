@@ -114,7 +114,7 @@ When `cu_analyzer_id` is `None`, Content Understanding picks a prebuilt analyzer
 | File type | Prebuilt analyzer |
 |---|---|
 | Documents (PDF, DOCX, etc.) | `prebuilt-documentSearch` |
-| Images | `prebuilt-imageSearch` |
+| Images | `prebuilt-documentSearch` |
 | Audio | `prebuilt-audioSearch` |
 | Video | `prebuilt-videoSearch` |
 

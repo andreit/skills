@@ -14,7 +14,7 @@ Default for any Next.js work on v13+. Lives under `app/`.
 | `not-found.tsx` | Rendered when `notFound()` is called. |
 | `route.ts` | Route Handler (HTTP method exports: `GET`, `POST`, …). Mutually exclusive with `page.tsx` at the same segment. |
 | `default.tsx` | Fallback for parallel route slots that did not match. |
-| `middleware.ts` | Project-level middleware. Sits at the project root (not in `app/`). |
+| `proxy.ts` | Runs before a request reaches a route; exports a `proxy` function. Sits next to `app/`, at the project root or in `src/`. Next.js 15 and earlier call it `middleware.ts`. |
 
 ## Dynamic segments
 
