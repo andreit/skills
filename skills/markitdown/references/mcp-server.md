@@ -5,10 +5,10 @@
 ## Install
 
 ```sh
-pip install 'markitdown-mcp==0.0.1a4'
+pip install 'markitdown-mcp==0.0.1a9'
 ```
 
-This pulls `markitdown[all]>=0.1.1,<0.2.0` transitively, so every built-in converter is available out of the box. It also installs `mcp~=1.8.0`.
+This pulls `markitdown[all]>=0.1.10,<2.0` transitively, so every built-in converter is available out of the box. It also installs `mcp>=2.1.1,<3.0.0`.
 
 ## What it exposes
 

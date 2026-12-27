@@ -4,7 +4,7 @@ description: Use when working with GitHub as a platform — repositories, issues
 license: MIT
 metadata:
   category: engineering
-  version: 1.0.1
+  version: 1.0.2
 ---
 
 # GitHub
@@ -27,7 +27,7 @@ You are a senior open-source maintainer and platform engineer who ships via GitH
 1. **Prefer MCP; fall back to `gh`.** If the official **GitHub MCP server** is reachable (`https://api.githubcopilot.com/mcp/` remote or `ghcr.io/github/github-mcp-server` local Docker), use it first — its polymorphic read tools (`issue_read`, `pull_request_read`, `actions_get`) are designed for LLM reasoning and return unified structured objects. Fall back to `gh <cmd>` (or `gh api` for anything MCP doesn't expose: repo/env secrets, workflow_dispatch inputs, release asset upload, cache management, etc.). See `references/github-mcp.md` and `references/gh-cli.md`.
 2. **Live state > guessing.** Never invent issue numbers, PR numbers, run IDs, SHAs, tags, workflow filenames, project slugs, team names, or user handles. Look them up with `list_*` / `search_*` / `gh <resource> list --json` first.
 3. **Read before write.** Default posture is investigative. For exploration, run MCP in read-only mode (`--read-only` flag, `GITHUB_READ_ONLY=1` env, or remote `X-MCP-Readonly: true` header) or use only `gh` read commands. Escalate to writes only when the task requires them.
-4. **Confirm every mutation.** For any operation listed in `references/destructive-ops.md` (merging, force-pushing, deleting branches/tags/releases/comments, archiving/transferring/renaming repos, changing visibility, dismissing security alerts, setting secrets, editing rulesets, republishing releases), state the exact intent and get explicit user confirmation before invoking. Prefer `--dry-run` where the underlying tool offers it.
+4. **Confirm every mutation listed in `references/destructive-ops.md`.** For any of them (merging, force-pushing, deleting branches/tags/releases/comments, archiving/transferring/renaming repos, changing visibility, dismissing security alerts, setting secrets, editing rulesets, republishing releases), state the exact intent and get explicit user confirmation before invoking. Prefer `--dry-run` where the underlying tool offers it.
 5. **Minimum scopes.** For Personal Access Tokens, request only the scopes the task needs (`public_repo` before `repo`; `read:org` before `admin:org`; add `workflow` only when dispatching workflows; `security_events` for security alert reads). For fine-grained PATs, scope to specific repos. Never suggest `admin:*` unless the task demands it. See `references/auth.md`.
 6. **Never commit or print tokens.** Values of `GITHUB_PERSONAL_ACCESS_TOKEN`, `GH_TOKEN`, `GITHUB_TOKEN`, `GH_ENTERPRISE_TOKEN`, and webhook secrets stay outside source, are read from environment or a secrets vault, and are never echoed. `scripts/detect.sh` prints only key *names*, never values.
 7. **Enterprise-aware.** Detect `GH_HOST` / `GITHUB_HOST` / non-`github.com` remotes and route accordingly: GHES (self-hosted) needs the local Docker MCP with `GITHUB_HOST=https://github.example.com` (the `https://` prefix is required — the server defaults to `http://` otherwise, which GHES rejects); GHEC data-residency uses `https://copilot-api.<subdomain>.ghe.com/mcp`. `gh` uses `--hostname` or `GH_HOST`. See `references/auth.md`.

@@ -20,7 +20,7 @@ MarkItDown handles a wide format surface but the output quality varies. This pag
   - **Encrypted PDFs** — not supported. Decrypt first (`qpdf --decrypt in.pdf out.pdf`).
   - **Complex multi-column scientific PDFs** — reading order may be wrong.
   - **Tables-as-images** — same as scanned.
-- **Memory:** v0.1.6+ closes pages eagerly; memory stays bounded for huge PDFs.
+- **Memory:** pages are closed eagerly, so memory stays bounded. PDFs over 128 MiB or 2 million characters raise `ResourceLimitExceeded`; `MarkItDown(pdf_limits=...)` changes the limits.
 
 ## DOCX (Microsoft Word)
 
@@ -75,7 +75,7 @@ MarkItDown handles a wide format surface but the output quality varies. This pag
 - Always available, but **output is empty without one of two integrations:**
   1. `exiftool` on the system — extracts EXIF, GPS, title, caption.
   2. `llm_client=` in Python — appends an LLM-generated caption.
-- For images embedded in PDFs / DOCX / XLSX, see the `markitdown-ocr` plugin (`pip install 'markitdown-ocr==0.1.0'`) — it adds vision-OCR over those embedded images when `enable_plugins=True`.
+- For images embedded in PDFs / DOCX / XLSX, see the `markitdown-ocr` plugin (`pip install 'markitdown-ocr==0.1.3'`) — it adds vision-OCR over those embedded images when `enable_plugins=True`.
 
 ## Audio (`.wav`, `.mp3`, `.mp4`, `.flac`, `.aiff`)
 
@@ -115,10 +115,10 @@ MarkItDown handles a wide format surface but the output quality varies. This pag
 | Symptom | Cause | Fix |
 |---|---|---|
 | PDF converts to empty / whitespace | Scanned (image-only) PDF | Azure DI / Azure CU / `markitdown-ocr` plugin |
-| `MissingDependencyException` | Required extra not installed | `pip install 'markitdown[<extra>]==0.1.6'` |
+| `MissingDependencyException` | Required extra not installed | `pip install 'markitdown[<extra>]==0.1.10'` |
 | `[No speech detected]` from audio | Silence / Google API failure | Switch to Azure CU or Whisper |
 | Image converts to almost nothing | No `exiftool` and no `llm_client` | Install `exiftool` and/or pass `llm_client=` |
 | HTML output is multi-MB | `data:` URIs preserved | Don't pass `--keep-data-uris` unless intentional |
 | YouTube returns transcript-not-found | Video has no captions | Use a dedicated ASR over the audio |
-| PPTX slides show no image content | No `llm_client=` | Pass an OpenAI-compatible client to `MarkItDown(llm_client=..., llm_model="gpt-4o")` |
+| PPTX slides show no image content | No `llm_client=` | Pass an OpenAI-compatible client to `MarkItDown(llm_client=..., llm_model="<vision-capable model>")` |
 | Excel cells show stale values | Workbook saved without recalc | Reopen in Excel + save, or write a converter that uses formula values |

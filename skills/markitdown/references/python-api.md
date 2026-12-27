@@ -54,7 +54,7 @@ MarkItDown(
     enable_plugins=None,             # default False
     requests_session=None,           # supply your own requests.Session (cookies, retries, proxies)
     llm_client=None,                 # OpenAI-compatible client for image / slide captions
-    llm_model=None,                  # e.g. "gpt-4o"
+    llm_model=None,                  # a vision-capable model
     llm_prompt=None,                 # override the default caption prompt
     exiftool_path=None,              # path to exiftool; auto-discovered if None
     style_map=None,                  # Mammoth style map string for DOCX
@@ -171,7 +171,7 @@ from markitdown import MarkItDown
 
 md = MarkItDown(
     llm_client=OpenAI(),                            # any OpenAI-compatible client
-    llm_model="gpt-4o",
+    llm_model="<vision-capable model>",
     llm_prompt="Write a detailed caption for this image.",   # optional
 )
 print(md.convert("diagram.png").markdown)
@@ -179,7 +179,7 @@ print(md.convert("diagram.png").markdown)
 
 Active for **images** (`.jpg`, `.jpeg`, `.png`) and **PowerPoint** (slide-embedded images). Other formats ignore `llm_client`. The converter base64-encodes the image, sends a vision request, and appends a `# Description:` block after the EXIF/metadata section.
 
-For images inside PDFs / DOCX / XLSX, install the [`markitdown-ocr` plugin](https://github.com/microsoft/markitdown/tree/main/packages/markitdown-ocr): `pip install 'markitdown-ocr==0.1.0'` and pass `enable_plugins=True` to `MarkItDown(...)`.
+For images inside PDFs / DOCX / XLSX, install the [`markitdown-ocr` plugin](https://github.com/microsoft/markitdown/tree/main/packages/markitdown-ocr): `pip install 'markitdown-ocr==0.1.3'` and pass `enable_plugins=True` to `MarkItDown(...)`.
 
 ## Custom converters
 
@@ -217,7 +217,7 @@ md = MarkItDown()
 try:
     result = md.convert("scan.pdf")
 except MissingDependencyException as e:
-    print("install with: pip install 'markitdown[pdf]==0.1.6'", e)
+    print("install with: pip install 'markitdown[pdf]==0.1.10'", e)
 except UnsupportedFormatException:
     print("unsupported file type")
 ```
