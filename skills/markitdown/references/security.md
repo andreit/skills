@@ -32,7 +32,7 @@ md.convert_response(resp)
 
 ## SSRF risk on HTTP URIs
 
-`convert_uri()` and the MCP server's `convert_to_markdown(uri)` will fetch any URL the caller hands them — including `http://169.254.169.254/...` (cloud metadata), internal hostnames, and localhost ports. If an agent's prompts are untrusted, the agent can pivot to internal-network resources via MarkItDown.
+`convert()`, `convert_uri()`, the CLI, and the MCP server's `convert_to_markdown(uri)` will fetch any URL the caller hands them — including `http://169.254.169.254/...` (cloud metadata), internal hostnames, and localhost ports. If an agent's prompts are untrusted, the agent can pivot to internal-network resources via MarkItDown.
 
 Mitigations:
 

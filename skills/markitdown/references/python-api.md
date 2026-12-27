@@ -206,7 +206,7 @@ Plugin packages export a `markitdown.plugin` entry point and are loaded when `en
 |---|---|
 | `UnsupportedFormatException` | No converter accepted the stream |
 | `FileConversionException` | At least one converter accepted but all failed; inspect `.attempts` for per-converter tracebacks |
-| `MissingDependencyException` | The extra a converter needs is not installed (e.g. PDF without `[pdf]`). `convert*()` reports it inside `FileConversionException.attempts` |
+| `MissingDependencyException` | The extra a converter needs is not installed (e.g. PDF without `[pdf]`). `convert*()` reports it inside `FileConversionException.attempts`; `MarkItDown(docintel_endpoint=...)` and `MarkItDown(cu_endpoint=...)` raise it directly. Missing audio and YouTube extras raise nothing and leave out the transcript |
 | `MarkItDownException` | Base class for all of the above |
 | `FailedConversionAttempt` | One entry inside `FileConversionException.attempts` |
 

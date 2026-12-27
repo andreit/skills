@@ -106,7 +106,8 @@ Pass an `http:`, `https:`, `file:`, or `data:` URI in place of the filename: `ma
 ## Exit codes
 
 - `0` — success.
-- Non-zero with a Python traceback printed to stderr — `UnsupportedFormatException` or `FileConversionException`. When an extra is missing, the `FileConversionException` message names it.
+- Non-zero with a Python traceback printed to stderr — `UnsupportedFormatException`, `FileConversionException`, or `MissingDependencyException`. The message names a missing extra: a file format's extra appears inside `FileConversionException`, an Azure one as a bare `MissingDependencyException`.
+- `0` even when the audio or YouTube extra is missing: the output just has no transcript.
 
 ## Tips for agents
 
