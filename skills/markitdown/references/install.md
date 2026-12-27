@@ -9,7 +9,7 @@ MarkItDown is split across two PyPI packages:
 
 Installing `markitdown-mcp` transitively pulls `markitdown[all]`, so if you only want the MCP server, the second command is enough.
 
-**Python 3.10+** is required.
+**Python 3.10 to 3.14** is required.
 
 ## Picking extras
 
@@ -37,7 +37,7 @@ pip install 'markitdown[pdf,docx,pptx]==0.1.10'
 | `[az-doc-intel]` | `azure-ai-documentintelligence`, `azure-identity` | Azure Document Intelligence (OCR, complex layouts) |
 | `[az-content-understanding]` | `azure-ai-contentunderstanding`, `azure-identity` | Azure Content Understanding (docs / images / audio / **video**) |
 
-Core deps (always installed): `beautifulsoup4`, `requests`, `markdownify`, `magika`, `charset-normalizer`, `defusedxml`. Magika is Google's ML file-type classifier — MarkItDown uses it to detect format from stream contents.
+Core deps (always installed): `beautifulsoup4`, `requests`, `markdownify`, `magika`, `charset-normalizer`, `defusedxml`, `certifi`. Magika is Google's ML file-type classifier — MarkItDown uses it to detect format from stream contents.
 
 ## External tools
 

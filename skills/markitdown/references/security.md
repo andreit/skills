@@ -55,7 +55,7 @@ By default, `data:` URIs in HTML output are **truncated** for token economy. Don
 
 ## ZIP bombs
 
-The `ZipConverter` recurses into archives. A malicious `.zip` can decompress to gigabytes from a tiny payload (a "zip bomb"). For untrusted input:
+The `ZipConverter` recurses into archives. A malicious `.zip` can decompress to gigabytes from a tiny payload (a "zip bomb"). By default MarkItDown raises `ArchiveLimitExceeded` past 32 MiB per member, 128 MiB in total, or a 100:1 compression ratio; `MarkItDown(archive_limits=...)` changes the limits. They don't cover total process memory, so for untrusted input:
 
 - Set process-level memory / disk limits (`ulimit`, cgroups, Docker).
 - Run conversion in a subprocess with a timeout and kill-on-OOM.

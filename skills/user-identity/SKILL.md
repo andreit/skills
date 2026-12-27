@@ -50,7 +50,7 @@ You resolve the concrete, real-world identifiers behind first-person references 
    - `<source>.status=not_installed` → the source's tool isn't on this machine. State that and either fall back to another source or ask the user.
    - `<source>.status=not_authenticated` → tool is installed but the user isn't logged in. Do not run any auth flow yourself — hand that step to the domain skill or to the user.
    - Two sources disagree (e.g. git email vs. GitHub login imply different accounts) → surface both and ask.
-5. **State the identifiers you resolved.** Example: *"You're `octocat` on `github.com`."* For reads, continue. Before committing, pushing, publishing, or posting under that identity, ask the user to confirm it, because those are hard to undo from the wrong one. Skip the question when they already named the account, or when their standing instructions or the repository's settle which account to use and the resolved identity matches.
+5. **State the identifiers you resolved.** Example: *"You're `octocat` on `github.com`."* For reads, continue. Before committing, pushing, publishing, or posting under that identity, ask the user to confirm it, because those are hard to undo from the wrong one. Skip the question when the resolved identity matches the account they named, or the one that their standing instructions or the repository's call for.
 6. **Hand off.** See `references/handoff.md` for the mapping from task shape to domain skill. Pass the resolved identifiers along; do not force the downstream skill to re-resolve.
 
 ## Common task playbooks

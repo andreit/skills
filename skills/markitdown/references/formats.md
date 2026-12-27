@@ -20,7 +20,7 @@ MarkItDown handles a wide format surface but the output quality varies. This pag
   - **Encrypted PDFs** — not supported. Decrypt first (`qpdf --decrypt in.pdf out.pdf`).
   - **Complex multi-column scientific PDFs** — reading order may be wrong.
   - **Tables-as-images** — same as scanned.
-- **Memory:** v0.1.6+ closes pages eagerly; memory stays bounded for huge PDFs.
+- **Memory:** pages are closed eagerly, so memory stays bounded. PDFs over 128 MiB or 2 million characters raise `ResourceLimitExceeded`; `MarkItDown(pdf_limits=...)` changes the limits.
 
 ## DOCX (Microsoft Word)
 

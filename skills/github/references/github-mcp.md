@@ -1,6 +1,6 @@
 # GitHub MCP server
 
-The official GitHub Model Context Protocol server (`https://github.com/github/github-mcp-server`) connects an LLM to a real GitHub account. **Treat it as a privileged tool**: with the wrong toolset enabled, it can merge PRs, delete branches, dismiss security alerts, change repo settings, and (in the `copilot` toolset) delegate work to Copilot Coding Agent. Prefer restricted PATs with minimum scopes, prefer read-only mode by default, and always confirm mutations with the user.
+The official GitHub Model Context Protocol server (`https://github.com/github/github-mcp-server`) connects an LLM to a real GitHub account. **Treat it as a privileged tool**: with the wrong toolset enabled, it can merge PRs, delete branches, dismiss security alerts, change repo settings, and (in the `copilot` toolset) delegate work to Copilot Coding Agent. Prefer restricted PATs with minimum scopes, prefer read-only mode by default, and confirm the mutations listed in `destructive-ops.md` with the user.
 
 ## Two hosting models
 
