@@ -35,8 +35,8 @@
 ## Runtime selection
 
 - **Node.js runtime (default):** full Node API, slower cold starts, all `node_modules` available.
-- **Edge runtime:** subset of APIs, very fast cold starts, runs on Vercel Edge. Best for middleware and lightweight, latency-sensitive Route Handlers.
-- Choose per-route via `export const runtime = 'edge' | 'nodejs'`. Middleware runs on the Edge runtime regardless.
+- **Edge runtime:** subset of APIs, very fast cold starts, runs on Vercel Edge. Best for lightweight, latency-sensitive Route Handlers.
+- Choose per-route via `export const runtime = 'edge' | 'nodejs'`. `proxy.ts` (Next.js 16) always runs on Node.js. `middleware.ts` defaults to Edge, and can use Node.js from 15.5.
 
 ## Diagnostics
 

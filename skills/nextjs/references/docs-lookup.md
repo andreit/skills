@@ -11,7 +11,7 @@ Next.js publishes a machine-readable docs index. Always prefer it over training-
 ## Workflow without MCP
 
 1. Fetch `https://nextjs.org/docs/llms.txt`.
-2. Search the index text for the topic (`grep`-style match on keywords like `cookies`, `revalidatePath`, `middleware`, `image`, `cacheLife`).
+2. Search the index text for the topic (`grep`-style match on keywords like `cookies`, `revalidatePath`, `proxy`, `image`, `cacheLife`).
 3. Fetch the exact `.md` URL for that doc and read it before writing code.
 
 ## Workflow with `next-devtools-mcp`
@@ -29,7 +29,7 @@ When `next-devtools-mcp` is available, prefer:
 - Async dynamic APIs (`params`, `searchParams`, `cookies`, `headers`, `draftMode`) — semantics change between major versions.
 - File conventions: `loading.tsx`, `error.tsx`, `not-found.tsx`, `template.tsx`, `default.tsx`, parallel routes `@slot`, intercepting routes `(.)`, `(..)`, `(...)`.
 - Caching: `'use cache'`, `cacheLife`, `cacheTag`, `revalidatePath`, `revalidateTag`, `unstable_cache`, fetch `cache`/`next.revalidate`/`next.tags`.
-- Middleware matcher syntax and runtime constraints.
+- Proxy (formerly middleware) matcher syntax and runtime constraints.
 - `generateStaticParams`, `generateMetadata`, `generateViewport`, `generateImageMetadata`.
 
 ## Anti-patterns

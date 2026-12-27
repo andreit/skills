@@ -101,17 +101,17 @@ When reading from stdin **without** a hint, only Magika is consulted. Magika is 
 
 ## URI support via the CLI
 
-The CLI primarily takes files / stdin. For HTTP URLs, prefer the MCP server's `convert_to_markdown(uri)` or call the Python API's `convert_uri(...)` directly. (The CLI does not have an explicit `--url` flag.)
+Pass an `http:`, `https:`, `file:`, or `data:` URI in place of the filename: `markitdown https://example.com/page -o page.md`. There is no `--url` flag.
 
 ## Exit codes
 
 - `0` — success.
-- Non-zero with a Python traceback printed to stderr — `UnsupportedFormatException`, `FileConversionException`, or `MissingDependencyException`. The traceback names the missing extra.
+- Non-zero with a Python traceback printed to stderr — `UnsupportedFormatException`, `FileConversionException`, or `MissingDependencyException`. The message names a missing extra: a file format's extra appears inside `FileConversionException`, an Azure one as a bare `MissingDependencyException`.
+- `0` even when the audio or YouTube extra is missing: the output just has no transcript.
 
 ## Tips for agents
 
 - **Always pass `-o` when writing files** rather than redirecting; the CLI can then write the file directly without buffering full output through the shell.
 - **Hint stdin formats.** Especially for content fetched live (curl, S3), the absence of a filename means Magika is the only signal — and binary truncation can defeat it.
 - **Quote filenames with spaces.** `markitdown "My File.pdf" -o "My File.md"`.
-- **For HTTP URLs, use MCP or Python.** The CLI is file/stdin-centric.
 - **Don't ship `--keep-data-uris` blindly.** A page full of inlined base64 images becomes a multi-megabyte Markdown file, which defeats the point of using MarkItDown for token economy.

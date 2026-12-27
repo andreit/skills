@@ -63,7 +63,7 @@ MarkItDown handles a wide format surface but the output quality varies. This pag
 ## Outlook `.msg`
 
 - **Extra:** `[outlook]` (`olefile`)
-- Headers (From / To / CC / Subject / Date) become a YAML-ish header; body becomes Markdown; attachment filenames are listed.
+- From, To, and Subject become bold labels, followed by the body text under `## Content`. CC, date, and attachments are dropped.
 
 ## ZIP archives
 
@@ -100,13 +100,13 @@ MarkItDown handles a wide format surface but the output quality varies. This pag
 
 ## `data:` and `file:` URIs
 
-- Accepted by `convert_uri()` and the MCP server.
+- Accepted by the CLI, `convert()`, `convert_uri()`, and the MCP server.
 - `data:` URIs are decoded according to their MIME type and routed through the normal detection pipeline.
 - `file://` URIs read from local disk; behave the same as a path.
 
 ## HTTP / HTTPS URLs
 
-- Accepted by `convert_uri()` and the MCP server.
+- Accepted by the CLI, `convert()`, `convert_uri()`, and the MCP server.
 - MarkItDown sets `Accept: text/markdown, text/html;q=0.9, ...` so servers that support content negotiation (Cloudflare, some docs hosts) can return Markdown directly.
 - No auth, no JavaScript rendering. For SPA pages or paywalled content, prefer a real browser fetcher and pass the response via `convert_response(...)` in Python.
 
@@ -115,7 +115,7 @@ MarkItDown handles a wide format surface but the output quality varies. This pag
 | Symptom | Cause | Fix |
 |---|---|---|
 | PDF converts to empty / whitespace | Scanned (image-only) PDF | Azure DI / Azure CU / `markitdown-ocr` plugin |
-| `MissingDependencyException` | Required extra not installed | `pip install 'markitdown[<extra>]==0.1.10'` |
+| `FileConversionException` mentioning `MissingDependencyException` | Required extra not installed | `pip install 'markitdown[<extra>]==0.1.10'` |
 | `[No speech detected]` from audio | Silence / Google API failure | Switch to Azure CU or Whisper |
 | Image converts to almost nothing | No `exiftool` and no `llm_client` | Install `exiftool` and/or pass `llm_client=` |
 | HTML output is multi-MB | `data:` URIs preserved | Don't pass `--keep-data-uris` unless intentional |

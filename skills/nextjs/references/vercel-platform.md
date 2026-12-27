@@ -5,7 +5,7 @@
 | Surface | When |
 |---|---|
 | **Serverless Functions (Node.js)** | Default for Route Handlers and Server Components. Full Node API. Region-pinned. |
-| **Edge Functions / Edge Runtime** | Middleware and explicitly-opted-in routes (`export const runtime = 'edge'`). Globally distributed, very fast cold start, restricted API. |
+| **Edge Functions / Edge Runtime** | `middleware.ts` (its default runtime) and routes that opt in (`export const runtime = 'edge'`). Not `proxy.ts`, which runs on Node.js. Globally distributed, very fast cold start, restricted API. |
 | **Fluid Compute** | Newer execution model that reduces cold starts and improves concurrency. Enable per-project in Vercel settings; no code changes for most apps. |
 | **Static / ISR** | Pre-rendered routes served from the CDN. Background regeneration via `revalidate` / `revalidateTag`. |
 

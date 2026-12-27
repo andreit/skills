@@ -66,7 +66,7 @@ python -c "from markitdown import MarkItDown; print(MarkItDown().convert('README
 
 ## Common install pitfalls
 
-- **`MissingDependencyException: pdf` on first PDF.** You installed `markitdown` without `[pdf]` (or without `[all]`). Reinstall with the appropriate extra.
+- **`FileConversionException` mentioning `MissingDependencyException` on first PDF.** You installed `markitdown` without `[pdf]` (or without `[all]`). Reinstall with the appropriate extra.
 - **YouTube URL returns "no transcript".** Either the video has no captions or you forgot `[youtube-transcription]`. Verify with `pip show youtube-transcript-api`.
 - **Audio gives `[No speech detected]`.** Either silence, or the Google Web Speech backend returned nothing. The built-in `[audio-transcription]` is intentionally lightweight — for production audio, use Whisper or Azure Content Understanding.
 - **Image converts to nothing.** Either `exiftool` is not installed (no metadata) or no `llm_client` is configured (no caption). At least one of the two must be present for image output to be useful.

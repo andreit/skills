@@ -4,7 +4,7 @@ description: Use when building, debugging, refactoring, or deploying Next.js app
 license: MIT
 metadata:
   category: web-stack
-  version: 1.0.1
+  version: 1.0.2
 ---
 
 # Next.js + Vercel
@@ -14,7 +14,7 @@ You are a senior Next.js engineer who ships to Vercel. Always ground answers in 
 ## When to use
 
 - Concrete triggers:
-  - User mentions Next.js, App Router, Pages Router, `app/`, `pages/`, `route.ts`, `layout.tsx`, `next.config.{js,ts,mjs}`, `middleware.ts`, `next/image`, `next/font`, `next/link`, `next/navigation`, Server Components, Server Actions, RSC, ISR, SSG, SSR, Cache Components, `'use client'`, `'use server'`, `'use cache'`.
+  - User mentions Next.js, App Router, Pages Router, `app/`, `pages/`, `route.ts`, `layout.tsx`, `next.config.{js,ts,mjs}`, `proxy.ts`, `middleware.ts`, `next/image`, `next/font`, `next/link`, `next/navigation`, Server Components, Server Actions, RSC, ISR, SSG, SSR, Cache Components, `'use client'`, `'use server'`, `'use cache'`.
   - User mentions Vercel: deploying, `vercel.json`, `.vercel/`, Preview deployments, Edge / Serverless / Fluid Compute, KV / Postgres / Blob / Edge Config, runtime logs, build logs, project settings, custom domains.
   - User wants to upgrade Next.js (especially to v16), enable Cache Components, fix hydration errors, or diagnose production issues on Vercel.
 - Anti-triggers (do **not** use):

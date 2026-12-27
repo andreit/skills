@@ -4,7 +4,7 @@ description: Use when converting proprietary document formats or web resources i
 license: MIT
 metadata:
   category: documents
-  version: 1.0.2
+  version: 1.0.3
 ---
 
 # MarkItDown
@@ -63,7 +63,7 @@ You convert proprietary document formats and web resources into Markdown using M
 - **"Wire up `markitdown-mcp` to OpenCode."** → `pip install 'markitdown-mcp==0.0.1a9'`, then add an entry to `opencode.json` / `~/.config/opencode/opencode.json` (snippet in `references/mcp-server.md`). Restart the harness. Verify in OpenCode by inspecting the `mcp` tool list for `convert_to_markdown`.
 - **"OCR a scanned PDF."** → Set up Azure Document Intelligence (`pip install 'markitdown[az-doc-intel]==0.1.10'`, provision an Azure resource), then `markitdown scan.pdf -d -e "https://<resource>.cognitiveservices.azure.com/"`. See `references/azure-backends.md`.
 - **"Caption all images in a slide deck."** → Python only: `MarkItDown(llm_client=OpenAI(), llm_model="<vision-capable model>").convert("deck.pptx")`. Without `llm_client`, PPTX text is extracted but slide images are not captioned.
-- **"Process an Outlook `.msg` export."** → `pip install 'markitdown[outlook]==0.1.10'`, then `markitdown email.msg`. Headers, body, and attachment names are preserved.
+- **"Process an Outlook `.msg` export."** → `pip install 'markitdown[outlook]==0.1.10'`, then `markitdown email.msg`. Output has From, To, Subject, and the body; CC, date, and attachments are dropped.
 - **"Process a `.zip` of mixed assets."** → MarkItDown recurses into the archive and concatenates per-file Markdown sections. Guard against zip bombs in untrusted input. See `references/formats.md`.
 
 ## Resources

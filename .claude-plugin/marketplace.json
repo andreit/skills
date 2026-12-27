@@ -66,7 +66,7 @@
       "source": "./skills/markitdown",
       "description": "Use when converting proprietary document formats or web resources into Markdown for LLM ingestion, RAG indexing, or token-efficient context.",
       "category": "documents",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "license": "MIT"
     },
     {
@@ -82,7 +82,7 @@
       "source": "./skills/nextjs",
       "description": "Use when building, debugging, refactoring, or deploying Next.js applications (App Router or Pages Router) on the Vercel platform.",
       "category": "web-stack",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "MIT"
     },
     {

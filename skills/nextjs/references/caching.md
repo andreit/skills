@@ -3,9 +3,9 @@
 Caching in Next.js has two regimes:
 
 1. **Legacy (default through 15.x without opt-in):** Data Cache + Full Route Cache + Router Cache + Request Memoization, controlled per-`fetch` and per-segment.
-2. **Cache Components (stable in canary post-16, opt-in via `experimental.cacheComponents` in 16.0.0):** explicit `'use cache'` directives with `cacheLife` and `cacheTag`.
+2. **Cache Components (Next.js 16+, opt-in via top-level `cacheComponents: true`):** explicit `'use cache'` directives with `cacheLife` and `cacheTag`.
 
-Always confirm which regime the project uses (`next.config.*` → `experimental.cacheComponents`).
+Always confirm which regime the project uses (`next.config.*` → `cacheComponents`).
 
 ## Cache Components (`'use cache'`)
 
